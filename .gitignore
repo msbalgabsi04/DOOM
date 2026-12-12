@@ -2,3 +2,7 @@ node_modules
 database-debug.log
 firebase-debug.log
 firebase-debug.*.log
+functions/.secret.local
+.env
+.env.*
+!.env.example
