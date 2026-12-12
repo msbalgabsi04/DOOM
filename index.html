@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04060a">
+  <meta name="description" content="صفحة عد تنازلي تفاعلية لفيلم Avengers: Doomsday">
+  <title>AVENGERS: DOOMSDAY — 18 ديسمبر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Cinzel:wght@400;700;900&family=Orbitron:wght@800;900&family=Syncopate:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #f2b705;
+      --gold-light: #ffdd55;
+      --green: #0fbf6a;
+      --ink: #04060a;
+      --line: rgba(242, 183, 5, 0.3);
+      --font-display: "Cinzel", serif;
+      --font-body: "Cairo", sans-serif;
+      --font-title: "Orbitron", sans-serif;
+      --font-subtitle: "Syncopate", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: #fff;
+      direction: rtl;
+      font-family: var(--font-body);
+      text-align: center;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    /* Background and ambient effects */
+    .poster-bg {
+      position: fixed;
+      z-index: -4;
+      inset: 0;
+      overflow: hidden;
+      background-color: #070b12;
+      background-image: url("https://i.pinimg.com/1200x/f9/ef/6f/f9ef6ff162bb4ee9011b5571c63fc2cd.jpg");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .poster-bg::before {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, 0.72) 78%);
+      content: "";
+      transform: rotate(-5deg);
+    }
+
+    .poster-overlay {
+      position: fixed;
+      z-index: -3;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(4, 6, 10, 0.3) 0%,
+        rgba(4, 6, 10, 0.75) 50%,
+        rgba(4, 6, 10, 0.95) 100%
+      );
+    }
+
+    .glow-orb {
+      position: fixed;
+      z-index: -2;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .glow-1 {
+      top: -10%;
+      left: 20%;
+      width: 500px;
+      height: 500px;
+      background: var(--gold);
+      animation: orb-float-one 20s ease-in-out infinite alternate;
+    }
+
+    .glow-2 {
+      right: 10%;
+      bottom: 0;
+      width: 400px;
+      height: 400px;
+      background: var(--green);
+      animation: orb-float-two 18s ease-in-out infinite alternate;
+    }
+
+    #particles {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .vignette {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.8) 100%);
+      pointer-events: none;
+    }
+
+    .grain {
+      position: fixed;
+      z-index: 99;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity: 0.04;
+      pointer-events: none;
+      animation: grain-shift 1.2s steps(4) infinite;
+    }
+
+    /* Page layout and hero */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      margin: 0 auto;
+      padding: 50px 0 100px;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero-container {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: -50px auto 0;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px 60px;
+    }
+
+    .title-wrapper {
+      width: min(90%, 1200px);
+      text-align: center;
+      user-select: none;
+    }
+
+    .marvel-badge {
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 8px 22px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(242, 183, 5, 0.08);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.4em;
+      backdrop-filter: blur(4px);
+      animation: badge-pulse 3s ease-in-out infinite;
+    }
+
+    .av-title {
+      position: relative;
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 10vw, 8rem);
+      font-weight: 900;
+      letter-spacing: clamp(1px, 0.5vw, 5px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff 0%, #c0c5ce 45%, #6e7681 55%, #d0d7de 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px #1db954;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgba(29, 185, 84, 0.4));
+      animation: title-reveal 2s cubic-bezier(0.1, 0.9, 0.2, 1) both;
+    }
+
+    .av-title::after {
+      position: absolute;
+      right: 50%;
+      bottom: -12px;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      content: "";
+      transform: translateX(50%);
+      animation: line-grow 1.5s 0.8s ease both;
+    }
+
+    .doomsday-sub {
+      margin-top: 20px;
+      font-family: var(--font-subtitle);
+      font-size: clamp(1.1rem, 4vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: clamp(3px, 1.5vw, 15px);
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #66ff99 0%, #00cc44 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 15px rgba(0, 204, 68, 0.8));
+      animation: subtitle-in 1.5s 0.4s ease both;
+    }
+
+    .tagline {
+      max-width: 600px;
+      margin: 28px auto;
+      color: #b0b5c0;
+      font-size: 16px;
+      line-height: 1.9;
+      animation: fade-up 1.2s 0.7s ease both;
+    }
+
+    .tagline b {
+      color: var(--gold);
+    }
+
+    /* Countdown */
+    .cd-wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: 50px auto 10px;
+      animation: fade-up 1s 0.9s ease both;
+    }
+
+    .cd-label {
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.3em;
+    }
+
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(10px, 2vw, 24px);
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      width: clamp(72px, 20vw, 160px);
+      aspect-ratio: 1 / 1.2;
+      overflow: hidden;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(242, 183, 5, 0.12), rgba(0, 0, 0, 0.5));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      animation: cell-pop 0.8s ease both;
+    }
+
+    .cell:nth-child(1) { animation-delay: 1s; }
+    .cell:nth-child(2) { animation-delay: 1.15s; }
+    .cell:nth-child(3) { animation-delay: 1.3s; }
+    .cell:nth-child(4) { animation-delay: 1.45s; }
+
+    .cell::before,
+    .cell::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .cell::before {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 40%);
+    }
+
+    .cell::after {
+      z-index: 2;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      animation: sweep 4s linear infinite;
+    }
+
+    .num {
+      position: relative;
+      z-index: 3;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 9vw, 90px);
+      font-weight: 700;
+      text-shadow: 0 0 40px rgba(242, 183, 5, 0.4);
+      transition: transform 0.15s;
+    }
+
+    .num.tick {
+      animation: num-flip 0.5s ease;
+    }
+
+    .lbl {
+      z-index: 3;
+      margin-top: 4px;
+      color: var(--gold);
+      font-size: clamp(10px, 1.8vw, 14px);
+      letter-spacing: 0.25em;
+    }
+
+    .release-note {
+      margin: 20px 0 50px;
+      color: #8a90a0;
+      font-size: 15px;
+      text-align: center;
+      animation: fade-up 1s 1.5s ease both;
+    }
+
+    .release-note b {
+      color: var(--green);
+      font-family: var(--font-display);
+      font-size: 18px;
+    }
+
+    #doneMsg {
+      display: none;
+      margin: 40px 0;
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: clamp(30px, 8vw, 64px);
+      text-align: center;
+      animation: done-pop 0.8s ease both;
+    }
+
+    /* Ticket section and form */
+    .section {
+      width: min(1100px, calc(100% - 40px));
+      margin: 80px auto 0;
+    }
+
+    .sec-head {
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 44px);
+      background: linear-gradient(90deg, #fff, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .sec-head p {
+      margin-top: 10px;
+      color: #8a90a0;
+      font-size: 15px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s 0.2s ease;
+    }
+
+    .sec-head.show h2,
+    .sec-head.show p {
+      opacity: 1;
+      transform: none;
+    }
+
+    .ticket-form {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 36px 30px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.55);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s 0.1s ease;
+    }
+
+    .ticket-form.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px 16px;
+      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      direction: rtl;
+      font-size: 15px;
+      text-align: right;
+      transition: 0.3s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      background: rgba(242, 183, 5, 0.08);
+      box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.15);
+    }
+
+    .field select option {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    .field textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .excite-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .excite-grid button {
+      padding: 11px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .excite-grid button:hover {
+      border-color: var(--gold);
+      background: rgba(242, 183, 5, 0.15);
+    }
+
+    .excite-grid button.on {
+      transform: scale(1.03);
+      border-color: var(--green);
+      background: var(--green);
+      color: #04220f;
+      font-weight: 800;
+    }
+
+    .submit-btn {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+      padding: 17px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% 100%;
+      color: #1a1200;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      content: "";
+      transform: translateX(-100%);
+      transition: 0.5s;
+    }
+
+    .submit-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      background-position: 100% 0;
+      box-shadow: 0 16px 40px rgba(242, 183, 5, 0.5);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      transform: none;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-actions .submit-btn {
+      flex: 1;
+    }
+
+    .cancel-edit-btn,
+    .ticket-action-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(4, 6, 10, 0.75);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cancel-edit-btn[hidden] {
+      display: none;
+    }
+
+    .cancel-edit-btn:hover,
+    .ticket-action-btn:hover {
+      border-color: var(--gold);
+      background: rgba(242, 183, 5, 0.16);
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .ticket-action-btn {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .ticket-action-btn.delete:hover {
+      border-color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.16);
+    }
+
+    .cancel-edit-btn:focus-visible,
+    .ticket-action-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .booking-status {
+      min-height: 1.5em;
+      margin-top: 12px;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .submit-btn:focus-visible,
+    .excite-grid button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* Shared ticket feed */
+    .feed {
+      margin-top: 50px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s 0.2s ease;
+    }
+
+    .feed.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: white;
+      font-size: 15px;
+    }
+
+    .shared-ticket-label {
+      color: white;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: ping 1.5s infinite;
+    }
+
+    .feed-count {
+      color: white;
+      font-family: var(--font-display);
+      font-size: 24px;
+    }
+
+    .seat-remaining {
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 24px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      align-items: start;
+      justify-content: center;
+      justify-items: center;
+      gap: 16px;
+    }
+
+    .tcard {
+      position: relative;
+      width: 100%;
+      padding: 22px 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(242, 183, 5, 0.08), rgba(0, 0, 0, 0.5));
+      text-align: right;
+      backdrop-filter: blur(8px);
+      animation: card-slide 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    }
+
+    .tcard::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      content: "";
+      animation: card-shimmer 3s linear infinite;
+    }
+
+    .tcard .tname {
+      margin-bottom: 4px;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 20px;
+    }
+
+    .tcard .tseat {
+      margin-bottom: 10px;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .tcard .tticketid {
+      margin: 4px 0 10px;
+      color: #b7c5ce;
+      font-family: var(--font-title);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      overflow-wrap: anywhere;
+    }
+
+    .tcard .tmsg {
+      min-height: 16px;
+      color: #a0a5b0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .tcard .texc {
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 50px;
+      color: #5f656e;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    footer {
+      width: min(1100px, calc(100% - 40px));
+      margin: 80px auto 0;
+      padding: 40px 20px;
+      color: #f5f8ff;
+      font-size: 13px;
+      line-height: 2;
+      text-align: center;
+    }
+
+    footer b {
+      color: #f5f8ff;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: fixed;
+      z-index: 100;
+      inset-inline-end: 16px;
+      bottom: 16px;
+    }
+
+    .audio-hint {
+      position: relative;
+      max-width: min(230px, calc(100vw - 102px));
+      padding: 8px 12px;
+      border: 1px solid rgba(242, 183, 5, 0.42);
+      border-radius: 12px;
+      background: rgba(4, 6, 10, 0.94);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1.55;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .audio-hint::after {
+      position: absolute;
+      top: 50%;
+      inset-inline-end: -22px;
+      color: var(--gold-light);
+      content: "←";
+      font-size: 19px;
+      font-weight: 800;
+      transform: translateY(-50%);
+      animation: point-to-audio 1.25s ease-in-out infinite;
+    }
+
+    .audio-hint[hidden] {
+      display: none;
+    }
+
+    .audio-controls audio {
+      display: none;
+    }
+
+    .audio-button {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(4, 6, 10, 0.9);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 19px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .audio-button:hover {
+      border-color: var(--gold);
+      background: rgba(242, 183, 5, 0.24);
+    }
+
+    .audio-button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .audio-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @keyframes point-to-audio {
+      50% { transform: translate(-4px, -50%); }
+    }
+
+    .confirmation-burst {
+      --burst-x: 50vw;
+      --burst-y: 50vh;
+      position: fixed;
+      z-index: 999;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--burst-x) var(--burst-y),
+        rgba(116, 255, 91, 0.42),
+        rgba(61, 220, 74, 0.2) 18%,
+        rgba(16, 94, 35, 0.08) 42%,
+        transparent 66%
+      );
+    }
+
+    .confirmation-burst::before,
+    .confirmation-burst::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+
+    .confirmation-burst::before {
+      top: var(--burst-y);
+      left: var(--burst-x);
+      width: min(72vmin, 620px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(185, 255, 152, 0.88);
+      border-radius: 50%;
+      box-shadow: 0 0 38px rgba(100, 255, 83, 0.42), inset 0 0 42px rgba(100, 255, 83, 0.24);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.12);
+    }
+
+    .confirmation-burst::after {
+      inset: -35%;
+      background: linear-gradient(
+        112deg,
+        transparent 43%,
+        rgba(115, 255, 101, 0.04) 48%,
+        rgba(206, 255, 182, 0.2) 50%,
+        rgba(91, 241, 82, 0.13) 52%,
+        transparent 58%
+      );
+      opacity: 0;
+      transform: translateX(-70%);
+    }
+
+    .confirmation-burst.is-active {
+      animation: confirmation-green-flash 1.8s ease-out both;
+    }
+
+    .confirmation-burst.is-active::before {
+      animation: confirmation-green-ring 1.7s cubic-bezier(0.14, 0.7, 0.2, 1) both;
+    }
+
+    .confirmation-burst.is-active::after {
+      animation: confirmation-green-sweep 1.35s ease-out 0.08s both;
+    }
+
+    /* Cinematic ticket reveal */
+    .cinema-reveal {
+      position: relative;
+      isolation: isolate;
+      width: min(1080px, calc(100% - 32px));
+      min-height: 700px;
+      margin: 56px auto 0;
+      overflow: hidden;
+      border: 1px solid rgba(174, 211, 131, 0.24);
+      border-radius: 30px;
+      background: #050805;
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.55);
+    }
+
+    .cinema-backdrop {
+      position: absolute;
+      z-index: -1;
+      inset: -5%;
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(116, 159, 80, 0.31), transparent 34%),
+        radial-gradient(ellipse at 14% 64%, rgba(77, 116, 58, 0.19), transparent 30%),
+        radial-gradient(ellipse at 86% 60%, rgba(139, 169, 91, 0.16), transparent 34%),
+        linear-gradient(145deg, #172016 0%, #080c08 48%, #10170e 100%);
+      filter: blur(10px);
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity 1.5s ease, filter 1.8s ease, transform 2.4s ease;
+    }
+
+    .cinema-backdrop::before,
+    .cinema-backdrop::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .cinema-backdrop::before {
+      background:
+        repeating-linear-gradient(92deg, transparent 0 35px, rgba(173, 211, 126, 0.045) 36px, transparent 38px),
+        linear-gradient(115deg, transparent 30%, rgba(222, 241, 197, 0.08) 49%, transparent 64%),
+        radial-gradient(ellipse at 50% 42%, transparent 20%, rgba(0, 0, 0, 0.76) 100%);
+    }
+
+    .cinema-backdrop::after {
+      background: linear-gradient(180deg, rgba(5, 8, 4, 0.12), rgba(5, 8, 4, 0.68));
+    }
+
+    .cinema-content {
+      position: relative;
+      padding: 48px 24px 34px;
+    }
+
+    .cinema-heading {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #e7eddc;
+    }
+
+    .cinema-eyebrow {
+      color: #c4d6aa;
+      font-family: var(--font-title);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+    }
+
+    .cinema-heading h2 {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .cinema-heading p {
+      margin-top: 8px;
+      color: #aab39c;
+      font-size: 14px;
+    }
+
+    .ticket-printer {
+      position: relative;
+      width: min(580px, 100%);
+      height: 510px;
+      margin: 14px auto 0;
+      perspective: 1300px;
+      transform-style: preserve-3d;
+    }
+
+    .cinema-ticket {
+      position: absolute;
+      z-index: 2;
+      top: 144px;
+      left: 50%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 112px;
+      width: min(500px, 100%);
+      min-height: 330px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(179, 216, 138, 0.72);
+      border-radius: 12px;
+      background:
+        linear-gradient(125deg, rgba(190, 225, 148, 0.07), transparent 42%),
+        linear-gradient(145deg, #1d2819, #080c08 70%);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72), 0 0 35px rgba(151, 196, 101, 0.17);
+      color: #edf2e4;
+      cursor: pointer;
+      direction: ltr;
+      text-align: left;
+      transform: translate(-50%, -105%) rotateX(12deg) scale(0.96);
+      transform-origin: center top;
+      backface-visibility: hidden;
+    }
+
+    .cinema-ticket:hover {
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.78), 0 0 42px rgba(173, 218, 122, 0.25);
+    }
+
+    .cinema-ticket:focus-visible,
+    .ticket-replay:focus-visible {
+      outline: 2px solid #c1e28d;
+      outline-offset: 5px;
+    }
+
+    .ticket-main {
+      position: relative;
+      padding: 22px 24px 16px;
+    }
+
+    .ticket-main::after {
+      position: absolute;
+      top: 14px;
+      right: 0;
+      bottom: 14px;
+      border-right: 1px dashed rgba(180, 214, 139, 0.46);
+      content: "";
+    }
+
+    .ticket-overline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #c5d6ad;
+      font-family: var(--font-title);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+    }
+
+    .ticket-movie-label,
+    .ticket-field-label {
+      display: block;
+      color: #b0bf9a;
+      font-family: var(--font-title);
+      font-size: 8px;
+      letter-spacing: 0.14em;
+    }
+
+    .ticket-movie-label {
+      margin-top: 19px;
+    }
+
+    .ticket-title {
+      margin-top: 5px;
+      color: #f0f3e9;
+      font-family: var(--font-title);
+      font-size: clamp(19px, 4vw, 27px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.035em;
+    }
+
+    .ticket-title span {
+      color: #b8df7b;
+      text-shadow: 0 0 18px rgba(164, 211, 107, 0.29);
+    }
+
+    .ticket-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+      margin-top: 16px;
+    }
+
+    .ticket-field {
+      min-width: 0;
+    }
+
+    .ticket-field strong {
+      display: block;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
+      color: #e2ebd5;
+      font-family: var(--font-title);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-field.cinema-name {
+      grid-column: 1 / -1;
+    }
+
+    .ticket-id-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 15px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #c5d4b0;
+      font-family: var(--font-title);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .ticket-stub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 10px;
+      border-left: 1px dashed rgba(180, 214, 139, 0.52);
+      background: linear-gradient(180deg, rgba(105, 139, 69, 0.23), rgba(8, 13, 7, 0.38));
+      text-align: center;
+    }
+
+    .ticket-stub-label {
+      color: #d0dfbc;
+      font-family: var(--font-title);
+      font-size: 8px;
+      letter-spacing: 0.12em;
+    }
+
+    .ticket-stub-imax {
+      color: #e4f0d0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-barcode {
+      width: 74px;
+      height: 66px;
+      border: 5px solid #e1edcf;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #10170d 0 2px,
+          #e1edcf 2px 4px,
+          #10170d 4px 5px,
+          #e1edcf 5px 8px,
+          #10170d 8px 11px,
+          #e1edcf 11px 13px
+        );
+    }
+
+    .ticket-stub-id {
+      color: #c5d4b0;
+      font-family: var(--font-title);
+      font-size: 7px;
+      letter-spacing: 0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .printer-housing {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 50%;
+      width: min(550px, 100%);
+      height: 150px;
+      overflow: hidden;
+      border: 1px solid rgba(185, 218, 144, 0.22);
+      border-radius: 25px 25px 8px 8px;
+      background:
+        linear-gradient(115deg, rgba(220, 244, 192, 0.1), transparent 42%),
+        linear-gradient(145deg, #293622, #0d120b 72%);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.64), inset 0 1px rgba(214, 240, 178, 0.12);
+      transform: translateX(-50%);
+    }
+
+    .printer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+      color: #d8e6c6;
+      font-family: var(--font-title);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    .printer-emblem {
+      display: block;
+      width: 19px;
+      height: 19px;
+      border: 1px solid #b5d18e;
+      background: linear-gradient(135deg, transparent 44%, #a5cb6b 45% 55%, transparent 56%);
+      transform: rotate(45deg);
+    }
+
+    .printer-display {
+      margin-top: 13px;
+      color: #c0dc99;
+      font-family: var(--font-title);
+      font-size: 8px;
+      letter-spacing: 0.24em;
+      text-shadow: 0 0 12px rgba(178, 218, 126, 0.42);
+    }
+
+    .printer-slot {
+      position: absolute;
+      right: 12%;
+      bottom: 9px;
+      left: 12%;
+      height: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.9);
+      border-radius: 50%;
+      background: #030405;
+      box-shadow: 0 2px 5px rgba(199, 233, 157, 0.1), inset 0 2px 4px #000;
+    }
+
+    .printer-lip {
+      position: absolute;
+      z-index: 4;
+      top: 137px;
+      left: 50%;
+      width: min(558px, calc(100% - 8px));
+      height: 17px;
+      border: 1px solid rgba(183, 217, 139, 0.2);
+      border-radius: 4px;
+      background: linear-gradient(180deg, #33422a, #12180f);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.58);
+      transform: translateX(-50%);
+    }
+
+    .printer-base {
+      position: absolute;
+      z-index: 1;
+      top: 148px;
+      left: 50%;
+      width: min(570px, 100%);
+      height: 25px;
+      border: 1px solid rgba(183, 217, 139, 0.17);
+      border-top: 0;
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(180deg, #263321, #11170e);
+      box-shadow: 0 18px 24px rgba(0, 0, 0, 0.42);
+      transform: translateX(-50%);
+    }
+
+    .ticket-replay {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: -6px;
+      padding: 10px 18px;
+      border: 1px solid rgba(185, 218, 144, 0.38);
+      border-radius: 999px;
+      background: rgba(8, 12, 7, 0.76);
+      color: #dce8ca;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ticket-replay:hover {
+      border-color: #b5d18e;
+      background: rgba(108, 146, 68, 0.22);
+    }
+
+    .cinema-reveal.is-visible .cinema-backdrop {
+      filter: blur(0);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cinema-reveal.is-visible .cinema-ticket {
+      animation: ticket-pull-out 2.15s cubic-bezier(0.16, 0.82, 0.24, 1) 0.45s both;
+    }
+
+    /* Motion */
+    @keyframes orb-float-one {
+      50% { transform: translate(40px, 60px) scale(1.2); }
+      to { transform: translate(-20px, 30px) scale(0.9); }
+    }
+
+    @keyframes orb-float-two {
+      to { transform: translate(-60px, -40px) scale(1.3); }
+    }
+
+    @keyframes grain-shift {
+      25% { transform: translate(-3%, 2%); }
+      50% { transform: translate(2%, -3%); }
+      75% { transform: translate(-2%, 3%); }
+    }
+
+    @keyframes badge-pulse {
+      50% { box-shadow: 0 0 40px rgba(242, 183, 5, 0.4); }
+    }
+
+    @keyframes title-reveal {
+      from {
+        opacity: 0;
+        filter: blur(16px) brightness(2);
+        transform: scale(1.3);
+      }
+
+      to {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes subtitle-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes line-grow {
+      to { width: 80%; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes cell-pop {
+      0% { opacity: 0; transform: translateY(50px) scale(0.6); }
+      70% { transform: translateY(-5px) scale(1.05); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    @keyframes sweep {
+      to { transform: translateX(100%); }
+    }
+
+    @keyframes num-flip {
+      from { opacity: 0; transform: rotateX(90deg); }
+      to { opacity: 1; transform: rotateX(0); }
+    }
+
+    @keyframes done-pop {
+      from { opacity: 0; transform: scale(2); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes ticket-pull-out {
+      0% {
+        filter: brightness(0.55);
+        transform: translate(-50%, -105%) rotateX(12deg) scale(0.96);
+      }
+
+      70% {
+        filter: brightness(1.06);
+        transform: translate(-50%, 7px) rotateX(-2deg) scale(1.01);
+      }
+
+      84% {
+        transform: translate(-50%, -3px) rotateX(0.5deg) scale(1);
+      }
+
+      100% {
+        filter: brightness(1);
+        transform: translate(-50%, 0) rotateX(0) scale(1);
+      }
+    }
+
+    @keyframes confirmation-green-flash {
+      0% { opacity: 0; }
+      14% { opacity: 1; }
+      48% { opacity: 0.6; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes confirmation-green-ring {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.12); }
+      18% { opacity: 0.92; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.4); }
+    }
+
+    @keyframes confirmation-green-sweep {
+      0% { opacity: 0; transform: translateX(-70%); }
+      24% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(70%); }
+    }
+
+    @keyframes ping {
+      70% { box-shadow: 0 0 0 12px rgba(15, 191, 106, 0); }
+    }
+
+    @keyframes card-shimmer {
+      to { transform: translateX(-100%); }
+    }
+
+    @keyframes card-slide {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Responsive layout and accessibility */
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 32px 0 72px;
+      }
+
+      .hero-container {
+        min-height: 88vh;
+        min-height: 88svh;
+        padding: 100px 16px 44px;
+      }
+
+      .title-wrapper {
+        width: 100%;
+      }
+
+      .marvel-badge {
+        margin-bottom: 20px;
+        font-size: 11px;
+        letter-spacing: 0.25em;
+      }
+
+      .tagline {
+        font-size: 15px;
+      }
+
+      .cd-wrap {
+        margin-top: 36px;
+      }
+
+      .section {
+        width: calc(100% - 32px);
+        margin: 56px auto 0;
+      }
+
+      .ticket-form {
+        padding: 28px 20px;
+      }
+
+      .cd-wrap,
+      footer {
+        width: calc(100% - 32px);
+      }
+
+      footer {
+        margin-top: 56px;
+      }
+
+      .excite-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feed-header {
+        flex-wrap: wrap;
+      }
+
+      .cinema-reveal {
+        min-height: 675px;
+        margin-top: 42px;
+        border-radius: 22px;
+      }
+
+      .cinema-content {
+        padding: 34px 14px 28px;
+      }
+
+      .cinema-heading p {
+        font-size: 12px;
+      }
+
+      .ticket-printer {
+        height: 485px;
+      }
+
+      .cinema-ticket {
+        grid-template-columns: minmax(0, 1fr) 86px;
+        min-height: 322px;
+      }
+
+      .ticket-main {
+        padding: 19px 16px 14px;
+      }
+
+      .ticket-stub {
+        padding-inline: 6px;
+      }
+
+      .ticket-barcode {
+        width: 64px;
+        height: 60px;
+      }
+
+      .printer-brand {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .countdown {
+        gap: 8px;
+      }
+
+      .cell {
+        width: calc(50% - 8px);
+        max-width: 120px;
+        aspect-ratio: 1 / 0.9;
+      }
+
+      .cd-label {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+      }
+
+      .cinema-reveal {
+        width: calc(100% - 20px);
+        min-height: 650px;
+      }
+
+      .cinema-content {
+        padding-inline: 9px;
+      }
+
+      .cinema-eyebrow {
+        font-size: 8px;
+      }
+
+      .ticket-printer {
+        height: 470px;
+      }
+
+      .cinema-ticket {
+        grid-template-columns: minmax(0, 1fr) 76px;
+        min-height: 316px;
+      }
+
+      .ticket-main {
+        padding-inline: 12px;
+      }
+
+      .ticket-fields {
+        gap: 10px 12px;
+      }
+
+      .ticket-field strong {
+        font-size: 9px;
+      }
+
+      .ticket-stub-imax {
+        font-size: 17px;
+      }
+
+      .ticket-barcode {
+        width: 56px;
+        height: 55px;
+        border-width: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .cinema-backdrop {
+        filter: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .cinema-ticket {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BACKGROUND LAYERS -->
+<div class="poster-bg" aria-hidden="true"></div>
+<div class="poster-overlay"></div>
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+<canvas id="particles"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="title-wrapper">
+        <div class="marvel-badge">MARVEL STUDIES</div>
+        <h1 class="av-title">AVENGERS</h1>
+        <h2 class="doomsday-sub">DOOMSDAY</h2>
+        <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
+      </div>
+    </div>
+
+    <div class="cd-wrap">
+      <div class="cd-label">COUNTDOWN TO PREMIERE</div>
+      <div class="countdown" id="cd">
+        <div class="cell"><div class="num" id="d">00</div><div class="lbl">أيام</div></div>
+        <div class="cell"><div class="num" id="h">00</div><div class="lbl">ساعة</div></div>
+        <div class="cell"><div class="num" id="m">00</div><div class="lbl">دقيقة</div></div>
+        <div class="cell"><div class="num" id="s">00</div><div class="lbl">ثانية</div></div>
+      </div>
+      <div id="doneMsg">⚡ THE AVENGERS HAVE ARRIVED ⚡</div>
+      <div class="release-note" id="relNote">الصدور في الصالات العالمية — <b>18 ديسمبر</b></div>
+    </div>
+  </section>
+
+  <!-- CINEMATIC TICKET REVEAL -->
+  <section class="cinema-reveal" id="premiereTicket" aria-labelledby="cinemaRevealTitle">
+    <div class="cinema-backdrop" aria-hidden="true"></div>
+    <div class="cinema-content">
+      <header class="cinema-heading">
+        <p class="cinema-eyebrow">A PREMIERE WORTH WAITING FOR</p>
+        <h2 id="cinemaRevealTitle">تذكرتك إلى الحدث السينمائي</h2>
+        <p>لحظة واحدة — دع التذكرة تخرج من جهاز العرض.</p>
+      </header>
+
+      <div class="ticket-printer">
+        <article
+          class="cinema-ticket"
+          id="cinemaTicketCard"
+          role="button"
+          tabindex="-1"
+          aria-hidden="true"
+          aria-label="تذكرة عرض أول لفيلم Avengers: Doomsday. اضغط لإعادة حركة السحب">
+          <div class="ticket-main">
+            <div class="ticket-overline">
+              <span>PREMIERE ADMIT ONE</span>
+              <span>2026 / 001</span>
+            </div>
+            <p class="ticket-movie-label">MOVIE</p>
+            <h3 class="ticket-title">AVENGERS:<br><span>DOOMSDAY</span></h3>
+            <div class="ticket-fields">
+              <div class="ticket-field">
+                <span class="ticket-field-label">DATE</span>
+                <strong>18 DECEMBER 2026</strong>
+              </div>
+              <div class="ticket-field">
+                <span class="ticket-field-label">DAY</span>
+                <strong>FRIDAY</strong>
+              </div>
+              <div class="ticket-field">
+                <span class="ticket-field-label">TIME</span>
+                <strong>12:00 AM</strong>
+              </div>
+              <div class="ticket-field">
+                <span class="ticket-field-label">SCREEN</span>
+                <strong>IMAX</strong>
+              </div>
+              <div class="ticket-field">
+                <span class="ticket-field-label">SEAT</span>
+                <strong>A-07</strong>
+              </div>
+              <div class="ticket-field">
+                <span class="ticket-field-label">TICKET TYPE</span>
+                <strong>PREMIERE</strong>
+              </div>
+              <div class="ticket-field cinema-name">
+                <span class="ticket-field-label">CINEMA</span>
+                <strong>MARVEL CINEMATIC EXPERIENCE</strong>
+              </div>
+            </div>
+            <div class="ticket-id-line">
+              <span>TICKET ID</span>
+              <strong>AD-2026-PREVIEW</strong>
+            </div>
+          </div>
+          <aside class="ticket-stub" aria-label="تفاصيل التذكرة">
+            <span class="ticket-stub-label">ADMIT ONE</span>
+            <strong class="ticket-stub-imax">IMAX</strong>
+            <div class="ticket-barcode" role="img" aria-label="رمز شريطي زخرفي غير قابل للمسح"></div>
+            <span class="ticket-stub-id">AD-2026-PREVIEW</span>
+          </aside>
+        </article>
+        <div class="printer-housing" aria-hidden="true">
+          <div class="printer-brand">
+            <span class="printer-emblem"></span>
+            <span>MARVEL CINEMATIC EXPERIENCE</span>
+          </div>
+          <p class="printer-display">PREMIERE ACCESS // READY</p>
+          <div class="printer-slot"></div>
+        </div>
+        <div class="printer-lip" aria-hidden="true"></div>
+        <div class="printer-base" aria-hidden="true"></div>
+      </div>
+      <button class="ticket-replay" id="replayTicket" type="button">
+        <span aria-hidden="true">↻</span>
+        إعادة حركة سحب التذكرة
+      </button>
+    </div>
+  </section>
+
+  <!-- TICKET FORM -->
+  <section class="section">
+    <div class="sec-head" id="secHead">
+      <h2>احجز مقعدك في التاريخ</h2>
+      <p>أدخل اسمك وحماسك — ستظهر تذكرتك أمام <span style="color:var(--gold)">جميع الزوار</span> لحظيًا</p>
+    </div>
+
+    <form class="ticket-form" id="form">
+      <div class="form-row">
+        <div class="field">
+          <label>الاسم</label>
+          <input id="name" required placeholder="اسمك" maxlength="28" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>عدد المقاعد</label>
+          <select id="seats">
+            <option value="1">مقعد واحد</option>
+            <option value="2">2 مقعد</option>
+            <option value="3">3 مقاعد</option>
+            <option value="4">4 مقاعد</option>
+            <option value="3">مقاعد العصابة 🦸 (3)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>مستوى حماسك للحضور</label>
+        <div class="excite-grid" id="excite">
+          <button type="button" data-v="1">🧊 بارد</button>
+          <button type="button" data-v="2">🙂 جيد</button>
+          <button type="button" data-v="3" class="on">🔥 عالٍ</button>
+          <button type="button" data-v="4">⚡ مستعد كليًا</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>رسالة تشويقية <span style="color:#5f656e;font-weight:400">(اختياري)</span></label>
+        <textarea id="msg" placeholder="اكتب سطر حماس قبل العرض..." maxlength="140"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="submit-btn" type="submit">CONFIRM MY SEAT →</button>
+        <button class="cancel-edit-btn" id="cancelEdit" type="button" hidden>إلغاء التعديل</button>
+      </div>
+      <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="feed" id="feed">
+      <div class="feed-header">
+        <span class="live-dot"></span>
+        <span class="shared-ticket-label">التذاكر المشتركة:</span> <span class="feed-count" id="count">0</span>
+        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">10</span> / 10</span>
+        <span id="live" style="color:#f5f8ff;font-size:13px">وضع محلي</span>
+      </div>
+      <div class="cards-grid" id="cards"></div>
+    </div>
+  </section>
+
+  <footer>
+    تصميم ترفيهي غير رسمي للحماس بموعد عرض <b>18 ديسمبر</b><br>
+    لا يربط بحجز تذاكر حقيقي — استمتع بالعد التنازلي ⚡
+  </footer>
+
+  <div class="audio-controls" aria-label="مشغل الموسيقى">
+    <audio id="backgroundAudio" src="assets/avengers-theme.webm" preload="auto" autoplay loop></audio>
+    <audio id="bookingConfirmationAudio" src="assets/doom-confirmation.mp3" preload="auto"></audio>
+    <span class="audio-hint" id="audioHint" role="note">للاستمتاع بتجربة الحجز والحماس، انقر زر الموسيقى</span>
+    <button class="audio-button" id="toggleAudio" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false" title="تشغيل أو إيقاف الموسيقى">♫</button>
+    <span class="audio-status" id="audioStatus" role="status">الموسيقى متوقفة</span>
+  </div>
+  <div class="confirmation-burst" id="confirmationBurst" aria-hidden="true"></div>
+</main>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIG — للمشاركة بين الأجهزة:
+// عبّئ إعدادات تطبيق Firebase، وفعّل Anonymous Authentication.
+// قيّد Realtime Database للمستخدمين المسجلين؛ لا تستخدم قواعد test العامة.
+// دون الإعدادات يعمل الحجز محليًا على هذا الجهاز فقط.
+// ═══════════════════════════════════════════
+const CONFIG = {
+  apiKey:"AIzaSyAA-6ZlLcqPTuNVaYFrzfFUeRsoGwnRUhI",
+  authDomain:"doom-9ac4c.firebaseapp.com",
+  databaseURL:"https://doom-9ac4c-default-rtdb.firebaseio.com",
+  projectId:"doom-9ac4c",
+  storageBucket:"doom-9ac4c.firebasestorage.app",
+  messagingSenderId:"271283321511",
+  appId:"1:271283321511:web:54f6c4d9aa0eb02dceb982",
+  measurementId:"G-2FY02GBK60"
+};
+const HAS_FIREBASE = !!(CONFIG.apiKey && CONFIG.authDomain && CONFIG.databaseURL && CONFIG.projectId);
+const KEY = "doomsday_tickets";
+const TOTAL_SEATS = 10;
+const GROUP_SEATS = 3;
+const LOCAL_OWNER_ID = "local-device";
+const EXC = ["","🧊 حماس بارد","🙂 حماس جيد","🔥 حماس عالٍ","⚡ مستعد كليًا"];
+const $ = id=>document.getElementById(id);
+let currentUserId=null;
+let ticketDatabaseSdk=null;
+
+const backgroundAudio = $("backgroundAudio");
+const bookingConfirmationAudio = $("bookingConfirmationAudio");
+const confirmationBurst = $("confirmationBurst");
+const audioToggle = $("toggleAudio");
+const audioStatus = $("audioStatus");
+const audioHint = $("audioHint");
+let confirmationBurstTimer=null;
+let backgroundPlayPending=false;
+
+function playBookingConfirmationAudio(){
+  if(!bookingConfirmationAudio.paused&&!bookingConfirmationAudio.ended)return;
+  try{
+    bookingConfirmationAudio.currentTime=0;
+  }catch(error){
+    console.error("Could not rewind booking confirmation audio:",error);
+    return;
+  }
+  try{
+    const playback=bookingConfirmationAudio.play();
+    if(playback)playback.catch(error=>console.error("Booking confirmation audio failed:",error));
+  }catch(error){
+    console.error("Booking confirmation audio failed:",error);
+  }
+}
+
+function stopBookingConfirmationAudio(){
+  bookingConfirmationAudio.pause();
+}
+
+function showConfirmationBurst(origin){
+  const bounds=origin.getBoundingClientRect();
+  confirmationBurst.style.setProperty("--burst-x",`${bounds.left+bounds.width/2}px`);
+  confirmationBurst.style.setProperty("--burst-y",`${bounds.top+bounds.height/2}px`);
+  if(confirmationBurstTimer)clearTimeout(confirmationBurstTimer);
+  confirmationBurst.classList.remove("is-active");
+  void confirmationBurst.offsetWidth;
+  confirmationBurst.classList.add("is-active");
+  confirmationBurstTimer=setTimeout(()=>{
+    confirmationBurst.classList.remove("is-active");
+    confirmationBurstTimer=null;
+  },1800);
+}
+
+bookingConfirmationAudio.addEventListener("error",()=>{
+  console.error("Could not load booking confirmation audio:",bookingConfirmationAudio.error);
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)stopBookingConfirmationAudio();
+});
+window.addEventListener("pagehide",stopBookingConfirmationAudio);
+
+backgroundAudio.addEventListener("play", () => {
+  audioHint.hidden=true;
+  audioToggle.textContent = "Ⅱ";
+  audioToggle.setAttribute("aria-label", "إيقاف الموسيقى");
+  audioToggle.setAttribute("aria-pressed", "true");
+  audioToggle.title = "إيقاف الموسيقى";
+  audioStatus.textContent = "الموسيقى تعمل الآن";
+});
+backgroundAudio.addEventListener("pause", () => {
+  audioToggle.textContent = "♫";
+  audioToggle.setAttribute("aria-label", "تشغيل الموسيقى");
+  audioToggle.setAttribute("aria-pressed", "false");
+  audioToggle.title = "تشغيل الموسيقى";
+  audioStatus.textContent = "الموسيقى متوقفة";
+});
+backgroundAudio.addEventListener("error", () => {
+  audioStatus.textContent = "تعذّر تحميل الملف الصوتي";
+  audioToggle.title = "تعذّر تحميل الموسيقى";
+});
+
+function requestBackgroundMusic(){
+  if(!backgroundAudio.paused||backgroundPlayPending)return Promise.resolve();
+  backgroundPlayPending=true;
+  let playback;
+  try{
+    playback=backgroundAudio.play();
+  }catch(error){
+    backgroundPlayPending=false;
+    audioStatus.textContent="تعذّر تشغيل الموسيقى تلقائيًا؛ انقر الصفحة لتشغيلها.";
+    audioToggle.title="انقر لتشغيل الموسيقى";
+    console.error("Background music playback failed:",error);
+    return Promise.resolve();
+  }
+  if(!playback){
+    backgroundPlayPending=false;
+    return Promise.resolve();
+  }
+  return playback.catch(error=>{
+    audioStatus.textContent="المتصفح يمنع التشغيل التلقائي؛ انقر الصفحة لتشغيل الموسيقى.";
+    audioToggle.title="انقر الصفحة لتشغيل الموسيقى";
+    console.info("Background autoplay was blocked by the browser:",error);
+  }).finally(()=>{
+    backgroundPlayPending=false;
+  });
+}
+
+function resumeBackgroundMusicAfterGesture(){
+  document.removeEventListener("pointerdown",resumeBackgroundMusicAfterGesture,true);
+  document.removeEventListener("keydown",resumeBackgroundMusicAfterGesture,true);
+  if(backgroundAudio.paused)void requestBackgroundMusic();
+}
+
+document.addEventListener("pointerdown",resumeBackgroundMusicAfterGesture,true);
+document.addEventListener("keydown",resumeBackgroundMusicAfterGesture,true);
+void requestBackgroundMusic();
+
+audioToggle.addEventListener("click",async()=>{
+  if(backgroundAudio.paused){
+    await requestBackgroundMusic();
+  }else{
+    backgroundAudio.pause();
+  }
+});
+
+// ─── COUNTDOWN ───
+const target = new Date("2026-12-18T00:00:00").getTime();
+const cells={d:$("d"),h:$("h"),m:$("m"),s:$("s")};
+const pad=n=>String(n).padStart(2,"0");
+function setNum(el,v){if(el.textContent!==v){el.textContent=v;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}}
+function tick(){
+  let diff=target-Date.now();
+  if(diff<=0){
+    $("cd").style.display="none";$("relNote").style.display="none";
+    $("doneMsg").style.display="block";return;
+  }
+  diff=Math.floor(diff/1000);
+  setNum(cells.d,pad(Math.floor(diff/86400)));
+  setNum(cells.h,pad(Math.floor(diff/3600)%24));
+  setNum(cells.m,pad(Math.floor(diff/60)%60));
+  setNum(cells.s,pad(diff%60));
+}
+tick();setInterval(tick,1000);
+
+// ─── PARTICLES ───
+const cv=$("particles"),ctx=cv.getContext("2d");
+let stars=[],W,H;
+function rs(){
+  W=cv.width=innerWidth;H=cv.height=innerHeight;
+  stars=Array.from({length:Math.min(200,W/6)},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    z:Math.random(),r:Math.random()*2+.3,
+    vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.2,
+    hue:Math.random()>.7?"#f2b705":"#dfe6ff",
+    ph:Math.random()*Math.PI*2
+  }));
+}
+rs();addEventListener("resize",rs);
+(function draw(t){
+  ctx.clearRect(0,0,W,H);
+  for(const s of stars){
+    s.x+=s.vx;s.y+=s.vy;
+    if(s.x<0)s.x=W;if(s.x>W)s.x=0;if(s.y>H)s.y=0;
+    const a=.3+.7*Math.abs(Math.sin(t/800+s.ph));
+    ctx.globalAlpha=a*(.3+s.z*.7);
+    ctx.fillStyle=s.hue;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+  }
+  // connect nearby
+  ctx.globalAlpha=1;
+  for(let i=0;i<stars.length;i+=3)for(let j=i+3;j<stars.length;j+=3){
+    const dx=stars[i].x-stars[j].x,dy=stars[i].y-stars[j].y,d=Math.hypot(dx,dy);
+    if(d<80){ctx.globalAlpha=(1-d/80)*.15;ctx.strokeStyle="#f2b705";ctx.lineWidth=.5;
+      ctx.beginPath();ctx.moveTo(stars[i].x,stars[i].y);ctx.lineTo(stars[j].x,stars[j].y);ctx.stroke()}
+  }
+  ctx.globalAlpha=1;requestAnimationFrame(draw);
+})(0);
+
+// ─── SCROLL REVEAL ───
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}
+}),{threshold:.1});
+document.querySelectorAll(".sec-head,.ticket-form,.feed").forEach(el=>io.observe(el));
+
+const ticketReveal=$("premiereTicket");
+const cinemaTicketCard=$("cinemaTicketCard");
+const replayTicketButton=$("replayTicket");
+const ticketRevealObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+    cinemaTicketCard.removeAttribute("aria-hidden");
+    cinemaTicketCard.tabIndex=0;
+    ticketReveal.classList.add("is-visible");
+    ticketRevealObserver.disconnect();
+  }
+},{threshold:.2});
+ticketRevealObserver.observe(ticketReveal);
+
+function replayTicketReveal(){
+  ticketReveal.classList.remove("is-visible");
+  void ticketReveal.offsetWidth;
+  ticketReveal.classList.add("is-visible");
+}
+
+replayTicketButton.addEventListener("click",replayTicketReveal);
+cinemaTicketCard.addEventListener("click",replayTicketReveal);
+cinemaTicketCard.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){
+    event.preventDefault();
+    replayTicketReveal();
+  }
+});
+
+// ─── EXCITE PICKER ───
+let exciteVal=3;
+$("excite").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  $("excite").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");exciteVal=+b.dataset.v;
+});
+
+// ─── TICKETS ───
+const cards=$("cards");
+const countEl=$("count");
+const liveEl=$("live");
+const availableSeatsEl=$("availableSeats");
+const bookingStatus=$("bookingStatus");
+const seatsSelect=$("seats");
+const submitButton=document.querySelector(".submit-btn");
+const ticketForm=$("form");
+const cancelEditButton=$("cancelEdit");
+const LEGACY_SEAT_COUNTS={
+  "مقعد واحد":1,
+  "2 مقعد":2,
+  "3 مقاعد":3,
+  "4 مقاعد":4,
+  "مقاعد العصابة 🦸":GROUP_SEATS
+};
+let localList=[];
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(Array.isArray(saved))localList=saved;
+}catch(error){
+  console.error("Could not read locally saved tickets:",error);
+}
+
+function ticketSeatCount(ticket){
+  const count=Number(ticket?.seatCount);
+  if(Number.isInteger(count)&&count>0)return count;
+  const label=String(ticket?.seats||"مقعد واحد");
+  if(Object.prototype.hasOwnProperty.call(LEGACY_SEAT_COUNTS,label)){
+    return LEGACY_SEAT_COUNTS[label];
+  }
+  const parsed=Number.parseInt(label,10);
+  return Number.isInteger(parsed)&&parsed>0?parsed:1;
+}
+
+function bookedSeats(list){
+  return list.reduce((total,ticket)=>total+ticketSeatCount(ticket),0);
+}
+
+let currentTickets=localList;
+let bookingInProgress=false;
+let ticketActionInProgress=false;
+let editingTicketId=null;
+
+function makeLocalTicketCode(){
+  const randomId=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  return `AD-2026-LOCAL-${randomId.toUpperCase().replace(/[^A-Z0-9]/g,"")}`;
+}
+
+function updateAvailability(list=currentTickets){
+  const remaining=Math.max(0,TOTAL_SEATS-bookedSeats(list));
+  const editingTicket=list.find(ticket=>String(ticket.id)===String(editingTicketId));
+  const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
+  availableSeatsEl.textContent=String(remaining);
+  submitButton.disabled=bookingInProgress||ticketActionInProgress||availableForSelection<Number(seatsSelect.value);
+  return remaining;
+}
+
+function render(list){
+  currentTickets=Array.isArray(list)?list:[];
+  cards.replaceChildren();
+  countEl.textContent=String(currentTickets.length);
+  updateAvailability();
+
+  if(!currentTickets.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="لا توجد تذاكر بعد — كن أول من يحجز مقعده 🎟";
+    cards.appendChild(empty);
+    return;
+  }
+
+  currentTickets
+    .slice()
+    .sort((a,b)=>(b.ts||0)-(a.ts||0))
+    .forEach(ticket=>{
+      const card=document.createElement("div");
+      card.className="tcard";
+      card.innerHTML='<div class="tname"></div><div class="tseat"></div><div class="tticketid"></div><div class="tmsg"></div><div class="texc"></div>';
+      card.querySelector(".tname").textContent=ticket.name||"مجهول";
+      card.querySelector(".tseat").textContent="🎟 "+(ticket.seats||"مقعد واحد");
+      card.querySelector(".tticketid").textContent=`TICKET ID: ${ticket.ticketCode||ticket.id||"—"}`;
+      card.querySelector(".tmsg").textContent=ticket.msg||"";
+      card.querySelector(".texc").textContent=EXC[ticket.excite]||"";
+      card.dataset.ticketId=String(ticket.id||"");
+
+      const ownsTicket=HAS_FIREBASE
+        ?Boolean(currentUserId&&ticket.ownerId===currentUserId)
+        :ticket.ownerId===LOCAL_OWNER_ID;
+      if(ownsTicket){
+        const actions=document.createElement("div");
+        actions.className="ticket-actions";
+        const editButton=document.createElement("button");
+        editButton.className="ticket-action-btn";
+        editButton.type="button";
+        editButton.dataset.ticketAction="edit";
+        editButton.textContent="تعديل";
+        editButton.setAttribute("aria-label",`تعديل حجز ${ticket.name||"مجهول"}`);
+        const deleteButton=document.createElement("button");
+        deleteButton.className="ticket-action-btn delete";
+        deleteButton.type="button";
+        deleteButton.dataset.ticketAction="delete";
+        deleteButton.textContent="حذف";
+        deleteButton.setAttribute("aria-label",`حذف حجز ${ticket.name||"مجهول"}`);
+        actions.append(editButton,deleteButton);
+        card.appendChild(actions);
+      }
+      cards.appendChild(card);
+    });
+}
+
+function saveLocalTickets(nextList,errorMessage){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(nextList));
+  }catch(error){
+    bookingStatus.textContent=errorMessage;
+    console.error("Could not save ticket locally:",error);
+    return false;
+  }
+  localList=nextList;
+  render(localList);
+  return true;
+}
+
+function storeLocal(ticket){
+  return saveLocalTickets([ticket,...localList].slice(0,200),"تعذّر حفظ الحجز على هذا الجهاز");
+}
+
+function beginTicketEdit(ticketId){
+  const ticket=currentTickets.find(item=>String(item.id)===ticketId);
+  if(!ticket){
+    bookingStatus.textContent="تعذّر العثور على هذا الحجز.";
+    return;
+  }
+
+  editingTicketId=ticketId;
+  $("name").value=ticket.name||"";
+  seatsSelect.value=String(ticketSeatCount(ticket));
+  exciteVal=Number.isInteger(Number(ticket.excite))&&Number(ticket.excite)>=1&&Number(ticket.excite)<=4
+    ?Number(ticket.excite):3;
+  $("excite").querySelectorAll("button").forEach(button=>{
+    button.classList.toggle("on",Number(button.dataset.v)===exciteVal);
+  });
+  $("msg").value=ticket.msg||"";
+  submitButton.textContent="حفظ التعديلات";
+  cancelEditButton.hidden=false;
+  bookingStatus.textContent="عدّل بيانات الحجز ثم احفظ التغييرات.";
+  updateAvailability();
+  ticketForm.scrollIntoView({behavior:"smooth",block:"center"});
+  $("name").focus({preventScroll:true});
+}
+
+function isDatabasePermissionError(error){
+  const code=String(error?.code||"").toLowerCase();
+  return code.includes("permission_denied")||code.includes("permission-denied")
+    ||String(error?.message||"").toLowerCase().includes("permission denied");
+}
+
+cards.addEventListener("click",async event=>{
+  const button=event.target.closest("[data-ticket-action]");
+  if(!button||bookingInProgress||ticketActionInProgress)return;
+
+  const card=button.closest(".tcard");
+  const ticketId=card?.dataset.ticketId;
+  if(!ticketId)return;
+  if(button.dataset.ticketAction==="edit"){
+    beginTicketEdit(ticketId);
+    return;
+  }
+  if(button.dataset.ticketAction!=="delete")return;
+
+  ticketActionInProgress=true;
+  bookingStatus.textContent="جارٍ حذف الحجز...";
+  updateAvailability();
+  try{
+    if(HAS_FIREBASE){
+      await firebaseReady;
+      if(!ticketDatabaseSdk||!sharedTicketsRef||!currentUserId)throw new Error("Ticket database is not ready");
+      await ticketDatabaseSdk.remove(ticketDatabaseSdk.child(sharedTicketsRef,ticketId));
+      bookingStatus.textContent="تم حذف الحجز.";
+    }else{
+      const nextList=localList.filter(ticket=>String(ticket.id)!==ticketId);
+      if(nextList.length===localList.length){
+        bookingStatus.textContent="تعذّر العثور على هذا الحجز.";
+        return;
+      }
+      if(!saveLocalTickets(nextList,"تعذّر حذف الحجز من هذا الجهاز"))return;
+      bookingStatus.textContent="تم حذف الحجز.";
+    }
+
+    if(editingTicketId===ticketId)resetBookingForm(ticketForm);
+  }catch(error){
+    bookingStatus.textContent=isDatabasePermissionError(error)
+      ?"لا تملك صلاحية حذف هذا الحجز."
+      :"تعذّر حذف الحجز؛ حاول مرة أخرى.";
+    console.error("Ticket deletion failed:",error);
+  }finally{
+    ticketActionInProgress=false;
+    updateAvailability();
+  }
+});
+
+seatsSelect.addEventListener("change",()=>{
+  const remaining=updateAvailability();
+  const editingTicket=currentTickets.find(ticket=>String(ticket.id)===String(editingTicketId));
+  const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
+  if(Number(seatsSelect.value)>availableForSelection){
+    bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableForSelection}.`;
+  }else{
+    bookingStatus.textContent="";
+  }
+});
+
+let sharedTicketsRef=null;
+function ticketsFromSnapshot(snapshot){
+  return Object.entries(snapshot.val()||{})
+    .filter(([,ticket])=>ticket&&typeof ticket==="object")
+    .map(([id,ticket])=>({...ticket,id:String(ticket.id||id)}));
+}
+
+async function connectSharedTickets(){
+  const [appSdk,authSdk,dbSdk]=await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+  ]);
+  const app=appSdk.getApps().length?appSdk.getApp():appSdk.initializeApp(CONFIG);
+  const auth=authSdk.getAuth(app);
+  await auth.authStateReady();
+  if(!auth.currentUser)await authSdk.signInAnonymously(auth);
+  currentUserId=auth.currentUser.uid;
+  const database=dbSdk.getDatabase(app);
+  sharedTicketsRef=dbSdk.ref(database,"tickets");
+  ticketDatabaseSdk=dbSdk;
+  dbSdk.onValue(sharedTicketsRef,snapshot=>{
+    const list=ticketsFromSnapshot(snapshot);
+    liveEl.textContent="متصل — الحجوزات مشتركة";
+    render(list);
+  },error=>{
+    liveEl.textContent="غير متصل";
+    bookingStatus.textContent="";
+    console.error("Could not subscribe to shared tickets:",error);
+  });
+}
+
+let firebaseReady=Promise.resolve();
+if(HAS_FIREBASE){
+  liveEl.textContent="جارٍ الاتصال بالحجوزات المشتركة...";
+  firebaseReady=connectSharedTickets().catch(error=>{
+    liveEl.textContent="غير متصل";
+    bookingStatus.textContent="";
+    console.error("Could not initialize shared tickets:",error);
+  });
+}else{
+  liveEl.textContent="وضع محلي — هذا الجهاز فقط";
+}
+
+function resetBookingForm(form){
+  form.reset();
+  editingTicketId=null;
+  submitButton.textContent="CONFIRM MY SEAT →";
+  cancelEditButton.hidden=true;
+  exciteVal=3;
+  $("excite").querySelectorAll("button").forEach(button=>{
+    button.classList.toggle("on",button.dataset.v=="3");
+  });
+  bookingStatus.textContent="";
+  updateAvailability();
+}
+
+cancelEditButton.addEventListener("click",()=>resetBookingForm(ticketForm));
+
+ticketForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(bookingInProgress||ticketActionInProgress)return;
+
+  const isEditing=editingTicketId!==null;
+  const existingTicket=isEditing
+    ?currentTickets.find(item=>String(item.id)===String(editingTicketId))
+    :null;
+  if(isEditing&&!existingTicket){
+    bookingStatus.textContent="تعذّر العثور على هذا الحجز؛ حدّث القائمة وحاول مجددًا.";
+    return;
+  }
+  const seatCount=Number(seatsSelect.value);
+  const otherTickets=currentTickets.filter(item=>String(item.id)!==String(editingTicketId));
+  const availableSeats=Math.max(0,TOTAL_SEATS-bookedSeats(otherTickets));
+  if(seatCount>availableSeats){
+    bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableSeats}.`;
+    return;
+  }
+  const ticket={
+    id:isEditing?editingTicketId:Date.now()+Math.random().toString(36).slice(2),
+    name:$("name").value.trim(),
+    seats:seatsSelect.selectedOptions[0].textContent.trim(),
+    seatCount,
+    excite:exciteVal,
+    msg:$("msg").value.trim(),
+    ticketCode:existingTicket?.ticketCode||makeLocalTicketCode(),
+    ownerId:existingTicket?.ownerId||LOCAL_OWNER_ID,
+    ts:existingTicket?.ts||Date.now()
+  };
+  bookingInProgress=true;
+  bookingStatus.textContent="";
+  updateAvailability();
+  if(!isEditing){
+    showConfirmationBurst(submitButton);
+    playBookingConfirmationAudio();
+  }
+
+  try{
+    if(HAS_FIREBASE){
+      await firebaseReady;
+      if(!ticketDatabaseSdk||!sharedTicketsRef||!currentUserId)throw new Error("Ticket database is not ready");
+
+      if(isEditing){
+        const ticketRef=ticketDatabaseSdk.child(sharedTicketsRef,String(ticket.id));
+        await ticketDatabaseSdk.update(ticketRef,{
+          id:String(ticket.id),
+          ownerId:currentUserId,
+          name:ticket.name,
+          seats:ticket.seats,
+          seatCount:ticket.seatCount,
+          excite:ticket.excite,
+          msg:ticket.msg
+        });
+        bookingStatus.textContent="تم تحديث الحجز بنجاح.";
+      }else{
+        const ticketRef=ticketDatabaseSdk.push(sharedTicketsRef);
+        const ticketId=ticketRef.key;
+        if(!ticketId)throw new Error("Could not generate a ticket ID");
+        await ticketDatabaseSdk.set(ticketRef,{
+          ...ticket,
+          id:ticketId,
+          ownerId:currentUserId,
+          ticketCode:`AD-2026-${ticketId.toUpperCase()}`,
+          ts:Date.now()
+        });
+        bookingStatus.textContent="تم الحجز بنجاح.";
+      }
+
+      liveEl.textContent="متصل — الحجوزات مشتركة";
+    }else{
+      if(isEditing){
+        if(!localList.some(item=>String(item.id)===String(editingTicketId))){
+          bookingStatus.textContent="تعذّر العثور على هذا الحجز؛ ربما حُذف بالفعل.";
+          return;
+        }
+        const nextList=localList.map(item=>String(item.id)===String(editingTicketId)?ticket:item);
+        if(!saveLocalTickets(nextList,"تعذّر حفظ التعديلات على هذا الجهاز"))return;
+        bookingStatus.textContent="تم تحديث الحجز بنجاح.";
+      }else{
+        if(!storeLocal(ticket)){
+          stopBookingConfirmationAudio();
+          return;
+        }
+        bookingStatus.textContent="تم الحجز بنجاح.";
+      }
+      liveEl.textContent="وضع محلي — هذا الجهاز فقط";
+    }
+
+    resetBookingForm(ticketForm);
+  }catch(error){
+    liveEl.textContent=HAS_FIREBASE?"غير متصل":"وضع محلي";
+    if(isDatabasePermissionError(error)){
+      bookingStatus.textContent="لا تملك صلاحية تعديل هذا الحجز.";
+    }else{
+      bookingStatus.textContent=isEditing
+        ?"تعذّر تحديث الحجز؛ حاول مرة أخرى."
+        :"لم يكتمل الحجز؛ حاول مرة أخرى.";
+    }
+    console.error("Ticket booking failed:",error);
+    if(!isEditing)stopBookingConfirmationAudio();
+  }finally{
+    bookingInProgress=false;
+    updateAvailability();
+  }
+});
+render(localList);
+</script>
+</body>
+</html>
