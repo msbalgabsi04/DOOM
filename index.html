@@ -1407,6 +1407,312 @@
       to { opacity: 1; transform: none; }
     }
 
+    .account-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .account-button,
+    .watched-button {
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(4, 6, 10, 0.84);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .account-button:hover,
+    .watched-button:hover {
+      border-color: var(--gold-light);
+      background: rgba(242, 183, 5, 0.15);
+    }
+
+    .account-status,
+    .catalog-status {
+      min-height: 1.5em;
+      margin-top: 8px;
+      color: #d6dbe4;
+      font-size: 13px;
+    }
+
+    .account-profile,
+    .watchlist-section {
+      width: min(1120px, calc(100% - 32px));
+      margin: 34px auto 0;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(4, 6, 10, 0.78);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(12px);
+    }
+
+    .account-profile[hidden] {
+      display: none;
+    }
+
+    .profile-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .profile-details {
+      display: grid;
+      gap: 3px;
+      text-align: start;
+    }
+
+    .profile-details strong {
+      color: var(--gold-light);
+    }
+
+    .profile-stats,
+    .progress-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .profile-ticket-list {
+      display: grid;
+      gap: 8px;
+      max-width: 720px;
+      margin: 18px auto 0;
+      text-align: start;
+    }
+
+    .profile-ticket {
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      color: #d7dce5;
+      font-size: 13px;
+    }
+
+    .stat-card {
+      padding: 14px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: 22px;
+    }
+
+    .stat-card span {
+      color: #c4cbd5;
+      font-size: 12px;
+    }
+
+    .watchlist-section {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .watchlist-heading h2 {
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: clamp(24px, 5vw, 42px);
+      letter-spacing: 0.04em;
+    }
+
+    .watchlist-heading p {
+      margin-top: 8px;
+      color: #c2c8d1;
+    }
+
+    .watchlist-source {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--gold-light);
+      font-size: 13px;
+    }
+
+    .progress-title {
+      margin-top: 28px;
+      color: #fff;
+      font-family: var(--font-title);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+    }
+
+    .progress-bar {
+      height: 13px;
+      margin-top: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 183, 5, 0.4);
+      border-radius: 999px;
+      background: #10141a;
+    }
+
+    .progress-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #0fbf6a, var(--gold-light));
+      transition: width 0.35s ease;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+      gap: 18px;
+      margin-top: 30px;
+      text-align: start;
+    }
+
+    .movie-card {
+      overflow: hidden;
+      border: 1px solid rgba(242, 183, 5, 0.26);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(20, 25, 32, 0.97), rgba(4, 6, 10, 0.96));
+    }
+
+    .movie-poster {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: linear-gradient(145deg, #28303b, #10141a);
+    }
+
+    .poster-placeholder {
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      color: #b2bac6;
+      font-family: var(--font-title);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    .movie-card-content {
+      padding: 15px;
+    }
+
+    .movie-card h3 {
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .movie-meta {
+      margin-top: 6px;
+      color: var(--gold-light);
+      font-size: 12px;
+    }
+
+    .movie-overview {
+      min-height: 66px;
+      margin-top: 12px;
+      color: #c4cbd5;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .rating-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      color: #e8ebef;
+      font-size: 11px;
+    }
+
+    .rating-icon {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      place-items: center;
+      border: 1px solid rgba(242, 183, 5, 0.45);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .rating-item strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--gold-light);
+      font-size: 13px;
+    }
+
+    .rating-source {
+      display: block;
+      margin-top: 2px;
+      color: #a7b0bc;
+      font-size: 9px;
+    }
+
+    .rating-update {
+      margin-top: 8px;
+      color: #8993a1;
+      font-size: 10px;
+    }
+
+    .watched-button {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 9px;
+    }
+
+    .watched-button[aria-pressed="true"] {
+      border-color: #0fbf6a;
+      background: rgba(15, 191, 106, 0.16);
+      color: #8dffc2;
+    }
+
+    .watched-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    @media (max-width: 600px) {
+      .account-profile,
+      .watchlist-section {
+        padding: 19px 14px;
+      }
+
+      .profile-details {
+        text-align: center;
+      }
+    }
+
     /* Responsive layout and accessibility */
     @media (max-width: 600px) {
       .wrap {
@@ -1614,6 +1920,12 @@
         <h1 class="av-title">AVENGERS</h1>
         <h2 class="doomsday-sub">DOOMSDAY</h2>
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
+        <div class="account-actions">
+          <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
+          <button class="account-button" id="signOut" type="button" hidden>Sign out</button>
+          <button class="account-button" id="profileToggle" type="button" hidden>My profile</button>
+        </div>
+        <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -1715,6 +2027,22 @@
     </div>
   </section>
 
+  <section class="account-profile" id="profilePanel" aria-label="Personal profile" hidden>
+    <div class="profile-heading">
+      <img class="profile-avatar" id="profileAvatar" alt="" hidden>
+      <div class="profile-details">
+        <strong id="profileName">Guest</strong>
+        <span id="profileEmail"></span>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="stat-card"><strong id="profileWatched">0</strong><span>Movies watched</span></div>
+      <div class="stat-card"><strong id="profileProgress">0%</strong><span>Doomsday progress</span></div>
+      <div class="stat-card"><strong id="profileTickets">0</strong><span>Your tickets</span></div>
+    </div>
+    <div class="profile-ticket-list" id="profileTicketList" aria-label="Your tickets"></div>
+  </section>
+
   <!-- TICKET FORM -->
   <section class="section">
     <div class="sec-head" id="secHead">
@@ -1763,11 +2091,33 @@
       <div class="feed-header">
         <span class="live-dot"></span>
         <span class="shared-ticket-label">التذاكر المشتركة:</span> <span class="feed-count" id="count">0</span>
-        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">10</span> / 10</span>
+        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">25</span> / 25</span>
         <span id="live" style="color:#f5f8ff;font-size:13px">وضع محلي</span>
       </div>
       <div class="cards-grid" id="cards"></div>
     </div>
+  </section>
+
+  <section class="watchlist-section" id="doomsdayWatchlist" aria-labelledby="watchlistTitle">
+    <header class="watchlist-heading">
+      <p class="cinema-eyebrow">MARVEL STUDIOS // COUNTDOWN</p>
+      <h2 id="watchlistTitle">THE ROAD TO AVENGERS: DOOMSDAY</h2>
+      <p>قائمة Countdown to Doomsday — 14 فيلماً ومسلسل واحد، وتقدم خاص بحسابك.</p>
+      <a class="watchlist-source" href="https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday" target="_blank" rel="noopener noreferrer">Disney+ official list reference</a>
+    </header>
+    <h3 class="progress-title">YOUR DOOMSDAY PROGRESS</h3>
+    <div class="progress-stats">
+      <div class="stat-card"><strong id="watchedCount">0 / 15</strong><span>Watched</span></div>
+      <div class="stat-card"><strong id="remainingCount">15</strong><span>Remaining</span></div>
+      <div class="stat-card"><strong id="progressPercent">0%</strong><span>Progress</span></div>
+      <div class="stat-card"><strong id="moviesCompleted">0 / 14</strong><span>Movies Completed</span></div>
+      <div class="stat-card"><strong id="seriesCompleted">Unwatched</strong><span>Loki · 2 seasons</span></div>
+    </div>
+    <div class="progress-bar" role="progressbar" aria-label="Doomsday watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="progressBar"></span>
+    </div>
+    <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite">جاري تحميل البيانات الرسمية والتقييمات...</p>
+    <div class="catalog-grid" id="catalogGrid"></div>
   </section>
 
   <footer>
@@ -1787,10 +2137,8 @@
 
 <script>
 // ═══════════════════════════════════════════
-// CONFIG — للمشاركة بين الأجهزة:
-// عبّئ إعدادات تطبيق Firebase، وفعّل Anonymous Authentication.
-// قيّد Realtime Database للمستخدمين المسجلين؛ لا تستخدم قواعد test العامة.
-// دون الإعدادات يعمل الحجز محليًا على هذا الجهاز فقط.
+// Firebase public client configuration. API provider secrets must only be configured
+// as Firebase Functions secrets; never add them to this page.
 // ═══════════════════════════════════════════
 const CONFIG = {
   apiKey:"AIzaSyAA-6ZlLcqPTuNVaYFrzfFUeRsoGwnRUhI",
@@ -1804,13 +2152,279 @@ const CONFIG = {
 };
 const HAS_FIREBASE = !!(CONFIG.apiKey && CONFIG.authDomain && CONFIG.databaseURL && CONFIG.projectId);
 const KEY = "doomsday_tickets";
-const TOTAL_SEATS = 10;
+const TOTAL_SEATS = 25;
 const GROUP_SEATS = 3;
 const LOCAL_OWNER_ID = "local-device";
 const EXC = ["","🧊 حماس بارد","🙂 حماس جيد","🔥 حماس عالٍ","⚡ مستعد كليًا"];
 const $ = id=>document.getElementById(id);
 let currentUserId=null;
 let ticketDatabaseSdk=null;
+let firebaseAuth=null;
+let firebaseAuthSdk=null;
+let callableFunctions=null;
+let firebaseFunctionsSdk=null;
+let firebaseDatabase=null;
+let watchProgressRef=null;
+let watchProgress={};
+let currentUser=null;
+let catalogItems=[];
+let catalogUpdatedAt=null;
+
+const DOOMSDAY_CATALOG=[
+  {id:"x-men-2000",title:"X-Men",year:2000,type:"movie"},
+  {id:"x2-2003",title:"X2",year:2003,type:"movie"},
+  {id:"captain-america-the-first-avenger-2011",title:"Captain America: The First Avenger",year:2011,type:"movie"},
+  {id:"the-avengers-2012",title:"The Avengers",year:2012,type:"movie"},
+  {id:"avengers-infinity-war-2018",title:"Avengers: Infinity War",year:2018,type:"movie"},
+  {id:"avengers-endgame-2019",title:"Avengers: Endgame",year:2019,type:"movie"},
+  {id:"loki-2021",title:"Loki",year:2021,type:"series",seasons:2},
+  {id:"shang-chi-2021",title:"Shang-Chi and the Legend of the Ten Rings",year:2021,type:"movie"},
+  {id:"spider-man-no-way-home-2021",title:"Spider-Man: No Way Home",year:2021,type:"movie"},
+  {id:"doctor-strange-multiverse-of-madness-2022",title:"Doctor Strange in the Multiverse of Madness",year:2022,type:"movie"},
+  {id:"black-panther-wakanda-forever-2022",title:"Black Panther: Wakanda Forever",year:2022,type:"movie"},
+  {id:"deadpool-and-wolverine-2024",title:"Deadpool & Wolverine",year:2024,type:"movie"},
+  {id:"captain-america-brave-new-world-2025",title:"Captain America: Brave New World",year:2025,type:"movie"},
+  {id:"thunderbolts-2025",title:"Thunderbolts*",year:2025,type:"movie"},
+  {id:"fantastic-four-first-steps-2025",title:"The Fantastic Four: First Steps",year:2025,type:"movie"}
+];
+
+function progressSummary(){
+  const completed=DOOMSDAY_CATALOG.filter(item=>watchProgress[item.id]?.watched);
+  const movies=DOOMSDAY_CATALOG.filter(item=>item.type==="movie"&&watchProgress[item.id]?.watched).length;
+  const total=DOOMSDAY_CATALOG.length;
+  return {completed:completed.length,movies,remaining:total-completed.length,percent:Math.round(completed.length/total*100)};
+}
+
+function updateProfileStats(){
+  const summary=progressSummary();
+  $("profileWatched").textContent=String(summary.movies);
+  $("profileProgress").textContent=`${summary.percent}%`;
+  const ownedTickets=currentTickets.filter(ticket=>ticket.ownerId===currentUserId);
+  $("profileTickets").textContent=String(ownedTickets.length);
+  const ticketList=$("profileTicketList");
+  ticketList.replaceChildren();
+  if(!ownedTickets.length){
+    const empty=document.createElement("p");
+    empty.className="profile-ticket";
+    empty.textContent="No tickets booked on this account.";
+    ticketList.appendChild(empty);
+    return;
+  }
+  ownedTickets.forEach(ticket=>{
+    const row=document.createElement("p");
+    row.className="profile-ticket";
+    row.textContent=`${ticket.name||"Ticket"} · ${ticket.seats||"1 seat"} · ${ticket.ticketCode||ticket.id}`;
+    ticketList.appendChild(row);
+  });
+}
+
+function updateAccountPanel(user){
+  const isGoogleUser=Boolean(user?.providerData?.some(provider=>provider.providerId==="google.com"));
+  $("googleSignIn").hidden=isGoogleUser;
+  $("signOut").hidden=!isGoogleUser;
+  $("profileToggle").hidden=!isGoogleUser;
+  if(!isGoogleUser){
+    $("profilePanel").hidden=true;
+    $("profileName").textContent=user?.isAnonymous?"Guest":"";
+    $("profileEmail").textContent="";
+    $("profileAvatar").hidden=true;
+    $("accountStatus").textContent=user?.isAnonymous
+      ?"Guest session active · sign in with Google to keep your progress across devices."
+      :"Sign in with Google to sync your watchlist and tickets.";
+  }else{
+    $("profileName").textContent=user.displayName||"Google account";
+    $("profileEmail").textContent=user.email||"";
+    const avatar=$("profileAvatar");
+    if(user.photoURL){
+      avatar.src=user.photoURL;
+      avatar.alt=`${user.displayName||"Google"} profile photo`;
+      avatar.hidden=false;
+    }else{
+      avatar.hidden=true;
+    }
+    $("accountStatus").textContent="Signed in · your watchlist and tickets sync with this account.";
+  }
+  updateProfileStats();
+}
+
+function renderWatchProgress(){
+  const summary=progressSummary();
+  $("watchedCount").textContent=`${summary.completed} / ${DOOMSDAY_CATALOG.length}`;
+  $("remainingCount").textContent=String(summary.remaining);
+  $("progressPercent").textContent=`${summary.percent}%`;
+  $("moviesCompleted").textContent=`${summary.movies} / 14`;
+  $("seriesCompleted").textContent=watchProgress["loki-2021"]?.watched?"Completed":"Unwatched";
+  $("progressBar").style.width=`${summary.percent}%`;
+  document.querySelector(".progress-bar").setAttribute("aria-valuenow",String(summary.percent));
+  updateProfileStats();
+}
+
+function renderCatalog(){
+  const grid=$("catalogGrid");
+  if(!grid)return;
+  grid.replaceChildren();
+  DOOMSDAY_CATALOG.forEach(entry=>{
+    const item=catalogItems.find(candidate=>candidate.id===entry.id)||entry;
+    const watched=Boolean(watchProgress[entry.id]?.watched);
+    const card=document.createElement("article");
+    card.className="movie-card";
+    if(item.poster){
+      const poster=document.createElement("img");
+      poster.className="movie-poster";
+      poster.src=item.poster;
+      poster.alt=`${entry.title} official poster`;
+      poster.loading="lazy";
+      card.appendChild(poster);
+    }else{
+      const placeholder=document.createElement("div");
+      placeholder.className="movie-poster poster-placeholder";
+      placeholder.textContent="TMDB POSTER UNAVAILABLE";
+      card.appendChild(placeholder);
+    }
+
+    const content=document.createElement("div");
+    content.className="movie-card-content";
+    const title=document.createElement("h3");
+    title.textContent=entry.title;
+    const meta=document.createElement("p");
+    meta.className="movie-meta";
+    const type=entry.type==="series"?"Series":"Movie";
+    const duration=item.duration||(entry.type==="series"?`${entry.seasons} Seasons`:"Runtime unavailable");
+    meta.textContent=`${entry.year} · ${type} · ${duration}`;
+    const overview=document.createElement("p");
+    overview.className="movie-overview";
+    overview.textContent=item.overview||"Synopsis unavailable until TMDB API credentials are configured.";
+    const ratings=document.createElement("div");
+    ratings.className="ratings-grid";
+    [
+      ["IMDb","imdb","IM"],
+      ["Rotten Tomatoes","rottenTomatoes","RT"],
+      ["TMDB","tmdb","TM"],
+      ["Letterboxd","letterboxd","LB"]
+    ].forEach(([label,key,icon])=>{
+      const rating=item.ratings?.[key];
+      const ratingCard=document.createElement("div");
+      ratingCard.className="rating-item";
+      ratingCard.title=rating?.source?`Source: ${rating.source}`:"Rating unavailable";
+      const brandIcon=document.createElement("span");
+      brandIcon.className="rating-icon";
+      brandIcon.textContent=icon;
+      const name=document.createElement("span");
+      name.textContent=label;
+      const value=document.createElement("strong");
+      value.textContent=rating?.value??"Unavailable";
+      const source=document.createElement("small");
+      source.className="rating-source";
+      source.textContent=rating?.source||"Source unavailable";
+      const details=document.createElement("span");
+      details.append(name,value,source);
+      ratingCard.append(brandIcon,details);
+      ratings.appendChild(ratingCard);
+    });
+    const updated=document.createElement("p");
+    updated.className="rating-update";
+    const updatedAt=item.ratings?.tmdb?.updatedAt||catalogUpdatedAt;
+    updated.textContent=updatedAt
+      ?`Sources: TMDB / MDBList · Updated ${new Date(updatedAt).toLocaleDateString()}`
+      :"Sources: TMDB / MDBList · Not updated";
+    const button=document.createElement("button");
+    button.className="watched-button";
+    button.type="button";
+    button.dataset.watchId=entry.id;
+    button.setAttribute("aria-pressed",String(watched));
+    button.disabled=!currentUserId||!firebaseDatabase;
+    button.textContent=watched?"Watched ✓":"Mark as watched";
+    content.append(title,meta,overview,ratings,updated,button);
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+}
+
+async function setWatched(id){
+  if(!currentUserId||!ticketDatabaseSdk||!firebaseDatabase){
+    $("catalogStatus").textContent="سجّل الدخول إلى Google لحفظ قائمة المشاهدة.";
+    return;
+  }
+  const watched=!Boolean(watchProgress[id]?.watched);
+  try{
+    await ticketDatabaseSdk.set(
+      ticketDatabaseSdk.ref(firebaseDatabase,`users/${currentUserId}/watchProgress/${id}`),
+      {watched,updatedAt:Date.now()}
+    );
+  }catch(error){
+    $("catalogStatus").textContent="تعذّر حفظ التغيير؛ تحقق من اتصالك ثم أعد المحاولة.";
+    console.error("Could not save personal watch progress:",error);
+  }
+}
+
+async function loadDoomsdayCatalog(){
+  if(!HAS_FIREBASE)return;
+  await firebaseReady;
+  if(!callableFunctions||!firebaseFunctionsSdk)return;
+  try{
+    $("catalogStatus").textContent="Loading official posters, synopses and current ratings...";
+    const response=await firebaseFunctionsSdk.httpsCallable(callableFunctions,"getDoomsdayCatalog")({});
+    catalogItems=response.data.items||[];
+    catalogUpdatedAt=response.data.updatedAt||null;
+    const metadataFailures=catalogItems.filter(item=>item.metadataError).length;
+    const ratingsFailures=catalogItems.filter(item=>item.mdblistUnavailable).length;
+    $("catalogStatus").textContent=metadataFailures
+      ?`${metadataFailures} items could not be loaded from TMDB. Missing data and ratings are shown as unavailable.`
+      :ratingsFailures
+        ?"TMDB metadata loaded; MDBList ratings are temporarily unavailable for some items."
+        :"Metadata from TMDB · ratings from TMDB and MDBList. Unavailable scores are not estimated.";
+    renderCatalog();
+  }catch(error){
+    const code=String(error?.code||"").toLowerCase();
+    $("catalogStatus").textContent=code.includes("failed-precondition")
+      ?"TMDB_API_KEY and MDBLIST_API_KEY must be configured as Firebase Functions secrets to load posters, synopses and ratings."
+      :"Metadata is temporarily unavailable; no rating values have been substituted.";
+    console.error("Could not load the Doomsday catalog:",error);
+  }
+}
+
+$("googleSignIn").addEventListener("click",async()=>{
+  try{
+    await firebaseReady;
+    if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
+    const provider=new firebaseAuthSdk.GoogleAuthProvider();
+    if(firebaseAuth.currentUser?.isAnonymous){
+      try{
+        await firebaseAuthSdk.linkWithPopup(firebaseAuth.currentUser,provider);
+      }catch(error){
+        if(error.code!=="auth/credential-already-in-use"&&error.code!=="auth/email-already-in-use")throw error;
+        await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider);
+        $("accountStatus").textContent="Signed in to your existing Google account. Guest tickets and watch progress remain attached to the guest account.";
+      }
+    }else{
+      await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider);
+    }
+  }catch(error){
+    $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings and try again.";
+    console.error("Google sign-in failed:",error);
+  }
+});
+
+$("signOut").addEventListener("click",async()=>{
+  try{
+    if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
+    await firebaseAuthSdk.signOut(firebaseAuth);
+    await firebaseAuthSdk.signInAnonymously(firebaseAuth);
+    $("accountStatus").textContent="Signed out of Google. You are using a guest session.";
+  }catch(error){
+    $("accountStatus").textContent="Could not sign out. Please try again.";
+    console.error("Sign out failed:",error);
+  }
+});
+
+$("profileToggle").addEventListener("click",()=>{
+  $("profilePanel").hidden=!$("profilePanel").hidden;
+});
+
+$("catalogGrid").addEventListener("click",event=>{
+  const button=event.target.closest("[data-watch-id]");
+  if(button)void setWatched(button.dataset.watchId);
+});
 
 const backgroundAudio = $("backgroundAudio");
 const bookingConfirmationAudio = $("bookingConfirmationAudio");
@@ -2085,6 +2699,7 @@ function render(list){
   cards.replaceChildren();
   countEl.textContent=String(currentTickets.length);
   updateAvailability();
+  updateProfileStats();
 
   if(!currentTickets.length){
     const empty=document.createElement("div");
@@ -2180,6 +2795,10 @@ function isDatabasePermissionError(error){
     ||String(error?.message||"").toLowerCase().includes("permission denied");
 }
 
+function isCapacityError(error){
+  return String(error?.code||"").toLowerCase().includes("resource-exhausted");
+}
+
 cards.addEventListener("click",async event=>{
   const button=event.target.closest("[data-ticket-action]");
   if(!button||bookingInProgress||ticketActionInProgress)return;
@@ -2199,8 +2818,8 @@ cards.addEventListener("click",async event=>{
   try{
     if(HAS_FIREBASE){
       await firebaseReady;
-      if(!ticketDatabaseSdk||!sharedTicketsRef||!currentUserId)throw new Error("Ticket database is not ready");
-      await ticketDatabaseSdk.remove(ticketDatabaseSdk.child(sharedTicketsRef,ticketId));
+      if(!callableFunctions||!currentUserId)throw new Error("Ticket service is not ready");
+      await firebaseFunctionsSdk.httpsCallable(callableFunctions,"deleteTicket")({ticketId});
       bookingStatus.textContent="تم حذف الحجز.";
     }else{
       const nextList=localList.filter(ticket=>String(ticket.id)!==ticketId);
@@ -2243,19 +2862,44 @@ function ticketsFromSnapshot(snapshot){
 }
 
 async function connectSharedTickets(){
-  const [appSdk,authSdk,dbSdk]=await Promise.all([
+  const [appSdk,authSdk,dbSdk,functionsSdk]=await Promise.all([
     import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
     import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js")
   ]);
   const app=appSdk.getApps().length?appSdk.getApp():appSdk.initializeApp(CONFIG);
   const auth=authSdk.getAuth(app);
+  firebaseAuth=auth;
+  firebaseAuthSdk=authSdk;
+  firebaseFunctionsSdk=functionsSdk;
+  await authSdk.setPersistence(auth,authSdk.browserLocalPersistence);
   await auth.authStateReady();
   if(!auth.currentUser)await authSdk.signInAnonymously(auth);
-  currentUserId=auth.currentUser.uid;
   const database=dbSdk.getDatabase(app);
+  firebaseDatabase=database;
   sharedTicketsRef=dbSdk.ref(database,"tickets");
   ticketDatabaseSdk=dbSdk;
+  callableFunctions=functionsSdk.getFunctions(app,"us-central1");
+  authSdk.onAuthStateChanged(auth,user=>{
+    currentUser=user;
+    currentUserId=user?.uid||null;
+    watchProgress={};
+    if(watchProgressRef)dbSdk.off(watchProgressRef);
+    watchProgressRef=user?dbSdk.ref(database,`users/${user.uid}/watchProgress`):null;
+    if(watchProgressRef){
+      dbSdk.onValue(watchProgressRef,snapshot=>{
+        watchProgress=snapshot.val()||{};
+        renderWatchProgress();
+        renderCatalog();
+      },error=>{
+        $("catalogStatus").textContent="تعذّر تحميل قائمة المشاهدة من قاعدة البيانات.";
+        console.error("Could not subscribe to personal watch progress:",error);
+      });
+    }
+    updateAccountPanel(user);
+    render(currentTickets);
+  });
   dbSdk.onValue(sharedTicketsRef,snapshot=>{
     const list=ticketsFromSnapshot(snapshot);
     liveEl.textContent="متصل — الحجوزات مشتركة";
@@ -2335,30 +2979,23 @@ ticketForm.addEventListener("submit",async event=>{
   try{
     if(HAS_FIREBASE){
       await firebaseReady;
-      if(!ticketDatabaseSdk||!sharedTicketsRef||!currentUserId)throw new Error("Ticket database is not ready");
+      if(!callableFunctions||!currentUserId)throw new Error("Ticket service is not ready");
 
       if(isEditing){
-        const ticketRef=ticketDatabaseSdk.child(sharedTicketsRef,String(ticket.id));
-        await ticketDatabaseSdk.update(ticketRef,{
-          id:String(ticket.id),
-          ownerId:currentUserId,
+        await firebaseFunctionsSdk.httpsCallable(callableFunctions,"updateTicket")({
+          ticketId:String(ticket.id),
           name:ticket.name,
-          seats:ticket.seats,
           seatCount:ticket.seatCount,
           excite:ticket.excite,
           msg:ticket.msg
         });
         bookingStatus.textContent="تم تحديث الحجز بنجاح.";
       }else{
-        const ticketRef=ticketDatabaseSdk.push(sharedTicketsRef);
-        const ticketId=ticketRef.key;
-        if(!ticketId)throw new Error("Could not generate a ticket ID");
-        await ticketDatabaseSdk.set(ticketRef,{
-          ...ticket,
-          id:ticketId,
-          ownerId:currentUserId,
-          ticketCode:`AD-2026-${ticketId.toUpperCase()}`,
-          ts:Date.now()
+        await firebaseFunctionsSdk.httpsCallable(callableFunctions,"createTicket")({
+          name:ticket.name,
+          seatCount:ticket.seatCount,
+          excite:ticket.excite,
+          msg:ticket.msg
         });
         bookingStatus.textContent="تم الحجز بنجاح.";
       }
@@ -2388,6 +3025,8 @@ ticketForm.addEventListener("submit",async event=>{
     liveEl.textContent=HAS_FIREBASE?"غير متصل":"وضع محلي";
     if(isDatabasePermissionError(error)){
       bookingStatus.textContent="لا تملك صلاحية تعديل هذا الحجز.";
+    }else if(isCapacityError(error)){
+      bookingStatus.textContent="اكتمل الحد الأقصى البالغ 25 مقعدًا؛ لم يتم إنشاء الحجز.";
     }else{
       bookingStatus.textContent=isEditing
         ?"تعذّر تحديث الحجز؛ حاول مرة أخرى."
@@ -2401,6 +3040,9 @@ ticketForm.addEventListener("submit",async event=>{
   }
 });
 render(localList);
+renderWatchProgress();
+renderCatalog();
+void loadDoomsdayCatalog();
 </script>
 </body>
 </html>

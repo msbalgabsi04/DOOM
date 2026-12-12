@@ -1,26 +1,35 @@
 # DOOM
 
-## Ticket ownership and deployment
+## Accounts, watchlists, and ticket ownership
 
-Ticket reads and create/update/delete operations use the Firebase web SDK directly. The current Firebase UID is written as `ownerId`; Realtime Database rules require it to match the authenticated user when creating a ticket and keep it immutable when updating. Deletes are allowed only when the stored owner matches the authenticated UID. Cloud Functions are not used by the website for ticket operations.
+The site uses Firebase Authentication and Realtime Database. Guests start with an anonymous Firebase account; signing in with Google links that account where possible, preserving its UID and existing tickets. Watch progress is stored at `/users/{uid}/watchProgress/{catalog-id}` and database rules permit each account to read and write only its own records. Google sign-in, persistent browser sessions, and the same UID provide cross-device synchronization.
 
-Ticket identity uses the existing Firebase Anonymous Authentication provider. A Firebase UID is persisted by the browser and is the owner identity for that anonymous account. To let people recover tickets on another device, link the anonymous account to a permanent Firebase sign-in provider. Existing `/tickets` records are kept in place. Records without an `ownerId` remain visible but are not editable or deletable because their owners cannot be verified safely.
+Ticket records remain in the existing `/tickets` path and keep their current `ownerId` values. Reads remain shared, but direct client writes are denied. Create, update, and delete requests go through authenticated callable Cloud Functions; create and update use a Realtime Database transaction across all tickets to enforce the 25-seat maximum atomically and retain per-ticket ownership checks. Existing records are not migrated or deleted. Legacy records without an owner remain visible but cannot be edited or deleted.
 
-Enable Anonymous Authentication in Firebase before using the app. Install dependencies and run the ownership/rules tests against the local Auth and Database emulators:
+Enable Anonymous and Google providers in Firebase Authentication. Configure authorized OAuth domains and the Firebase Realtime Database. Install dependencies and run the authorization, privacy, and concurrent-capacity tests against the local emulators:
 
 ```sh
 npm install
 npm run test:security
 ```
 
-Deploy the static site to Firebase Hosting:
+Set the provider keys as Firebase Functions secrets (never add them to `index.html`, `.env` committed to Git, or client configuration):
+
+```sh
+firebase functions:secrets:set TMDB_API_KEY
+firebase functions:secrets:set MDBLIST_API_KEY
+```
+
+`TMDB_API_KEY` powers catalog search, official TMDB posters, synopses, runtime, and TMDB ratings. `MDBLIST_API_KEY` provides IMDb, Rotten Tomatoes, and Letterboxd ratings when MDBList supplies them. The backend proxy caches successful catalog responses in memory for six hours, limits refresh requests per account, handles provider timeouts, and labels missing ratings as unavailable. If either secret is not configured, the list and personal progress remain usable while metadata stays unavailable.
+
+Deploy the static site, database rules, and functions:
 
 ```sh
 firebase login
-firebase deploy --only hosting --project doom-9ac4c
+firebase deploy --only hosting,database,functions --project doom-9ac4c
 ```
 
-The deployment uses the Firebase-provided `doom-9ac4c.web.app` and `doom-9ac4c.firebaseapp.com` domains. Database rules are deployed separately with `firebase deploy --only database --project doom-9ac4c`; review and merge any existing production/admin rules before deploying because this replaces the live rules. The displayed remaining-seat count is checked by the client for normal booking flows; direct client writes cannot guarantee the global seat limit under concurrent or modified clients.
+The deployment uses the Firebase-provided `doom-9ac4c.web.app` and `doom-9ac4c.firebaseapp.com` domains. Review production rules before deployment; the rules file is authoritative for the database paths in this application.
 
 ## Booking confirmation effect
 

@@ -5,6 +5,6 @@
     "functions"
   ],
   "scripts": {
-    "test:security": "npx --yes firebase-tools@15.39.0 emulators:exec --project demo-doom --only auth,database \"npm test --workspace functions\""
+    "test:security": "npx --yes firebase-tools@15.39.0 emulators:exec --project demo-doom --only auth,database,functions \"npm test --workspace functions\""
   }
 }
