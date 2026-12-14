@@ -1698,17 +1698,13 @@
       font-size: 11px;
     }
 
-    .rating-icon {
+    .rating-icon, .rating-logo {
       display: grid;
       width: 25px;
       height: 25px;
       flex: 0 0 25px;
       place-items: center;
-      border: 1px solid rgba(242, 183, 5, 0.45);
-      border-radius: 50%;
-      color: var(--gold-light);
-      font-size: 9px;
-      font-weight: 800;
+      border-radius: 4px;
     }
 
     .rating-item strong {
@@ -1962,10 +1958,8 @@
   <section class="hero">
     <div class="hero-container">
       <div class="title-wrapper">
-        <div class="marvel-badge"><span class="ms-box">MARVEL</span><span class="ms-name">STUDIOS</span></div>
-        <h1 class="av-title">AVENGERS</h1>
-        <div class="doomsday-line" aria-hidden="true"></div>
-        <h2 class="doomsday-sub">DOOMSDAY</h2>
+        <img src="assets/avengers-doomsday-logo.png" alt="AVENGERS: DOOMSDAY" class="hero-logo">
+        <h1 class="sr-only">AVENGERS: DOOMSDAY</h1>
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
@@ -2354,15 +2348,16 @@ function renderCatalog(){
     overview.textContent=item.overview||"Synopsis unavailable until TMDB API credentials are configured.";
     const ratings=document.createElement("div");
     ratings.className="ratings-grid";
+    const logoKeys=["imdb","rottenTomatoes","rottenTomatoesPopcorn","tmdb","letterboxd","metacritic","trakt"];
     [
-      ["IMDb","imdb","IM"],
-      ["Rotten Tomatoes","rottenTomatoes","RT"],
-      ["RT Popcorn","rottenTomatoesPopcorn","RTP"],
-      ["TMDB","tmdb","TM"],
-      ["Letterboxd","letterboxd","LB"],
-      ["Metacritic","metacritic","MC"],
-      ["Trakt","trakt","TR"]
-    ].forEach(([label,key,icon])=>{
+      ["IMDb","imdb"],
+      ["Rotten Tomatoes","rottenTomatoes"],
+      ["RT Popcorn","rottenTomatoesPopcorn"],
+      ["TMDB","tmdb"],
+      ["Letterboxd","letterboxd"],
+      ["Metacritic","metacritic"],
+      ["Trakt","trakt"]
+    ].forEach(([label,key])=>{
       const rating=item.ratings?.[key];
       const ratingCard=document.createElement("a");
       ratingCard.className="rating-item";
@@ -2370,9 +2365,11 @@ function renderCatalog(){
       ratingCard.target="_blank";
       ratingCard.rel="noopener noreferrer";
       ratingCard.title=rating?.source?`Visit ${label}`:"Rating unavailable";
-      const brandIcon=document.createElement("span");
-      brandIcon.className="rating-icon";
-      brandIcon.textContent=icon;
+      const brandIcon=document.createElement("img");
+      brandIcon.className="rating-logo";
+      const ext=key==="tmdb"||key==="metacritic"?"png":(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn")?"webp":"png";
+      brandIcon.src=`assets/logos/${key}.${ext}`;
+      brandIcon.alt=label;
       const name=document.createElement("span");
       name.textContent=label;
       const value=document.createElement("strong");
@@ -2534,6 +2531,9 @@ const audioStatus = $("audioStatus");
 const audioHint = $("audioHint");
 let confirmationBurstTimer=null;
 let backgroundPlayPending=false;
+
+backgroundAudio.volume = 0.6;
+bookingConfirmationAudio.volume = 1.0;
 
 function playBookingConfirmationAudio(){
   if(!bookingConfirmationAudio.paused&&!bookingConfirmationAudio.ended)return;
