@@ -11,7 +11,7 @@
       },
       "rottenTomatoes": {
         "value": 82,
-        "source": "https://www.rottentomatoes.com/m/x_men"
+        "source": "https://www.rottentomatoes.com/m/xmen"
       },
       "tmdb": {
         "value": 7.8,
@@ -23,7 +23,7 @@
       },
       "rottenTomatoesPopcorn": {
         "value": 85,
-        "source": "https://www.rottentomatoes.com/m/x_man"
+        "source": "https://www.rottentomatoes.com/m/xmen"
       },
       "metacritic": {
         "value": 68,
@@ -131,7 +131,7 @@
       },
       "rottenTomatoesPopcorn": {
         "value": 92,
-        "source": "https://www.rottentomatoes.com/m/the_avengers"
+        "source": "https://www.rottentomatoes.com/m/marvels_the_avengers"
       },
       "metacritic": {
         "value": 69,
