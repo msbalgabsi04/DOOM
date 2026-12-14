@@ -11,7 +11,7 @@
       },
       "rottenTomatoes": {
         "value": 82,
-        "source": "https://www.rottentomatoes.com/m/x_man"
+        "source": "https://www.rottentomatoes.com/m/x_men"
       },
       "tmdb": {
         "value": 7.8,
@@ -19,7 +19,7 @@
       },
       "letterboxd": {
         "value": 7.8,
-        "source": "https://letterboxd.com/film/x-men-2000/"
+        "source": "https://letterboxd.com/film/x-men/"
       },
       "rottenTomatoesPopcorn": {
         "value": 85,
@@ -43,19 +43,19 @@
     "ratings": {
       "imdb": {
         "value": 7.5,
-        "source": "https://www.imdb.com/title/tt0367510/"
+        "source": "https://www.imdb.com/title/tt0290334/"
       },
       "rottenTomatoes": {
         "value": 85,
-        "source": "https://www.rottentomatoes.com/m/x2"
+        "source": "https://www.rottentomatoes.com/m/x2_xmen_united"
       },
       "tmdb": {
         "value": 7.5,
-        "source": "https://www.themoviedb.org/movie/110"
+        "source": "https://www.themoviedb.org/movie/36668"
       },
       "letterboxd": {
         "value": 7.5,
-        "source": "https://letterboxd.com/film/x2-x-men-united/"
+        "source": "https://letterboxd.com/film/x2/"
       },
       "rottenTomatoesPopcorn": {
         "value": 88,
@@ -63,7 +63,7 @@
       },
       "metacritic": {
         "value": 68,
-        "source": "https://www.metacritic.com/movie/x2"
+        "source": "https://www.metacritic.com/movie/x2-x-men-united"
       },
       "trakt": {
         "value": 7.3,
@@ -79,7 +79,7 @@
     "ratings": {
       "imdb": {
         "value": 7.8,
-        "source": "https://www.imdb.com/title/tt1679252/"
+        "source": "https://www.imdb.com/title/tt0458339/"
       },
       "rottenTomatoes": {
         "value": 80,
@@ -87,7 +87,7 @@
       },
       "tmdb": {
         "value": 7.8,
-        "source": "https://www.themoviedb.org/movie/1345"
+        "source": "https://www.themoviedb.org/movie/1771"
       },
       "letterboxd": {
         "value": 7.8,
@@ -115,19 +115,19 @@
     "ratings": {
       "imdb": {
         "value": 8,
-        "source": "https://www.imdb.com/title/tt1485976/"
+        "source": "https://www.imdb.com/title/tt0848228/"
       },
       "rottenTomatoes": {
         "value": 91,
-        "source": "https://www.rottentomatoes.com/m/the_avengers"
+        "source": "https://www.rottentomatoes.com/m/marvels_the_avengers"
       },
       "tmdb": {
         "value": 8,
-        "source": "https://www.themoviedb.org/movie/24498"
+        "source": "https://www.themoviedb.org/movie/24428"
       },
       "letterboxd": {
         "value": 8,
-        "source": "https://letterboxd.com/film/the-avengers/"
+        "source": "https://letterboxd.com/film/the-avengers-2012/"
       },
       "rottenTomatoesPopcorn": {
         "value": 92,
@@ -159,7 +159,7 @@
       },
       "tmdb": {
         "value": 8.4,
-        "source": "https://www.themoviedb.org/movie/274720"
+        "source": "https://www.themoviedb.org/movie/299536"
       },
       "letterboxd": {
         "value": 8.5,
@@ -195,7 +195,7 @@
       },
       "tmdb": {
         "value": 8.4,
-        "source": "https://www.themoviedb.org/movie/299536"
+        "source": "https://www.themoviedb.org/movie/299534"
       },
       "letterboxd": {
         "value": 8.3,
@@ -223,7 +223,7 @@
     "ratings": {
       "imdb": {
         "value": 8.6,
-        "source": "https://www.imdb.com/title/tt6469452/"
+        "source": "https://www.imdb.com/title/tt9140554/"
       },
       "rottenTomatoes": {
         "value": 93,
@@ -247,7 +247,7 @@
       },
       "trakt": {
         "value": 8.3,
-        "source": "https://trakt.tv/shows/loki-2021"
+        "source": "https://trakt.tv/shows/loki"
       }
     }
   },
@@ -259,7 +259,7 @@
     "ratings": {
       "imdb": {
         "value": 7.5,
-        "source": "https://www.imdb.com/title/tt12287158/"
+        "source": "https://www.imdb.com/title/tt9335428/"
       },
       "rottenTomatoes": {
         "value": 92,
@@ -267,7 +267,7 @@
       },
       "tmdb": {
         "value": 7.5,
-        "source": "https://www.themoviedb.org/movie/453395"
+        "source": "https://www.themoviedb.org/movie/566525"
       },
       "letterboxd": {
         "value": 7.5,
@@ -295,7 +295,7 @@
     "ratings": {
       "imdb": {
         "value": 8.1,
-        "source": "https://www.imdb.com/title/tt10838180/"
+        "source": "https://www.imdb.com/title/tt10872600/"
       },
       "rottenTomatoes": {
         "value": 93,
@@ -303,7 +303,7 @@
       },
       "tmdb": {
         "value": 8.1,
-        "source": "https://www.themoviedb.org/movie/594212"
+        "source": "https://www.themoviedb.org/movie/634649"
       },
       "letterboxd": {
         "value": 8.1,
@@ -331,7 +331,7 @@
     "ratings": {
       "imdb": {
         "value": 7.5,
-        "source": "https://www.imdb.com/title/tt1997380/"
+        "source": "https://www.imdb.com/title/tt9419884/"
       },
       "rottenTomatoes": {
         "value": 75,
@@ -339,7 +339,7 @@
       },
       "tmdb": {
         "value": 7.5,
-        "source": "https://www.themoviedb.org/movie/453310"
+        "source": "https://www.themoviedb.org/movie/453395"
       },
       "letterboxd": {
         "value": 7.6,
@@ -367,7 +367,7 @@
     "ratings": {
       "imdb": {
         "value": 6.7,
-        "source": "https://www.imdb.com/title/tt22565468/"
+        "source": "https://www.imdb.com/title/tt9114286/"
       },
       "rottenTomatoes": {
         "value": 84,
@@ -375,7 +375,7 @@
       },
       "tmdb": {
         "value": 6.7,
-        "source": "https://www.themoviedb.org/movie/529644"
+        "source": "https://www.themoviedb.org/movie/505642"
       },
       "rottenTomatoesPopcorn": {
         "value": 84,
@@ -403,11 +403,11 @@
     "ratings": {
       "imdb": {
         "value": 6.4,
-        "source": "https://www.imdb.com/title/tt31464342/"
+        "source": "https://www.imdb.com/title/tt6263850/"
       },
       "tmdb": {
         "value": 7.8,
-        "source": "https://www.themoviedb.org/movie/504800"
+        "source": "https://www.themoviedb.org/movie/533535"
       },
       "rottenTomatoes": {
         "value": 79,
@@ -419,15 +419,15 @@
       },
       "letterboxd": {
         "value": 7.8,
-        "source": "https://letterboxd.com/film/deadpool-and-wolverine/"
+        "source": "https://letterboxd.com/film/deadpool-wolverine/"
       },
       "metacritic": {
         "value": 56,
-        "source": "https://www.metacritic.com/movie/deadpool-and-wolverine"
+        "source": "https://www.metacritic.com/movie/deadpool-wolverine"
       },
       "trakt": {
         "value": 6.8,
-        "source": "https://trakt.tv/movies/deadpool-and-wolverine-2024"
+        "source": "https://trakt.tv/movies/deadpool-wolverine-2024"
       }
     }
   },
@@ -439,7 +439,7 @@
     "ratings": {
       "imdb": {
         "value": 6.5,
-        "source": "https://www.imdb.com/title/tt27582123/"
+        "source": "https://www.imdb.com/title/tt14513804/"
       },
       "rottenTomatoes": {
         "value": 65,
@@ -451,7 +451,7 @@
       },
       "tmdb": {
         "value": 6.5,
-        "source": "https://www.themoviedb.org/movie/1314451"
+        "source": "https://www.themoviedb.org/movie/823464"
       },
       "letterboxd": {
         "value": 6.5,
@@ -475,7 +475,7 @@
     "ratings": {
       "imdb": {
         "value": 6,
-        "source": "https://www.imdb.com/title/tt28580858/"
+        "source": "https://www.imdb.com/title/tt20964812/"
       },
       "rottenTomatoes": {
         "value": 85,
@@ -487,15 +487,15 @@
       },
       "tmdb": {
         "value": 6,
-        "source": "https://www.themoviedb.org/movie/1015941"
+        "source": "https://www.themoviedb.org/movie/985617"
       },
       "letterboxd": {
         "value": 6,
-        "source": "https://letterboxd.com/film/thunderbolts/"
+        "source": "https://letterboxd.com/film/thunderbolts-2025/"
       },
       "metacritic": {
         "value": 55,
-        "source": "https://www.metacritic.com/movie/thunderbolts"
+        "source": "https://www.metacritic.com/movie/thunderbolts*"
       },
       "trakt": {
         "value": 6.2,
@@ -511,7 +511,7 @@
     "ratings": {
       "imdb": {
         "value": 6.2,
-        "source": "https://www.imdb.com/title/tt27582123/"
+        "source": "https://www.imdb.com/title/tt10676052/"
       },
       "rottenTomatoes": {
         "value": 75,
@@ -523,7 +523,7 @@
       },
       "tmdb": {
         "value": 6.2,
-        "source": "https://www.themoviedb.org/movie/1015942"
+        "source": "https://www.themoviedb.org/movie/617120"
       },
       "letterboxd": {
         "value": 6.2,

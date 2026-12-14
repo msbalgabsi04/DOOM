@@ -2345,11 +2345,8 @@ function renderCatalog(){
       name.textContent=label;
       const value=document.createElement("strong");
       value.textContent=rating?.value??"Unavailable";
-      const source=document.createElement("small");
-      source.className="rating-source";
-      source.textContent=rating?.source||"غير متاح";
       const details=document.createElement("span");
-      details.append(name,value,source);
+      details.append(name,value);
       ratingCard.append(brandIcon,details);
       ratings.appendChild(ratingCard);
     });
@@ -2396,7 +2393,8 @@ function renderCatalog(){
 }
 
 async function setWatched(id,season=null){
-  if(!currentUserId||!ticketDatabaseSdk||!firebaseDatabase){
+  if(!id || !currentUserId || !ticketDatabaseSdk || !firebaseDatabase){
+    if(!id) console.error("setWatched called with empty id");
     $("catalogStatus").textContent="سجّل الدخول إلى Google لحفظ قائمة المشاهدة.";
     return;
   }
