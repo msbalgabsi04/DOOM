@@ -25,7 +25,7 @@
               ".validate": "newData.isNumber() && newData.val() > 0"
             },
             "seasons": {
-              ".validate": "newData.isObject()",
+              ".validate": "newData.isString() == false && newData.isNumber() == false && newData.isBoolean() == false",
               "$season": {
                 ".validate": "newData.hasChildren(['watched', 'updatedAt'])",
                 "watched": {
