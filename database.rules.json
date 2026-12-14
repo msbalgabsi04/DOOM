@@ -17,12 +17,27 @@
         ".write": "auth != null && auth.uid === $uid",
         "watchProgress": {
           "$movieId": {
-            ".validate": "newData.hasChildren(['watched', 'updatedAt'])",
+            ".validate": "newData.hasChildren(['watched', 'updatedAt']) || newData.hasChildren(['seasons'])",
             "watched": {
               ".validate": "newData.isBoolean()"
             },
             "updatedAt": {
               ".validate": "newData.isNumber() && newData.val() > 0"
+            },
+            "seasons": {
+              ".validate": "newData.isObject()",
+              "$season": {
+                ".validate": "newData.hasChildren(['watched', 'updatedAt'])",
+                "watched": {
+                  ".validate": "newData.isBoolean()"
+                },
+                "updatedAt": {
+                  ".validate": "newData.isNumber() && newData.val() > 0"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
             },
             "$other": {
               ".validate": false

@@ -2,167 +2,305 @@
   {
     "id": "x-men-2000",
     "poster": "assets/posters/x-men-2000.jpg",
-    "overview": "Magneto and Professor X lead opposing sides of mutants in a fight for the future of their species.",
+    "overview": "في عالمٍ يتصارع فيه البشر العاديون والمتحولون ذوو القدرات الخارقة، تجند ريسيكلات البروفيسور «زافييه» فريقًا من الأبطال لمواجهة «ماغنيتو» الذي يطمح في غزو العالم.",
     "duration": "134 min",
     "ratings": {
-      "imdb": { "value": 7.8, "source": "https://www.imdb.com/title/tt0120906/" },
-      "rottenTomatoes": { "value": 82, "source": "https://www.rottentomatoes.com/m/x_man" },
-      "tmdb": { "value": 7.8, "source": "https://www.themoviedb.org/movie/1726" },
-      "letterboxd": { "value": 7.8, "source": "https://letterboxd.com/film/x-men-2000/" }
+      "imdb": {
+        "value": 7.8,
+        "source": "https://www.imdb.com/title/tt0120906/"
+      },
+      "rottenTomatoes": {
+        "value": 82,
+        "source": "https://www.rottentomatoes.com/m/x_man"
+      },
+      "tmdb": {
+        "value": 7.8,
+        "source": "https://www.themoviedb.org/movie/1726"
+      },
+      "letterboxd": {
+        "value": 7.8,
+        "source": "https://letterboxd.com/film/x-men-2000/"
+      }
     }
   },
   {
     "id": "x2-2003",
     "poster": "assets/posters/x2-2003.jpg",
-    "overview": "The X-Men band together to stop a mystical creature who's infiltrating the Pentagon.",
+    "overview": "يتحالف الأبطال المتحولون مع أعدائهم القدامى لمواجهة «السير وليام سترايكر» الذي يشن حملة ضد المتحولين، لتنشأ شراكة غير متوقعة بين الزعمين.",
     "duration": "181 min",
     "ratings": {
-      "imdb": { "value": 7.5, "source": "https://www.imdb.com/title/tt0367510/" },
-      "rottenTomatoes": { "value": 85, "source": "https://www.rottentomatoes.com/m/x2" },
-      "tmdb": { "value": 7.5, "source": "https://www.themoviedb.org/movie/110" },
-      "letterboxd": { "value": 7.5, "source": "https://letterboxd.com/film/x2-x-men-united/" }
+      "imdb": {
+        "value": 7.5,
+        "source": "https://www.imdb.com/title/tt0367510/"
+      },
+      "rottenTomatoes": {
+        "value": 85,
+        "source": "https://www.rottentomatoes.com/m/x2"
+      },
+      "tmdb": {
+        "value": 7.5,
+        "source": "https://www.themoviedb.org/movie/110"
+      },
+      "letterboxd": {
+        "value": 7.5,
+        "source": "https://letterboxd.com/film/x2-x-men-united/"
+      }
     }
   },
   {
     "id": "captain-america-the-first-avenger-2011",
     "poster": "assets/posters/captain-america-the-first-avenger-2011.jpg",
-    "overview": "A sickly man born in the 1940s becomes the super-soldier Captain America to fight the Red Skull in WWII.",
+    "overview": "في أربعينات القرن الماضي، يتحول الفتى النحيف «ستيف روجرز» إلى بطل خارق يُلقب بكابتن أمريكا لدعم المجهود الحربي ضد النازيين.",
     "duration": "124 min",
     "ratings": {
-      "imdb": { "value": 7.8, "source": "https://www.imdb.com/title/tt1679252/" },
-      "rottenTomatoes": { "value": 80, "source": "https://www.rottentomatoes.com/m/captain_america_the_first_avenger" },
-      "tmdb": { "value": 7.8, "source": "https://www.themoviedb.org/movie/1345" },
-      "letterboxd": { "value": 7.8, "source": "https://letterboxd.com/film/captain-america-the-first-avenger/" }
+      "imdb": {
+        "value": 7.8,
+        "source": "https://www.imdb.com/title/tt1679252/"
+      },
+      "rottenTomatoes": {
+        "value": 80,
+        "source": "https://www.rottentomatoes.com/m/captain_america_the_first_avenger"
+      },
+      "tmdb": {
+        "value": 7.8,
+        "source": "https://www.themoviedb.org/movie/1345"
+      },
+      "letterboxd": {
+        "value": 7.8,
+        "source": "https://letterboxd.com/film/captain-america-the-first-avenger/"
+      }
     }
   },
   {
     "id": "the-avengers-2012",
     "poster": "assets/posters/the-avengers-2012.jpg",
-    "overview": "Earth's mightiest heroes must band together to stop the Chitauri invasion of New York.",
+    "overview": "يجمع «نيك فيوري» أبطال الأرض الخارقين من «أيرون مان» و«كابتن أمريكا» و«ثور» لمواجهة غزو «الشيتاوري» الذي تقوده «لوكي».",
     "duration": "143 min",
     "ratings": {
-      "imdb": { "value": 8.0, "source": "https://www.imdb.com/title/tt1485976/" },
-      "rottenTomatoes": { "value": 91, "source": "https://www.rottentomatoes.com/m/the_avengers" },
-      "tmdb": { "value": 8.0, "source": "https://www.themoviedb.org/movie/24498" },
-      "letterboxd": { "value": 8.0, "source": "https://letterboxd.com/film/the-avengers/" }
+      "imdb": {
+        "value": 8,
+        "source": "https://www.imdb.com/title/tt1485976/"
+      },
+      "rottenTomatoes": {
+        "value": 91,
+        "source": "https://www.rottentomatoes.com/m/the_avengers"
+      },
+      "tmdb": {
+        "value": 8,
+        "source": "https://www.themoviedb.org/movie/24498"
+      },
+      "letterboxd": {
+        "value": 8,
+        "source": "https://letterboxd.com/film/the-avengers/"
+      }
     }
   },
   {
     "id": "avengers-infinity-war-2018",
     "poster": "assets/posters/avengers-infinity-war-2018.jpg",
-    "overview": "The Avengers and their allies must stop Thanos from acquiring all six Infinity Stones.",
+    "overview": "في سباق زمني محموم، يسعى «ثانوس» لجمع أحجار الإنفينتي الستة ليكمل قفاز الخلود ويعيد توازن الكون على طريقته.",
     "duration": "149 min",
     "ratings": {
-      "imdb": { "value": 8.4, "source": "https://www.imdb.com/title/tt4154756/" },
-      "rottenTomatoes": { "value": 85, "source": "https://www.rottentomatoes.com/m/avengers_infinity_war" },
-      "tmdb": { "value": 8.4, "source": "https://www.themoviedb.org/movie/274720" },
-      "letterboxd": { "value": 8.5, "source": "https://letterboxd.com/film/avengers-infinity-war/" }
+      "imdb": {
+        "value": 8.4,
+        "source": "https://www.imdb.com/title/tt4154756/"
+      },
+      "rottenTomatoes": {
+        "value": 85,
+        "source": "https://www.rottentomatoes.com/m/avengers_infinity_war"
+      },
+      "tmdb": {
+        "value": 8.4,
+        "source": "https://www.themoviedb.org/movie/274720"
+      },
+      "letterboxd": {
+        "value": 8.5,
+        "source": "https://letterboxd.com/film/avengers-infinity-war/"
+      }
     }
   },
   {
     "id": "avengers-endgame-2019",
     "poster": "assets/posters/avengers-endgame-2019.jpg",
-    "overview": "The survivors of the snap battle Thanos to avenge those lost and restore order to the universe.",
+    "overview": "بعد انتصار «ثانوس» الساحق، يتجمع الناجون من الأبطال في محاولة أخيرة للسفر عبر الزمن واستعادة ما فُقد.",
     "duration": "181 min",
     "ratings": {
-      "imdb": { "value": 8.4, "source": "https://www.imdb.com/title/tt4154796/" },
-      "rottenTomatoes": { "value": 94, "source": "https://www.rottentomatoes.com/m/avengers_endgame" },
-      "tmdb": { "value": 8.4, "source": "https://www.themoviedb.org/movie/299536" },
-      "letterboxd": { "value": 8.3, "source": "https://letterboxd.com/film/avengers-endgame/" }
+      "imdb": {
+        "value": 8.4,
+        "source": "https://www.imdb.com/title/tt4154796/"
+      },
+      "rottenTomatoes": {
+        "value": 94,
+        "source": "https://www.rottentomatoes.com/m/avengers_endgame"
+      },
+      "tmdb": {
+        "value": 8.4,
+        "source": "https://www.themoviedb.org/movie/299536"
+      },
+      "letterboxd": {
+        "value": 8.3,
+        "source": "https://letterboxd.com/film/avengers-endgame/"
+      }
     }
   },
   {
     "id": "loki-2021",
     "poster": "assets/posters/loki-2021.jpg",
-    "overview": "The God of Mischief escapes the Avengers and embarks on a quest to find his true identity.",
+    "overview": "بعد هروبه أثناء أحداث «إندجايم»، يُجبر إله الأذى «لوكي» على العمل مع منظمة «السلطة الزمنية» لإصلاح خط الزمن.",
     "duration": "69 min",
     "ratings": {
-      "imdb": { "value": 8.6, "source": "https://www.imdb.com/title/tt6469452/" },
-      "rottenTomatoes": { "value": 93, "source": "https://www.rottentomatoes.com/tv/loki" }
+      "imdb": {
+        "value": 8.6,
+        "source": "https://www.imdb.com/title/tt6469452/"
+      },
+      "rottenTomatoes": {
+        "value": 93,
+        "source": "https://www.rottentomatoes.com/tv/loki"
+      }
     }
   },
   {
     "id": "shang-chi-2021",
     "poster": "assets/posters/shang-chi-2021.jpg",
-    "overview": "A master martial artist confronts his past when he's drawn into the mystical Ten Rings organization.",
+    "overview": "يعيش «شانغ تشي» حياة عادية متنكرًا، حتى تجبره منظمة «حلقة العشر حلقات» على مواجهة ماضيه العائلي.",
     "duration": "132 min",
     "ratings": {
-      "imdb": { "value": 7.5, "source": "https://www.imdb.com/title/tt12287158/" },
-      "rottenTomatoes": { "value": 92, "source": "https://www.rottentomatoes.com/m/shang_chi_and_the_legend_of_the_ten_rings" },
-      "tmdb": { "value": 7.5, "source": "https://www.themoviedb.org/movie/453395" },
-      "letterboxd": { "value": 7.5, "source": "https://letterboxd.com/film/shang-chi-and-the-legend-of-the-ten-rings/" }
+      "imdb": {
+        "value": 7.5,
+        "source": "https://www.imdb.com/title/tt12287158/"
+      },
+      "rottenTomatoes": {
+        "value": 92,
+        "source": "https://www.rottentomatoes.com/m/shang_chi_and_the_legend_of_the_ten_rings"
+      },
+      "tmdb": {
+        "value": 7.5,
+        "source": "https://www.themoviedb.org/movie/453395"
+      },
+      "letterboxd": {
+        "value": 7.5,
+        "source": "https://letterboxd.com/film/shang-chi-and-the-legend-of-the-ten-rings/"
+      }
     }
   },
   {
     "id": "spider-man-no-way-home-2021",
     "poster": "assets/posters/spider-man-no-way-home-2021.jpg",
-    "overview": "With the world knowing Spider-Man's identity, Doctor Strange casts a spell that goes awry.",
+    "overview": "بعد انكشاف هويته أمام العالم، يطلب «بيتر باركر» مساعدة «دكتور سترينج» فيحول الخطأ السحري الأبعاد إلى فوضى متعددة الأكوان.",
     "duration": "148 min",
     "ratings": {
-      "imdb": { "value": 8.1, "source": "https://www.imdb.com/title/tt10838180/" },
-      "rottenTomatoes": { "value": 93, "source": "https://www.rottentomatoes.com/m/spider_man_no_way_home" },
-      "tmdb": { "value": 8.1, "source": "https://www.themoviedb.org/movie/594212" },
-      "letterboxd": { "value": 8.1, "source": "https://letterboxd.com/film/spider-man-no-way-home/" }
+      "imdb": {
+        "value": 8.1,
+        "source": "https://www.imdb.com/title/tt10838180/"
+      },
+      "rottenTomatoes": {
+        "value": 93,
+        "source": "https://www.rottentomatoes.com/m/spider_man_no_way_home"
+      },
+      "tmdb": {
+        "value": 8.1,
+        "source": "https://www.themoviedb.org/movie/594212"
+      },
+      "letterboxd": {
+        "value": 8.1,
+        "source": "https://letterboxd.com/film/spider-man-no-way-home/"
+      }
     }
   },
   {
     "id": "doctor-strange-multiverse-of-madness-2022",
     "poster": "assets/posters/doctor-strange-multiverse-of-madness-2022.jpg",
-    "overview": "Doctor Strange battles for the stability of the multiverse after Clea seeks help from another dimension.",
+    "overview": "يخوض «دكتور سترينج» رحلة خطيرة عبر الأكوان المتوازية لمواجهة تهديد غامض يهدد مستقبل الكون، بمساعدة «واندا ماكسيموف» في نسخته البديلة.",
     "duration": "126 min",
     "ratings": {
-      "imdb": { "value": 7.5, "source": "https://www.imdb.com/title/tt1997380/" },
-      "rottenTomatoes": { "value": 75, "source": "https://www.rottentomatoes.com/m/doctor_strange_in_the_multiverse_of_madness" },
-      "tmdb": { "value": 7.5, "source": "https://www.themoviedb.org/movie/453310" },
-      "letterboxd": { "value": 7.6, "source": "https://letterboxd.com/film/doctor-strange-in-the-multiverse-of-madness/" }
+      "imdb": {
+        "value": 7.5,
+        "source": "https://www.imdb.com/title/tt1997380/"
+      },
+      "rottenTomatoes": {
+        "value": 75,
+        "source": "https://www.rottentomatoes.com/m/doctor_strange_in_the_multiverse_of_madness"
+      },
+      "tmdb": {
+        "value": 7.5,
+        "source": "https://www.themoviedb.org/movie/453310"
+      },
+      "letterboxd": {
+        "value": 7.6,
+        "source": "https://letterboxd.com/film/doctor-strange-in-the-multiverse-of-madness/"
+      }
     }
   },
   {
     "id": "black-panther-wakanda-forever-2022",
     "poster": "assets/posters/black-panther-wakanda-forever-2022.jpg",
-    "overview": "The people of Wakanda fight to protect their nation from the underwater nation of Talokan.",
+    "overview": "بعد رحيل الملك «تشالا»، تواجه ملكة «واكاندا» وشعبها تهديدًا بحريًا من أمة «تالوكان» بقيادة «نامور».",
     "duration": "161 min",
     "ratings": {
-      "imdb": { "value": 6.7, "source": "https://www.imdb.com/title/tt11380828/" },
-      "rottenTomatoes": { "value": 78, "source": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever" },
-      "tmdb": { "value": 6.7, "source": "https://www.themoviedb.org/movie/529644" }
+      "imdb": {
+        "value": 6.7,
+        "source": "https://www.imdb.com/title/tt22565468/"
+      },
+      "rottenTomatoes": {
+        "value": 78,
+        "source": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever"
+      },
+      "tmdb": {
+        "value": 6.7,
+        "source": "https://www.themoviedb.org/movie/529644"
+      }
     }
   },
   {
     "id": "deadpool-and-wolverine-2024",
     "poster": "assets/posters/deadpool-and-wolverine-2024.jpg",
-    "overview": "Deadpool tries to escape the TVA and finds an unlikely friend in a broken Wolverine.",
+    "overview": "يتحالف «ديدبول» المزعج مع «وولفرين» المتردد في رحلة عبر المولتيفرس لإنقاذ عالمهما من الدمار الشامل.",
     "duration": "128 min",
     "ratings": {
-      "imdb": { "value": 6.4, "source": "https://www.imdb.com/title/tt11380828/" },
-      "tmdb": { "value": 7.8, "source": "https://www.themoviedb.org/movie/504800" }
+      "imdb": {
+        "value": 6.4,
+        "source": "https://www.imdb.com/title/tt31464342/"
+      },
+      "tmdb": {
+        "value": 7.8,
+        "source": "https://www.themoviedb.org/movie/504800"
+      }
     }
   },
   {
     "id": "captain-america-brave-new-world-2025",
     "poster": "assets/posters/captain-america-brave-new-world-2025.jpg",
-    "overview": "President Cap faces a new threat when a Titan army arrives on Earth.",
+    "overview": "يجد «سام ويلسون» نفسه في صراع سياسي وعسكري معقد عندما تظهر مؤامرة عالمية تهدد استقرار الأرض.",
     "duration": "104 min",
     "ratings": {
-      "imdb": { "value": 6.5, "source": "https://www.imdb.com/title/tt11380828/" }
+      "imdb": {
+        "value": 6.5,
+        "source": "https://www.imdb.com/title/tt27582123/"
+      }
     }
   },
   {
     "id": "thunderbolts-2025",
     "poster": "assets/posters/thunderbolts-2025.jpg",
-    "overview": "A team of villains and anti-heroes form a mission to redeem their pasts for the U.S. government.",
+    "overview": "تشكل «يلينا بيلوفا» فريقًا غير تقليدي من الأبطال الخارقين السابقين في مهمة سرية خطيرة بمكافحة الإرهاب.",
     "duration": "107 min",
     "ratings": {
-      "imdb": { "value": 6.0, "source": "https://www.imdb.com/title/tt11380828/" }
+      "imdb": {
+        "value": 6,
+        "source": "https://www.imdb.com/title/tt28580858/"
+      }
     }
   },
   {
     "id": "fantastic-four-first-steps-2025",
     "poster": "assets/posters/fantastic-four-first-steps-2025.jpg",
-    "overview": "A family of super-powered explorers face cosmic threats while protecting Earth.",
+    "overview": "تواجه عائلة «فانتاستيك فور» الخارقة التهديد الكوني الأول للأرض في عالم موازٍ بستينات القرن الماضي مع ظهور «غالاكتوس».",
     "duration": "104 min",
     "ratings": {
-      "imdb": { "value": 6.2, "source": "https://www.imdb.com/title/tt11380828/" }
+      "imdb": {
+        "value": 6.2,
+        "source": "https://www.imdb.com/title/tt27582123/"
+      }
     }
   }
 ]
