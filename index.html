@@ -64,9 +64,21 @@
       overflow: hidden;
       background-color: #070b12;
       background-image: url("assets/doomsday-background.jpg");
-      background-position: center center;
+      background-position: 65% center;
       background-repeat: no-repeat;
       background-size: cover;
+    }
+
+    @media (max-width: 900px) {
+      .poster-bg {
+        background-position: 70% center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .poster-bg {
+        background-position: 75% center;
+      }
     }
 
     .poster-bg::before {
