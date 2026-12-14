@@ -3,8 +3,13 @@
     ".read": false,
     ".write": false,
     "tickets": {
-      ".read": "auth != null",
-      ".write": false
+      "$ticketId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || newData.child('ownerId').val() === auth.uid)",
+        "$other": {
+          ".validate": "newData.hasChildren(['id','name','seatCount','excite','msg','ticketCode','ownerId','ts'])"
+        }
+      }
     },
     "users": {
       "$uid": {

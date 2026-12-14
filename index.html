@@ -2162,8 +2162,6 @@ let currentUserId=null;
 let ticketDatabaseSdk=null;
 let firebaseAuth=null;
 let firebaseAuthSdk=null;
-let callableFunctions=null;
-let firebaseFunctionsSdk=null;
 let firebaseDatabase=null;
 let watchProgressRef=null;
 let watchProgress={};
@@ -2324,17 +2322,17 @@ function renderCatalog(){
     });
     const updated=document.createElement("p");
     updated.className="rating-update";
-    const updatedAt=item.ratings?.tmdb?.updatedAt||catalogUpdatedAt;
+    const updatedAt=item.ratings?.tmdb?.source||catalogUpdatedAt;
     updated.textContent=updatedAt
-      ?`Sources: TMDB / MDBList · Updated ${new Date(updatedAt).toLocaleDateString()}`
-      :"Sources: TMDB / MDBList · Not updated";
+      ?`Sources: TMDB · Updated ${new Date().toISOString().split('T')[0]}`
+      :"Sources: Local bundle · Not updated";
     const button=document.createElement("button");
     button.className="watched-button";
     button.type="button";
     button.dataset.watchId=entry.id;
     button.setAttribute("aria-pressed",String(watched));
-    button.disabled=!currentUserId||!firebaseDatabase;
-    button.textContent=watched?"Watched ✓":"Mark as watched";
+    button.disabled=!currentUserId||!ticketDatabaseSdk;
+    button.textContent=watched?"تم المشاهدة ✓":"علامة كماشاهدة";
     content.append(title,meta,overview,ratings,updated,button);
     card.appendChild(content);
     grid.appendChild(card);
@@ -2359,28 +2357,20 @@ async function setWatched(id){
 }
 
 async function loadDoomsdayCatalog(){
-  if(!HAS_FIREBASE)return;
-  await firebaseReady;
-  if(!callableFunctions||!firebaseFunctionsSdk)return;
   try{
-    $("catalogStatus").textContent="Loading official posters, synopses and current ratings...";
-    const response=await firebaseFunctionsSdk.httpsCallable(callableFunctions,"getDoomsdayCatalog")({});
-    catalogItems=response.data.items||[];
-    catalogUpdatedAt=response.data.updatedAt||null;
-    const metadataFailures=catalogItems.filter(item=>item.metadataError).length;
-    const ratingsFailures=catalogItems.filter(item=>item.mdblistUnavailable).length;
-    $("catalogStatus").textContent=metadataFailures
-      ?`${metadataFailures} items could not be loaded from TMDB. Missing data and ratings are shown as unavailable.`
-      :ratingsFailures
-        ?"TMDB metadata loaded; MDBList ratings are temporarily unavailable for some items."
-        :"Metadata from TMDB · ratings from TMDB and MDBList. Unavailable scores are not estimated.";
+    $("catalogStatus").textContent="جارٍ تحميل بيانات السينما...";
+    const response=await fetch("data/catalog.json");
+    if(!response.ok)throw new Error("Failed to load catalog");
+    catalogItems=await response.json();
+    catalogUpdatedAt=new Date().toISOString();
+    const failures=catalogItems.filter(item=>!item.overview||!item.poster).length;
+    $("catalogStatus").textContent=failures>0
+      ?`تحذير: ${failures} من الأصول غير متوفرة.`
+      :"البيانات مُحمّلة من ملف الكتلة المحلي.";
     renderCatalog();
   }catch(error){
-    const code=String(error?.code||"").toLowerCase();
-    $("catalogStatus").textContent=code.includes("failed-precondition")
-      ?"TMDB_API_KEY and MDBLIST_API_KEY must be configured as Firebase Functions secrets to load posters, synopses and ratings."
-      :"Metadata is temporarily unavailable; no rating values have been substituted.";
-    console.error("Could not load the Doomsday catalog:",error);
+    $("catalogStatus").textContent="تعذّر تحميل بيانات السينما؛ استخدم البيانات الأساسية.";
+    console.error("Could not load bundled catalog:",error);
   }
 }
 
@@ -2819,8 +2809,8 @@ cards.addEventListener("click",async event=>{
   try{
     if(HAS_FIREBASE){
       await firebaseReady;
-      if(!callableFunctions||!currentUserId)throw new Error("Ticket service is not ready");
-      await firebaseFunctionsSdk.httpsCallable(callableFunctions,"deleteTicket")({ticketId});
+      if(!ticketDatabaseSdk||!currentUserId)throw new Error("Ticket service is not ready");
+      await ticketDatabaseSdk.remove(ticketDatabaseSdk.ref(firebaseDatabase,"tickets/"+ticketId));
       bookingStatus.textContent="تم حذف الحجز.";
     }else{
       const nextList=localList.filter(ticket=>String(ticket.id)!==ticketId);
@@ -2863,17 +2853,15 @@ function ticketsFromSnapshot(snapshot){
 }
 
 async function connectSharedTickets(){
-  const [appSdk,authSdk,dbSdk,functionsSdk]=await Promise.all([
+  const [appSdk,authSdk,dbSdk]=await Promise.all([
     import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
     import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js")
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
   ]);
   const app=appSdk.getApps().length?appSdk.getApp():appSdk.initializeApp(CONFIG);
   const auth=authSdk.getAuth(app);
   firebaseAuth=auth;
   firebaseAuthSdk=authSdk;
-  firebaseFunctionsSdk=functionsSdk;
   await authSdk.setPersistence(auth,authSdk.browserLocalPersistence);
   await auth.authStateReady();
   if(!auth.currentUser)await authSdk.signInAnonymously(auth);
@@ -2881,7 +2869,6 @@ async function connectSharedTickets(){
   firebaseDatabase=database;
   sharedTicketsRef=dbSdk.ref(database,"tickets");
   ticketDatabaseSdk=dbSdk;
-  callableFunctions=functionsSdk.getFunctions(app,"us-central1");
   authSdk.onAuthStateChanged(auth,user=>{
     currentUser=user;
     currentUserId=user?.uid||null;
@@ -2966,7 +2953,7 @@ ticketForm.addEventListener("submit",async event=>{
     excite:exciteVal,
     msg:$("msg").value.trim(),
     ticketCode:existingTicket?.ticketCode||makeLocalTicketCode(),
-    ownerId:existingTicket?.ownerId||LOCAL_OWNER_ID,
+    ownerId:isEditing?(existingTicket?.ownerId||currentUserId):currentUserId,
     ts:existingTicket?.ts||Date.now()
   };
   bookingInProgress=true;
@@ -2980,24 +2967,37 @@ ticketForm.addEventListener("submit",async event=>{
   try{
     if(HAS_FIREBASE){
       await firebaseReady;
-      if(!callableFunctions||!currentUserId)throw new Error("Ticket service is not ready");
+      if(!ticketDatabaseSdk||!currentUserId)throw new Error("Ticket service is not ready");
+
+      const ticketRef=ticketDatabaseSdk.ref(firebaseDatabase,"tickets/"+String(ticket.id));
 
       if(isEditing){
-        await firebaseFunctionsSdk.httpsCallable(callableFunctions,"updateTicket")({
-          ticketId:String(ticket.id),
+        await ticketDatabaseSdk.update(ticketRef,{
           name:ticket.name,
           seatCount:ticket.seatCount,
           excite:ticket.excite,
-          msg:ticket.msg
+          msg:ticket.msg,
+          updatedAt:Date.now()
         });
         bookingStatus.textContent="تم تحديث الحجز بنجاح.";
       }else{
-        await firebaseFunctionsSdk.httpsCallable(callableFunctions,"createTicket")({
-          name:ticket.name,
-          seatCount:ticket.seatCount,
-          excite:ticket.excite,
-          msg:ticket.msg
+        let capacityHit=false;
+        await ticketDatabaseSdk.runTransaction(ticketDatabaseSdk.ref(firebaseDatabase,"tickets"),current=>{
+          const t=current||{};
+          if(Object.hasOwn(t,String(ticket.id)))return null;
+          const total=Object.values(t).reduce((n,x)=>n+(Number(x?.seatCount)||1),0);
+          if(total+ticket.seatCount>TOTAL_SEATS){
+            capacityHit=true;
+            return null;
+          }
+          t[String(ticket.id)]=ticket;
+          return t;
         });
+        if(capacityHit){
+          const capacityErr=new Error("Not enough seats remain.");
+          capacityErr.code="resource-exhausted";
+          throw capacityErr;
+        }
         bookingStatus.textContent="تم الحجز بنجاح.";
       }
 
