@@ -2170,9 +2170,11 @@ const KEY = "doomsday_tickets";
 const TOTAL_SEATS = 25;
 const GROUP_SEATS = 3;
 const LOCAL_OWNER_ID = "local-device";
+const ADMIN_EMAILS = ["msbalgabsi@gmail.com"];
 const EXC = ["","🧊 حماس بارد","🙂 حماس جيد","🔥 حماس عالٍ","⚡ مستعد كليًا"];
 const $ = id=>document.getElementById(id);
 let currentUserId=null;
+let currentUserEmail=null;
 let ticketDatabaseSdk=null;
 let firebaseAuth=null;
 let firebaseAuthSdk=null;
@@ -2323,8 +2325,11 @@ function renderCatalog(){
     [
       ["IMDb","imdb","IM"],
       ["Rotten Tomatoes","rottenTomatoes","RT"],
+      ["RT Popcorn","rottenTomatoesPopcorn","RTP"],
       ["TMDB","tmdb","TM"],
-      ["Letterboxd","letterboxd","LB"]
+      ["Letterboxd","letterboxd","LB"],
+      ["Metacritic","metacritic","MC"],
+      ["Trakt","trakt","TR"]
     ].forEach(([label,key,icon])=>{
       const rating=item.ratings?.[key];
       const ratingCard=document.createElement("a");
@@ -2790,7 +2795,8 @@ function render(list){
       const ownsTicket=HAS_FIREBASE
         ?Boolean(currentUserId&&ticket.ownerId===currentUserId)
         :ticket.ownerId===LOCAL_OWNER_ID;
-      if(ownsTicket){
+      const isAdmin=Boolean(currentUserEmail&&ADMIN_EMAILS.includes(currentUserEmail));
+      if(ownsTicket||isAdmin){
         const actions=document.createElement("div");
         actions.className="ticket-actions";
         const editButton=document.createElement("button");
@@ -2944,6 +2950,7 @@ async function connectSharedTickets(){
   ticketDatabaseSdk=dbSdk;
   authSdk.onAuthStateChanged(auth,user=>{
     currentUser=user;
+    currentUserEmail=user?.email||null;
     currentUserId=user?.uid||null;
     watchProgress={};
     if(watchProgressRef)dbSdk.off(watchProgressRef);
