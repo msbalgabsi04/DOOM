@@ -176,61 +176,92 @@
     }
 
     .marvel-badge {
-      display: inline-block;
-      margin-bottom: 24px;
-      padding: 8px 22px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: rgba(15, 191, 106, 0.08);
-      color: var(--green);
-      font-family: var(--font-display);
-      font-size: 13px;
-      letter-spacing: 0.4em;
-      backdrop-filter: blur(4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
       animation: badge-pulse 3s ease-in-out infinite;
+    }
+
+    .marvel-badge .ms-box {
+      padding: 5px 12px;
+      background: #ed1d24;
+      color: #fff;
+      font-family: var(--font-title);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      box-shadow: 0 2px 10px rgba(237, 29, 36, 0.35);
+    }
+
+    .marvel-badge .ms-name {
+      color: #eef2f6;
+      font-family: var(--font-subtitle);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     .av-title {
       position: relative;
       font-family: var(--font-title);
-      font-size: clamp(2.5rem, 10vw, 8rem);
+      font-size: clamp(3rem, 11vw, 8.5rem);
       font-weight: 900;
-      letter-spacing: clamp(1px, 0.5vw, 5px);
+      letter-spacing: clamp(2px, 0.6vw, 7px);
       line-height: 0.9;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #fff 0%, #c0c5ce 45%, #6e7681 55%, #d0d7de 100%);
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #e6ecf2 30%,
+        #98a3ae 48%,
+        #5c6670 52%,
+        #cfd8e0 70%,
+        #f2f6fa 100%
+      );
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      -webkit-text-stroke: 2px #1db954;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgba(29, 185, 84, 0.4));
+      filter: drop-shadow(0 1px 0 #2a3138) drop-shadow(0 3px 0 #161b20)
+        drop-shadow(0 6px 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(15, 191, 106, 0.45));
       animation: title-reveal 2s cubic-bezier(0.1, 0.9, 0.2, 1) both;
     }
 
     .av-title::after {
       position: absolute;
       right: 50%;
-      bottom: -12px;
+      bottom: -14px;
       width: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(102, 255, 153, 0.9), transparent);
       content: "";
       transform: translateX(50%);
       animation: line-grow 1.5s 0.8s ease both;
     }
 
+    .doomsday-line {
+      width: min(420px, 70%);
+      height: 1px;
+      margin: 14px auto;
+      background: linear-gradient(90deg, transparent, rgba(102, 255, 153, 0.85), transparent);
+      animation: fade-up 1.2s 0.5s ease both;
+    }
+
     .doomsday-sub {
-      margin-top: 20px;
+      margin-top: 6px;
       font-family: var(--font-subtitle);
-      font-size: clamp(1.1rem, 4vw, 3.5rem);
+      font-size: clamp(1.2rem, 4.2vw, 3.2rem);
       font-weight: 700;
-      letter-spacing: clamp(3px, 1.5vw, 15px);
+      letter-spacing: clamp(6px, 2vw, 20px);
+      text-indent: clamp(6px, 2vw, 20px);
       text-transform: uppercase;
-      background: linear-gradient(180deg, #66ff99 0%, #00cc44 100%);
+      background: linear-gradient(180deg, #8dffb8 0%, #2ee06e 55%, #00a83a 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 15px rgba(0, 204, 68, 0.8));
+      filter: drop-shadow(0 0 18px rgba(0, 204, 68, 0.75)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
       animation: subtitle-in 1.5s 0.4s ease both;
     }
 
@@ -1931,8 +1962,9 @@
   <section class="hero">
     <div class="hero-container">
       <div class="title-wrapper">
-        <div class="marvel-badge">MARVEL STUDIOS</div>
+        <div class="marvel-badge"><span class="ms-box">MARVEL</span><span class="ms-name">STUDIOS</span></div>
         <h1 class="av-title">AVENGERS</h1>
+        <div class="doomsday-line" aria-hidden="true"></div>
         <h2 class="doomsday-sub">DOOMSDAY</h2>
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
@@ -2141,7 +2173,7 @@
   </footer>
 
   <div class="audio-controls" aria-label="مشغل الموسيقى">
-    <audio id="backgroundAudio" src="assets/avengers-theme.webm" preload="auto" autoplay loop></audio>
+    <audio id="backgroundAudio" src="assets/avengers-theme.webm" preload="auto" loop></audio>
     <audio id="bookingConfirmationAudio" src="assets/doom-confirmation.mp3" preload="auto"></audio>
     <span class="audio-hint" id="audioHint" role="note">للاستمتاع بتجربة الحجز والحماس، انقر زر الموسيقى</span>
     <button class="audio-button" id="toggleAudio" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false" title="تشغيل أو إيقاف الموسيقى">♫</button>
@@ -2406,12 +2438,13 @@ async function setWatched(id,season=null){
     if(season!==null&&seasons>1){
       const watched=!Boolean(seasonWatched[String(season)]?.watched);
       const updates={};
-      updates[`users/${currentUserId}/watchProgress/${id}/seasons/${season}`]={watched,updatedAt:Date.now()};
+      const seasonPath=`users/${currentUserId}/watchProgress/${id}/seasons/${season}`;
+      updates[seasonPath]={watched,updatedAt:Date.now()};
       const newSeasons={...seasonWatched,[season]:{watched}};
-      const allWatched=Object.keys(newSeasons).length>=seasons&&Object.values(newSeasons).every(s=>s?.watched);
+      const allWatched=Object.keys(newSeasons).length>=seasons&&Object.values(newSeasons).every(s=>Boolean(s?.watched));
       updates[`users/${currentUserId}/watchProgress/${id}/watched`]=allWatched;
       updates[`users/${currentUserId}/watchProgress/${id}/updatedAt`]=Date.now();
-      await ticketDatabaseSdk.update(ticketDatabaseSdk.ref(firebaseDatabase,""),updates);
+      await ticketDatabaseSdk.update(ticketDatabaseSdk.ref(firebaseDatabase),updates);
     }else if(seasons>1){
       const allWatched=Object.keys(seasonWatched).length>=seasons&&Object.values(seasonWatched).every(s=>s?.watched);
       const watched=!allWatched;

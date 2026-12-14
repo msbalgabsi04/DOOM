@@ -491,11 +491,11 @@
       },
       "letterboxd": {
         "value": 6,
-        "source": "https://letterboxd.com/film/thunderbolts-2025/"
+        "source": "https://letterboxd.com/film/thunderbolts/"
       },
       "metacritic": {
         "value": 55,
-        "source": "https://www.metacritic.com/movie/thunderbolts*"
+        "source": "https://www.metacritic.com/movie/thunderbolts"
       },
       "trakt": {
         "value": 6.2,
