@@ -2555,9 +2555,24 @@ const audioStatus = $("audioStatus");
 const audioHint = $("audioHint");
 let confirmationBurstTimer=null;
 let backgroundPlayPending=false;
+let tickCtx=null;
 
 backgroundAudio.volume = 0.6;
 bookingConfirmationAudio.volume = 1.0;
+
+function playTick(){
+  if(!tickCtx){
+    try{tickCtx=new AudioContext();}catch(e){return;}
+  }
+  const osc=tickCtx.createOscillator();
+  const gain=tickCtx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(900,tickCtx.currentTime);
+  gain.gain.setValueAtTime(0.15,tickCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,tickCtx.currentTime+0.06);
+  osc.connect(gain);gain.connect(tickCtx.destination);
+  osc.start();osc.stop(tickCtx.currentTime+0.06);
+}
 
 function playBookingConfirmationAudio(){
   if(!bookingConfirmationAudio.paused&&!bookingConfirmationAudio.ended)return;
@@ -2681,6 +2696,7 @@ function tick(){
   setNum(cells.h,pad(Math.floor(diff/3600)%24));
   setNum(cells.m,pad(Math.floor(diff/60)%60));
   setNum(cells.s,pad(diff%60));
+  playTick();
 }
 tick();setInterval(tick,1000);
 
