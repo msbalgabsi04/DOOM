@@ -64,7 +64,7 @@
       overflow: hidden;
       background-color: #070b12;
       background-image: url("assets/doomsday-background.jpg");
-      background-position: center center;
+      background-position: center right;
       background-repeat: no-repeat;
       background-size: cover;
     }
@@ -1972,7 +1972,6 @@
     <div class="hero-container">
       <div class="title-wrapper">
         <img src="assets/avengers-doomsday-logo.png" alt="AVENGERS: DOOMSDAY" class="hero-logo">
-        <h1 class="sr-only">AVENGERS: DOOMSDAY</h1>
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
@@ -2381,7 +2380,7 @@ function renderCatalog(){
       const brandIcon=document.createElement("img");
       brandIcon.className="rating-logo";
       const ext=key==="tmdb"||key==="metacritic"?"png":(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn")?"webp":"png";
-      brandIcon.src=`assets/logos/${key}.${ext}`;
+      brandIcon.src=`assets/logos/${key}.png`;
       brandIcon.alt=label;
       const name=document.createElement("span");
       name.textContent=label;
