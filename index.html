@@ -2645,9 +2645,15 @@ function renderCatalog(){
       const name=document.createElement("span");
       name.textContent=label;
       const value=document.createElement("strong");
-      const units={imdb:"/10",rottenTomatoes:"%",rottenTomatoesPopcorn:"%",tmdb:"/10",letterboxd:"/5",metacritic:"/100",trakt:"%"};
-      const unit=units[key]||"";
-      value.textContent=rating?.value!=null?(rating.value+unit):"Unavailable";
+      const unit=""; // units are embedded in labels/value already per source
+      if(rating?.value!=null){
+        if(key==="tmdb") value.textContent=Math.round(rating.value*10)+"%";
+        else if(key==="letterboxd") value.textContent="⭐ "+rating.value;
+        else if(key==="metacritic") value.textContent=String(rating.value);
+        else if(key==="imdb"||key==="trakt") value.textContent=rating.value+"/10";
+        else if(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn") value.textContent=rating.value+"%";
+        else value.textContent=rating.value;
+      }else{ value.textContent="Unavailable"; }
       const details=document.createElement("span");
       details.append(name,value);
       ratingCard.append(brandIcon,details);
