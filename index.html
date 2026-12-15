@@ -2364,9 +2364,17 @@
   <div class="quick-menu-body">
     <section class="quick-group">
       <p class="quick-group-title">الحساب</p>
+      <img class="profile-avatar" id="acAvatar" alt="" hidden>
+      <div class="quick-profile">
+        <strong id="acName">—</strong>
+        <span id="acEmail"></span>
+      </div>
       <button class="quick-link" type="button" id="acSignIn"><span class="ql-ico" aria-hidden="true">🔑</span>تسجيل الدخول</button>
       <button class="quick-link" type="button" id="acSignOut" hidden><span class="ql-ico" aria-hidden="true">↩️</span>تسجيل الخروج</button>
-      <button class="quick-link" type="button" id="acEdit" hidden><span class="ql-ico" aria-hidden="true">✏️</span>تعديل الاسم والصورة</button>
+      <input type="file" id="acPhotoInput" hidden accept="image/*">
+      <button class="quick-link" type="button" id="acChangePhoto"><span class="ql-ico" aria-hidden="true">📸</span>تغيير الصورة</button>
+      <input type="text" id="acNameInput" placeholder="اسمك" maxlength="28" autocomplete="off" hidden>
+      <button class="quick-link" type="button" id="acSaveName" hidden><span class="ql-ico" aria-hidden="true">💾</span>حفظ الاسم</button>
     </section>
   </div>
 </aside>
@@ -2404,7 +2412,6 @@
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
           <button class="account-button" id="signOut" type="button" hidden>Sign out</button>
-          <button class="account-button" id="profileToggle" type="button" hidden>My profile</button>
         </div>
         <img src="assets/avengers-doomsday-logo.png" alt="AVENGERS: DOOMSDAY" class="hero-logo">
         <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
@@ -2509,27 +2516,6 @@
     </div>
   </section>
 
-  <section class="account-profile" id="profilePanel" aria-label="Personal profile" hidden>
-    <div class="profile-heading">
-      <img class="profile-avatar" id="profileAvatar" alt="" hidden>
-      <div class="profile-details">
-        <strong id="profileName">Guest</strong>
-        <span id="profileEmail"></span>
-      </div>
-    </div>
-    <div class="profile-stats">
-      <div class="stat-card"><strong id="profileWatched">0</strong><span>Movies watched</span></div>
-      <div class="stat-card"><strong id="profileProgress">0%</strong><span>Doomsday progress</span></div>
-      <div class="stat-card"><strong id="profileTickets">0</strong><span>Your tickets</span></div>
-    </div>
-    <div class="profile-edit">
-      <input type="file" id="profilePhotoInput" hidden accept="image/*">
-      <button class="profile-photo-btn" id="profilePhotoBtn" hidden>Change Photo</button>
-      <input type="text" id="profileNameInput" placeholder="Name" maxlength="28" autocomplete="off" hidden>
-      <button class="profile-name-btn" id="profileNameBtn" hidden>Save Name</button>
-    </div>
-    <div class="profile-ticket-list" id="profileTicketList" aria-label="Your tickets"></div>
-  </section>
 
   <!-- OFFICIAL TRAILERS -->
   <section class="trailers-section" id="trailers" aria-labelledby="trailersTitle">
@@ -2551,7 +2537,7 @@
       </button>
       <button class="trailer-card" type="button" data-trailer="final" id="trailerFinal">
         <div class="trailer-thumb">
-          <img id="trailerFinalThumb" src="assets/trailers/final-trailer-poster.jpg" alt="بوستر التريلر النهائي" loading="lazy">
+          <img id="trailerFinalThumb" src="https://img.youtube.com/vi/Wb8Tq_HD4E8/hqdefault.jpg" alt="بوستر التريلر النهائي" loading="lazy">
           <span class="trailer-play" aria-hidden="true">▶</span>
         </div>
         <div class="trailer-info">
@@ -2561,16 +2547,6 @@
       </button>
     </div>
   </section>
-
-  <!-- TRAILER PLAYBACK MODAL -->
-  <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-label="مشغل التريلر">
-    <div class="trailer-modal-shell">
-      <button class="trailer-modal-close" id="trailerModalClose" type="button" aria-label="إغلاق المشغل">✕</button>
-      <div class="trailer-modal-player">
-        <iframe id="trailerFrame" title="تريلر Avengers: Doomsday" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </div>
-  </div>
 
   <!-- TICKET FORM -->
   <section class="section">
@@ -2654,6 +2630,11 @@
     </div>
     <div class="progress-bar" role="progressbar" aria-label="Doomsday watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span id="progressBar"></span>
+    </div>
+    <div class="profile-stats">
+        <div class="stat-card"><strong id="profileWatched">0</strong><span>Movies watched</span></div>
+        <div class="stat-card"><strong id="profileProgress">0%</strong><span>Doomsday progress</span></div>
+        <div class="stat-card"><strong id="profileTickets">0</strong><span>Your tickets</span></div>
     </div>
     <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite">جاري تحميل البيانات الرسمية والتقييمات...</p>
     <div class="catalog-grid" id="catalogGrid"></div>
@@ -2749,21 +2730,6 @@ function updateProfileStats(){
   $("profileProgress").textContent=`${summary.percent}%`;
   const ownedTickets=currentTickets.filter(ticket=>ticket.ownerId===currentUserId);
   $("profileTickets").textContent=String(ownedTickets.length);
-  const ticketList=$("profileTicketList");
-  ticketList.replaceChildren();
-  if(!ownedTickets.length){
-    const empty=document.createElement("p");
-    empty.className="profile-ticket";
-    empty.textContent="No tickets booked on this account.";
-    ticketList.appendChild(empty);
-    return;
-  }
-  ownedTickets.forEach(ticket=>{
-    const row=document.createElement("p");
-    row.className="profile-ticket";
-    row.textContent=`${ticket.name||"Ticket"} · ${ticket.seats||"1 seat"} · ${ticket.ticketCode||ticket.id}`;
-    ticketList.appendChild(row);
-  });
 }
 
 function updateAccountPanel(user){
@@ -2774,18 +2740,15 @@ function updateAccountPanel(user){
   const isGoogleOrFacebook=hasGoogle||hasFacebook||isAnon;
   $("googleSignIn").hidden=!isAnon&&!hasFacebook;
   $("signOut").hidden=isAnon;
-  $("profileToggle").hidden=!isGoogleOrFacebook;
   if(isAnon){
-    $("profilePanel").hidden=true;
-    $("profileName").textContent="Guest";
-    $("profileEmail").textContent="";
-    $("profileAvatar").hidden=true;
+    $("acName").textContent="Guest";
+    $("acEmail").textContent="";
+    $("acAvatar").hidden=true;
     $("accountStatus").textContent="Guest session active · sign in with Google or Facebook to keep your progress across devices.";
   }else if(hasGoogle){
-    $("profilePanel").hidden=false;
-    $("profileName").textContent=user.displayName||"Google account";
-    $("profileEmail").textContent=user.email||"";
-    const avatar=$("profileAvatar");
+    $("acName").textContent=user.displayName||"Google account";
+    $("acEmail").textContent=user.email||"";
+    const avatar=$("acAvatar");
     if(user.photoURL){
       avatar.src=user.photoURL;
       avatar.alt=`${user.displayName||"Google"} profile photo`;
@@ -2796,10 +2759,9 @@ function updateAccountPanel(user){
     showProfileEditControls(true,user);
     $("accountStatus").textContent="Signed in · your watchlist and tickets sync with this account.";
   }else if(hasFacebook){
-    $("profilePanel").hidden=false;
-    $("profileName").textContent=user.displayName||"Facebook account";
-    $("profileEmail").textContent=user.email||"";
-    const avatar=$("profileAvatar");
+    $("acName").textContent=user.displayName||"Facebook account";
+    $("acEmail").textContent=user.email||"";
+    const avatar=$("acAvatar");
     if(user.photoURL){
       avatar.src=user.photoURL;
       avatar.alt=`${user.displayName||"Facebook"} profile photo`;
@@ -2812,14 +2774,13 @@ function updateAccountPanel(user){
   }else{
     showProfileEditControls(false);
   }
-  updateProfileStats();
   syncQuickMenuWithUser(user);
 }
 
 function showProfileEditControls(show,user){
-  const nameInput=$("profileNameInput");
-  const nameBtn=$("profileNameBtn");
-  const photoBtn=$("profilePhotoBtn");
+  const nameInput=$("acNameInput");
+  const nameBtn=$("acSaveName");
+  const photoBtn=$("acChangePhoto");
   if(show){
     nameInput.value=user.displayName||"";
     nameInput.hidden=false;
@@ -2865,7 +2826,7 @@ async function handleFacebookSignIn(){
 }
 
 function saveProfileName(){
-  const nameEl=$("profileNameInput");
+  const nameEl=$("acNameInput");
   if(!nameEl||!nameEl.value.trim())return;
   const name=nameEl.value.trim();
   if(!firebaseAuth||!firebaseAuthSdk)return;
@@ -2882,28 +2843,31 @@ function saveProfilePhoto(file){
   if(!file)return;
   const reader=new FileReader();
   reader.onload=function(e){
-    let img=e.target.result;
-    // Downscale if too large using canvas
-    const canvas=document.createElement("canvas");
-    const maxDim=256;
-    let width=img.width;
-    let height=img.height;
-    if(width>height&&width>maxDim){height=height*maxDim/width;width=maxDim;}
-    else if(height>maxDim){width=width*maxDim/height;height=maxDim;}
-    canvas.width=width;canvas.height=height;
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,width,height);
-    const dataURL=canvas.toDataURL("image/jpeg",0.7);
-    if(!firebaseAuth||!firebaseAuthSdk)return;
-    firebaseAuthSdk.updateProfile(firebaseAuth.currentUser,{photoURL:dataURL}).then(()=>{
-      updateAccountPanel(firebaseAuth.currentUser);
-      $("accountStatus").textContent="الصورة تم حفظها.";
-    }).catch(error=>{
-      console.error("Failed to save photo:",error);
-      $("accountStatus").textContent="فشل حفظ الصورة. حاول مرة أخرى.";
-    });
+    const blob=new Blob([e.target.result],{type:file.type});
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement("canvas");
+      const maxDim=256;
+      let width=img.width;
+      let height=img.height;
+      if(width>height&&width>maxDim){height=height*maxDim/width;width=maxDim;}
+      else if(height>maxDim){width=width*maxDim/height;height=maxDim;}
+      canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext("2d");
+      ctx.drawImage(img,0,0,width,height);
+      const dataURL=canvas.toDataURL("image/jpeg",0.7);
+      if(!firebaseAuth||!firebaseAuthSdk)return;
+      firebaseAuthSdk.updateProfile(firebaseAuth.currentUser,{photoURL:dataURL}).then(()=>{
+        updateAccountPanel(firebaseAuth.currentUser);
+        $("accountStatus").textContent="الصورة تم حفظها.";
+      }).catch(error=>{
+        console.error("Failed to save photo:",error);
+        $("accountStatus").textContent="فشل حفظ الصورة. حاول مرة أخرى.";
+      });
+    };
+    img.src=URL.createObjectURL(blob);
   };
-  reader.readAsDataURL(file);
+  reader.readAsArrayBuffer(file);
 }
 
 $("googleSignIn").addEventListener("click",async()=>{
@@ -2911,13 +2875,9 @@ $("googleSignIn").addEventListener("click",async()=>{
   catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings and try again."; console.error("Google sign-in failed:",error); }
 });
 
-$("profilePhotoBtn").addEventListener("click",()=>$("profilePhotoInput").click());
+$("acChangePhoto").addEventListener("click",()=>$("acPhotoInput").click());
 
-$("profilePhotoInput").addEventListener("change",()=>saveProfilePhoto($("profilePhotoInput").files[0]));
-
-$("profileNameInput").addEventListener("blur",saveProfileName);
-
-$("profileNameBtn").addEventListener("click",saveProfileName);
+$("acPhotoInput").addEventListener("change",()=>saveProfilePhoto($("acPhotoInput").files[0]));
 
 function renderWatchProgress(){
   const summary=progressSummary();
@@ -3159,10 +3119,6 @@ $("signOut").addEventListener("click",async()=>{
   }
 });
 
-$("profileToggle").addEventListener("click",()=>{
-  $("profilePanel").hidden=!$("profilePanel").hidden;
-});
-
 $("catalogGrid").addEventListener("click",event=>{
   const button=event.target.closest("[data-watch-id]");
   if(button)void setWatched(button.dataset.watchId,button.dataset.season?Number(button.dataset.season):null);
@@ -3229,8 +3185,12 @@ function buildQuickMovies(){
 // Account actions (live in the avatar menu)
 $("acSignIn").addEventListener("click",async()=>{
   closeAllDrawers();
-  try{ await handleGoogleSignIn(); }
-  catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings."; }
+  try{
+    if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
+    await handleGoogleSignIn();
+  }catch(error){
+    $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings.";
+  }
 });
 $("acSignOut").addEventListener("click",async()=>{
   closeAllDrawers();
@@ -3239,13 +3199,12 @@ $("acSignOut").addEventListener("click",async()=>{
     await firebaseAuthSdk.signOut(firebaseAuth);
     await firebaseAuthSdk.signInAnonymously(firebaseAuth);
     $("accountStatus").textContent="Signed out. You are using a guest session.";
-  }catch(error){ $("accountStatus").textContent="Could not sign out. Please try again."; }
+  }catch(error){
+    $("accountStatus").textContent="Could not sign out. Please try again.";
+  }
 });
-$("acEdit").addEventListener("click",()=>{
-  closeAllDrawers();
-  $("profilePanel").hidden=false;
-  $("profilePanel").scrollIntoView({behavior:"smooth",block:"start"});
-});
+$("acSaveName").addEventListener("click",saveProfileName);
+$("acNameInput").addEventListener("blur",saveProfileName);
 
 function syncQuickMenuWithUser(user){
   const isAnon=!!user?.isAnonymous;
@@ -3253,7 +3212,6 @@ function syncQuickMenuWithUser(user){
   const isSignedIn=!isAnon&&providers.length>0;
   $("acSignIn").hidden=isSignedIn;
   $("acSignOut").hidden=!isSignedIn;
-  $("acEdit").hidden=!isSignedIn;
   const corner=$("cornerAvatar");
   if(isSignedIn&&user.photoURL){
     corner.src=user.photoURL;
@@ -3265,33 +3223,21 @@ function syncQuickMenuWithUser(user){
   }
 }
 
-/* ---- OFFICIAL TRAILERS (YouTube embed) ---- */
-const TRAILER_IDS={
-  official:"",
-  final:""
-};
-function playTrailer(key){
-  const id=TRAILER_IDS[key];
-  const modal=$("trailerModal");
-  const frame=$("trailerFrame");
-  if(!id){
+/* ---- OFFICIAL TRAILERS (direct YouTube links) ---- */
+function openTrailer(key){
+  const urls={
+    official:"https://www.youtube.com/watch?v=iFl4YeX6jmc",
+    final:"https://www.youtube.com/watch?v=Wb8Tq_HD4E8"
+  };
+  const url=urls[key];
+  if(!url){
     $("catalogStatus").textContent="رابط التريلر غير مُهيّأ بعد.";
     return;
   }
-  frame.src=`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-  modal.hidden=false;
-}
-function stopTrailer(){
-  $("trailerModal").hidden=true;
-  $("trailerFrame").src="";
+  window.open(url,"_blank");
 }
 document.querySelectorAll(".trailer-card").forEach(card=>{
-  card.addEventListener("click",()=>playTrailer(card.dataset.trailer));
-});
-$("trailerModalClose").addEventListener("click",stopTrailer);
-$("trailerModal").addEventListener("click",e=>{ if(e.target===$("trailerModal"))stopTrailer(); });
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&!$("trailerModal").hidden)stopTrailer();
+  card.addEventListener("click",()=>openTrailer(card.dataset.trailer));
 });
 
 // Init the shortcuts-menu movie list
