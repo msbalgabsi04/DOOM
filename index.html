@@ -1813,6 +1813,23 @@
       margin-top: 12px;
       border-radius: 9px;
     }
+    .watched-button.season-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .watched-button.season-btn .season-badge {
+      display: inline-block;
+      background: rgba(15, 191, 106, 0.2);
+      color: #0fbf6a;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
 
     .watched-button[aria-pressed="true"] {
       border-color: #0fbf6a;
@@ -2484,17 +2501,27 @@ function renderCatalog(){
     const seasonWatched=watchProgress[entry.id]?.seasons||{};
 
     if(seasons>1){
+      const allWatchedFlag=Object.keys(seasonWatched).length>=seasons&&Object.values(seasonWatched).every(s=>Boolean(s?.watched));
       for(let s=1;s<=seasons;s++){
+        const seasonWatchedFlag=Boolean(seasonWatched[s]?.watched);
         const btn=document.createElement("button");
-        btn.className="watched-button season-btn";
+        btn.className="watched-button season-btn"+(seasonWatchedFlag?" watched":"");
         btn.type="button";
         btn.dataset.watchId=entry.id;
         btn.dataset.season=s;
-        btn.setAttribute("aria-pressed",String(seasonWatched[s]));
+        btn.setAttribute("aria-pressed",String(seasonWatchedFlag));
         btn.disabled=!currentUserId||!ticketDatabaseSdk;
-        btn.textContent=`الموسم ${s} ${seasonWatched[s]?"✓":"—"}`;
+        btn.setAttribute("aria-label",seasonWatchedFlag?`إلغاء مشاهدة الموسم ${s}`:`تعليم الموسم ${s} كمشاهد`);
+        btn.innerHTML=`<span class="season-badge">S${s}</span> الموسم ${s} ${seasonWatchedFlag?"✓":"—"}`;
         watchControls.appendChild(btn);
       }
+      const allBtn=document.createElement("button");
+      allBtn.className="watched-button season-btn season-all-btn";
+      allBtn.type="button";
+      allBtn.dataset.watchId=entry.id;
+      allBtn.setAttribute("aria-label",allWatchedFlag?`إلغاء مشاهدة كل مواسم ${entry.title}`:`تعليم كل مواسم ${entry.title} كمشاهد`);
+      allBtn.innerHTML=`<span class="season-badge">S</span> ${allWatchedFlag?"إلغاء الكل":"شاهدت الكل"}`;
+      watchControls.appendChild(allBtn);
     }else{
       const btn=document.createElement("button");
       btn.className="watched-button";
@@ -2534,12 +2561,15 @@ async function setWatched(id,season=null){
       updates[`users/${currentUserId}/watchProgress/${id}/updatedAt`]=Date.now();
       await ticketDatabaseSdk.update(ticketDatabaseSdk.ref(firebaseDatabase),updates);
     }else if(seasons>1){
-      const allWatched=Object.keys(seasonWatched).length>=seasons&&Object.values(seasonWatched).every(s=>s?.watched);
+      const allWatched=Object.keys(seasonWatched).length>=seasons&&Object.values(seasonWatched).every(s=>Boolean(s?.watched));
       const watched=!allWatched;
-      await ticketDatabaseSdk.set(
-        ticketDatabaseSdk.ref(firebaseDatabase,`users/${currentUserId}/watchProgress/${id}`),
-        {watched,updatedAt:Date.now()}
-      );
+      const updates={};
+      for(let s=1;s<=seasons;s++){
+        updates[`users/${currentUserId}/watchProgress/${id}/seasons/${s}`]={watched,updatedAt:Date.now()};
+      }
+      updates[`users/${currentUserId}/watchProgress/${id}/watched`]=watched;
+      updates[`users/${currentUserId}/watchProgress/${id}/updatedAt`]=Date.now();
+      await ticketDatabaseSdk.update(ticketDatabaseSdk.ref(firebaseDatabase),updates);
     }else{
       const watched=!Boolean(watchProgress[id]?.watched);
       await ticketDatabaseSdk.set(
