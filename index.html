@@ -2067,6 +2067,267 @@
         transform: translateX(-50%);
       }
     }
+
+    /* Top-left quick controls (subtle, non-intrusive) */
+    .top-corner {
+      position: fixed;
+      left: 14px;
+      top: 14px;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar-chip,
+    .hamburger-chip {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: rgba(4, 6, 10, 0.55);
+      backdrop-filter: blur(8px);
+      transition: background .2s ease, border-color .2s ease, transform .15s ease;
+    }
+
+    .avatar-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+    .avatar-chip:hover,
+    .hamburger-chip:hover {
+      background: rgba(15, 191, 106, 0.16);
+      border-color: var(--gold);
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-fallback {
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+    }
+
+    .hamburger-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px;
+    }
+    .hamburger-chip span {
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold-light);
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .hamburger-chip[aria-expanded="true"] span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+    .hamburger-chip[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+    .hamburger-chip[aria-expanded="true"] span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+
+    /* Quick menu slide-over (left side for RTL) */
+    .quick-menu {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      z-index: 90;
+      background: rgba(4, 6, 10, 0.92);
+      backdrop-filter: blur(14px);
+      border-right: 1px solid var(--line);
+      transform: translateX(-110%);
+      transition: transform .28s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+      text-align: start;
+    }
+    .quick-menu.open { transform: translateX(0); }
+
+    .quick-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .quick-menu-title {
+      font-family: var(--font-title);
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+    }
+    .quick-menu-close {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: #e8ebef;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+    .quick-menu-body {
+      overflow-y: auto;
+      padding: 8px 8px 20px;
+      flex: 1;
+    }
+    .quick-group { margin-top: 12px; }
+    .quick-group-title {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #8b93a0;
+      padding: 6px 10px;
+    }
+    .quick-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: #e8ebef;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: start;
+      transition: background .15s ease;
+    }
+    .quick-link:hover { background: rgba(15, 191, 106, 0.14); }
+    .quick-link .ql-ico { font-size: 15px; width: 20px; }
+    .quick-movies { display: flex; flex-direction: column; gap: 1px; }
+    .quick-movies .quick-link { font-size: 12.5px; padding: 8px 10px; }
+    .quick-movies .ql-title { color: var(--gold-light); }
+
+    .quick-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(0,0,0,0.45);
+    }
+
+    /* Official trailers */
+    .trailers-section {
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .trailers-heading {
+      text-align: center;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+    .trailers-heading h2 {
+      font-family: var(--font-display);
+      color: var(--gold-light);
+      margin: 8px 0;
+    }
+    .trailers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 760px;
+    }
+    .trailer-card {
+      cursor: pointer;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      text-align: start;
+      color: #e8ebef;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .trailer-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .trailer-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+      overflow: hidden;
+    }
+    .trailer-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .9;
+    }
+    .trailer-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,.8);
+      opacity: .85;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .trailer-card:hover .trailer-play { opacity: 1; transform: scale(1.1); }
+    .trailer-info { padding: 12px 14px; }
+    .trailer-info h3 { font-size: 15px; margin-bottom: 4px; }
+    .trailer-meta { font-size: 11.5px; color: #8b93a0; letter-spacing: .3px; }
+
+    /* Trailer modal */
+    .trailer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .trailer-modal-shell {
+      width: 100%;
+      max-width: 920px;
+      position: relative;
+    }
+    .trailer-modal-player {
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .trailer-modal-player iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .trailer-modal-close {
+      position: absolute;
+      top: -8px;
+      inset-inline-end: -8px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #0a0d12;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -2080,6 +2341,48 @@
 <div class="vignette"></div>
 <div class="grain"></div>
 
+<!-- TOP-LEFT QUICK CONTROLS (subtle) -->
+<div class="top-corner" id="topCorner">
+  <button class="avatar-chip" id="avatarBtn" type="button" aria-label="حسابي">
+    <img class="avatar-img" id="cornerAvatar" alt="" hidden>
+    <span class="avatar-fallback" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 12a5 5 0 100-10 5 5 0 000 10Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></svg>
+    </span>
+  </button>
+  <button class="hamburger-chip" id="hamburgerBtn" type="button" aria-label="قائمة الاختصارات" aria-expanded="false" aria-controls="quickMenu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- QUICK MENU (slide-over) -->
+<aside class="quick-menu" id="quickMenu" hidden aria-label="قائمة الاختصارات">
+  <div class="quick-menu-head">
+    <span class="quick-menu-title">الاختصارات</span>
+    <button class="quick-menu-close" id="quickMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
+  </div>
+  <div class="quick-menu-body">
+    <section class="quick-group">
+      <p class="quick-group-title">تنقّل</p>
+      <button class="quick-link" type="button" data-target="cd"><span class="ql-ico" aria-hidden="true">⏳</span>العد التنازلي</button>
+      <button class="quick-link" type="button" data-target="premiereTicket"><span class="ql-ico" aria-hidden="true">🎟️</span>تذكرتك</button>
+      <button class="quick-link" type="button" data-target="trailers"><span class="ql-ico" aria-hidden="true">🎬</span>التريلرات الرسمية</button>
+      <button class="quick-link" type="button" data-target="form"><span class="ql-ico" aria-hidden="true">📍</span>احجز مقعدك</button>
+      <button class="quick-link" type="button" data-target="doomsdayWatchlist"><span class="ql-ico" aria-hidden="true">🍿</span>قائمة الأفلام</button>
+    </section>
+    <section class="quick-group">
+      <p class="quick-group-title">حسابي</p>
+      <button class="quick-link" type="button" id="qmSignIn"><span class="ql-ico" aria-hidden="true">🔑</span>تسجيل الدخول</button>
+      <button class="quick-link" type="button" id="qmSignOut" hidden><span class="ql-ico" aria-hidden="true">↩️</span>تسجيل الخروج</button>
+      <button class="quick-link" type="button" id="qmEdit"><span class="ql-ico" aria-hidden="true">✏️</span>تعديل الاسم والصورة</button>
+    </section>
+    <section class="quick-group">
+      <p class="quick-group-title">الأفلام والمسلسل</p>
+      <div class="quick-movies" id="quickMovies"></div>
+    </section>
+  </div>
+</aside>
+<div class="quick-menu-backdrop" id="quickMenuBackdrop" hidden></div>
+
 <main class="wrap">
 
   <!-- HERO -->
@@ -2089,7 +2392,6 @@
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
-          <button class="account-button" id="facebookSignIn" type="button">Sign in with Facebook</button>
           <button class="account-button" id="signOut" type="button" hidden>Sign out</button>
           <button class="account-button" id="profileToggle" type="button" hidden>My profile</button>
         </div>
@@ -2217,6 +2519,47 @@
     </div>
     <div class="profile-ticket-list" id="profileTicketList" aria-label="Your tickets"></div>
   </section>
+
+  <!-- OFFICIAL TRAILERS -->
+  <section class="trailers-section" id="trailers" aria-labelledby="trailersTitle">
+    <header class="trailers-heading">
+      <p class="cinema-eyebrow">MARVEL STUDIOS // OFFICIAL</p>
+      <h2 id="trailersTitle">التريلرات الرسمية</h2>
+      <p>التريلرات الرسمية لـ Avengers: Doomsday من Marvel Studios.</p>
+    </header>
+    <div class="trailers-grid">
+      <button class="trailer-card" type="button" data-trailer="official" id="trailerOfficial">
+        <div class="trailer-thumb">
+          <img id="trailerOfficialThumb" src="assets/avengers-doomsday.webp" alt="بوستر التريلر الرسمي الأول" loading="lazy">
+          <span class="trailer-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="trailer-info">
+          <h3>التريلر الرسمي الأول</h3>
+          <span class="trailer-meta">Official Trailer · 20 يوليو 2026</span>
+        </div>
+      </button>
+      <button class="trailer-card" type="button" data-trailer="final" id="trailerFinal">
+        <div class="trailer-thumb">
+          <img id="trailerFinalThumb" src="assets/trailers/final-trailer-poster.jpg" alt="بوستر التريلر النهائي" loading="lazy">
+          <span class="trailer-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="trailer-info">
+          <h3>التريلر النهائي</h3>
+          <span class="trailer-meta">Final Trailer · 23 نوفمبر 2026</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- TRAILER PLAYBACK MODAL -->
+  <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-label="مشغل التريلر">
+    <div class="trailer-modal-shell">
+      <button class="trailer-modal-close" id="trailerModalClose" type="button" aria-label="إغلاق المشغل">✕</button>
+      <div class="trailer-modal-player">
+        <iframe id="trailerFrame" title="تريلر Avengers: Doomsday" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- TICKET FORM -->
   <section class="section">
@@ -2459,6 +2802,7 @@ function updateAccountPanel(user){
     showProfileEditControls(false);
   }
   updateProfileStats();
+  syncQuickMenuWithUser(user);
 }
 
 function showProfileEditControls(show,user){
@@ -2556,11 +2900,6 @@ $("googleSignIn").addEventListener("click",async()=>{
   catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings and try again."; console.error("Google sign-in failed:",error); }
 });
 
-$("facebookSignIn").addEventListener("click",async()=>{
-  try{ await handleFacebookSignIn(); }
-  catch(error){ $("accountStatus").textContent="Facebook sign-in failed. Facebook provider must be enabled in Firebase Console with App ID and App Secret. Check Firebase settings."; console.error("Facebook sign-in failed:",error); }
-});
-
 $("profilePhotoBtn").addEventListener("click",()=>$("profilePhotoInput").click());
 
 $("profilePhotoInput").addEventListener("change",()=>saveProfilePhoto($("profilePhotoInput").files[0]));
@@ -2593,6 +2932,7 @@ function renderCatalog(){
     const watched=Boolean(watchProgress[entry.id]?.watched);
     const card=document.createElement("article");
     card.className="movie-card";
+    card.id="movie-"+entry.id;
     if(item.poster){
       const poster=document.createElement("img");
       poster.className="movie-poster";
@@ -2816,6 +3156,125 @@ $("catalogGrid").addEventListener("click",event=>{
   const button=event.target.closest("[data-watch-id]");
   if(button)void setWatched(button.dataset.watchId,button.dataset.season?Number(button.dataset.season):null);
 });
+
+/* ---- TOP-LEFT QUICK CONTROLS ---- */
+function openQuickMenu(){
+  $("quickMenu").hidden=false;
+  requestAnimationFrame(()=>$("quickMenu").classList.add("open"));
+  $("quickMenuBackdrop").hidden=false;
+  $("hamburgerBtn").setAttribute("aria-expanded","true");
+}
+function closeQuickMenu(){
+  $("quickMenu").classList.remove("open");
+  $("quickMenuBackdrop").hidden=true;
+  $("hamburgerBtn").setAttribute("aria-expanded","false");
+  setTimeout(()=>{$("quickMenu").hidden=true;},280);
+}
+$("hamburgerBtn").addEventListener("click",()=>{
+  $("quickMenu").hidden?openQuickMenu():closeQuickMenu();
+});
+$("quickMenuClose").addEventListener("click",closeQuickMenu);
+$("quickMenuBackdrop").addEventListener("click",closeQuickMenu);
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("quickMenu").hidden)closeQuickMenu();
+});
+
+function scrollToId(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  closeQuickMenu();
+}
+$("topCorner").addEventListener("click",e=>{
+  const link=e.target.closest("[data-target]");
+  if(link){ scrollToId(link.dataset.target); }
+});
+
+// Populate the movies list inside the quick menu
+function buildQuickMovies(){
+  const holder=$("quickMovies");
+  if(!holder)return;
+  holder.replaceChildren();
+  DOOMSDAY_CATALOG.forEach(entry=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="quick-link";
+    btn.dataset.target="movie-"+entry.id;
+    btn.innerHTML=`<span class="ql-ico" aria-hidden="true">🎞️</span><span class="ql-title">${entry.title} (${entry.year})</span>`;
+    holder.appendChild(btn);
+  });
+}
+
+// Sign in / out / edit via quick menu
+$("qmSignIn").addEventListener("click",async()=>{
+  closeQuickMenu();
+  try{ await handleGoogleSignIn(); }
+  catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings."; }
+});
+$("qmSignOut").addEventListener("click",async()=>{
+  closeQuickMenu();
+  try{
+    if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
+    await firebaseAuthSdk.signOut(firebaseAuth);
+    await firebaseAuthSdk.signInAnonymously(firebaseAuth);
+    $("accountStatus").textContent="Signed out. You are using a guest session.";
+  }catch(error){ $("accountStatus").textContent="Could not sign out. Please try again."; }
+});
+$("qmEdit").addEventListener("click",()=>{
+  closeQuickMenu();
+  $("profilePanel").hidden=false;
+  $("profilePanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+function syncQuickMenuWithUser(user){
+  const isAnon=!!user?.isAnonymous;
+  const providers=user?.providerData?.map(p=>p.providerId)||[];
+  const isSignedIn=!isAnon&&providers.length>0;
+  $("qmSignIn").hidden=isSignedIn;
+  $("qmSignOut").hidden=!isSignedIn;
+  $("qmEdit").hidden=!isSignedIn;
+  const corner=$("cornerAvatar");
+  if(isSignedIn&&user.photoURL){
+    corner.src=user.photoURL;
+    corner.hidden=false;
+    document.querySelector(".avatar-fallback").style.display="none";
+  }else{
+    corner.hidden=true;
+    document.querySelector(".avatar-fallback").style.display="";
+  }
+}
+
+/* ---- OFFICIAL TRAILERS (YouTube embed) ---- */
+const TRAILER_IDS={
+  official:"",
+  final:""
+};
+function playTrailer(key){
+  const id=TRAILER_IDS[key];
+  const modal=$("trailerModal");
+  const frame=$("trailerFrame");
+  if(!id){
+    $("catalogStatus").textContent="رابط التريلر غير مُهيّأ بعد.";
+    return;
+  }
+  frame.src=`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  modal.hidden=false;
+}
+function stopTrailer(){
+  $("trailerModal").hidden=true;
+  $("trailerFrame").src="";
+}
+document.querySelectorAll(".trailer-card").forEach(card=>{
+  card.addEventListener("click",()=>playTrailer(card.dataset.trailer));
+});
+$("trailerModalClose").addEventListener("click",stopTrailer);
+$("trailerModal").addEventListener("click",e=>{ if(e.target===$("trailerModal"))stopTrailer(); });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("trailerModal").hidden)stopTrailer();
+});
+
+// Init the quick-menu movie list once the DOM + data are ready
+buildQuickMovies();
+$("avatarBtn").addEventListener("click",openQuickMenu);
 
 const backgroundAudio = $("backgroundAudio");
 const bookingConfirmationAudio = $("bookingConfirmationAudio");
