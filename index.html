@@ -1803,6 +1803,7 @@
       background: rgba(255, 255, 255, 0.055);
       color: #e8ebef;
       font-size: 11px;
+      text-decoration: none;
     }
 
     .rating-icon, .rating-logo {
@@ -2650,7 +2651,7 @@ function renderCatalog(){
         if(key==="tmdb") value.textContent=Math.round(rating.value*10)+"%";
         else if(key==="letterboxd") value.textContent="⭐ "+rating.value;
         else if(key==="metacritic") value.textContent=String(rating.value);
-        else if(key==="imdb"||key==="trakt") value.textContent=rating.value+"/10";
+        else if(key==="imdb"||key==="trakt") value.textContent=String(rating.value);
         else if(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn") value.textContent=rating.value+"%";
         else value.textContent=rating.value;
       }else{ value.textContent="Unavailable"; }
