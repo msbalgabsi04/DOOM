@@ -6,7 +6,7 @@
     "duration": "134 min",
     "ratings": {
       "imdb": {
-        "value": 7.8,
+        "value": 7.3,
         "source": "https://www.imdb.com/title/tt0120906/"
       },
       "rottenTomatoes": {
@@ -14,23 +14,23 @@
         "source": "https://www.rottentomatoes.com/m/xmen"
       },
       "tmdb": {
-        "value": 7.8,
+        "value": 7,
         "source": "https://www.themoviedb.org/movie/1726"
       },
       "letterboxd": {
-        "value": 7.8,
+        "value": 3.3,
         "source": "https://letterboxd.com/film/x-men/"
       },
       "rottenTomatoesPopcorn": {
-        "value": 85,
+        "value": 83,
         "source": "https://www.rottentomatoes.com/m/xmen"
       },
       "metacritic": {
-        "value": 68,
+        "value": 64,
         "source": "https://www.metacritic.com/movie/x-men"
       },
       "trakt": {
-        "value": 7.5,
+        "value": 79,
         "source": "https://trakt.tv/movies/x-men-2000"
       }
     }
@@ -42,7 +42,7 @@
     "duration": "181 min",
     "ratings": {
       "imdb": {
-        "value": 7.5,
+        "value": 7.4,
         "source": "https://www.imdb.com/title/tt0290334/"
       },
       "rottenTomatoes": {
@@ -50,15 +50,15 @@
         "source": "https://www.rottentomatoes.com/m/x2_xmen_united"
       },
       "tmdb": {
-        "value": 7.5,
+        "value": 7,
         "source": "https://www.themoviedb.org/movie/36668"
       },
       "letterboxd": {
-        "value": 7.5,
+        "value": 3.4,
         "source": "https://letterboxd.com/film/x2/"
       },
       "rottenTomatoesPopcorn": {
-        "value": 88,
+        "value": 85,
         "source": "https://www.rottentomatoes.com/m/x2"
       },
       "metacritic": {
@@ -66,7 +66,7 @@
         "source": "https://www.metacritic.com/movie/x2-x-men-united"
       },
       "trakt": {
-        "value": 7.3,
+        "value": 79,
         "source": "https://trakt.tv/movies/x2-2003"
       }
     }
@@ -78,7 +78,7 @@
     "duration": "124 min",
     "ratings": {
       "imdb": {
-        "value": 7.8,
+        "value": 6.9,
         "source": "https://www.imdb.com/title/tt0458339/"
       },
       "rottenTomatoes": {
@@ -86,15 +86,15 @@
         "source": "https://www.rottentomatoes.com/m/captain_america_the_first_avenger"
       },
       "tmdb": {
-        "value": 7.8,
+        "value": 7,
         "source": "https://www.themoviedb.org/movie/1771"
       },
       "letterboxd": {
-        "value": 7.8,
+        "value": 3.4,
         "source": "https://letterboxd.com/film/captain-america-the-first-avenger/"
       },
       "rottenTomatoesPopcorn": {
-        "value": 74,
+        "value": 75,
         "source": "https://www.rottentomatoes.com/m/captain_america_the_first_avenger"
       },
       "metacritic": {
@@ -102,7 +102,7 @@
         "source": "https://www.metacritic.com/movie/captain-america-the-first-avenger"
       },
       "trakt": {
-        "value": 7.2,
+        "value": 77,
         "source": "https://trakt.tv/movies/captain-america-the-first-avenger-2011"
       }
     }
@@ -122,15 +122,15 @@
         "source": "https://www.rottentomatoes.com/m/marvels_the_avengers"
       },
       "tmdb": {
-        "value": 8,
+        "value": 8.1,
         "source": "https://www.themoviedb.org/movie/24428"
       },
       "letterboxd": {
-        "value": 8,
+        "value": 3.8,
         "source": "https://letterboxd.com/film/the-avengers-2012/"
       },
       "rottenTomatoesPopcorn": {
-        "value": 92,
+        "value": 91,
         "source": "https://www.rottentomatoes.com/m/marvels_the_avengers"
       },
       "metacritic": {
@@ -138,7 +138,7 @@
         "source": "https://www.metacritic.com/movie/the-avengers"
       },
       "trakt": {
-        "value": 7.8,
+        "value": 88,
         "source": "https://trakt.tv/movies/the-avengers-2012"
       }
     }
@@ -158,11 +158,11 @@
         "source": "https://www.rottentomatoes.com/m/avengers_infinity_war"
       },
       "tmdb": {
-        "value": 8.4,
+        "value": 8.2,
         "source": "https://www.themoviedb.org/movie/299536"
       },
       "letterboxd": {
-        "value": 8.5,
+        "value": 4.1,
         "source": "https://letterboxd.com/film/avengers-infinity-war/"
       },
       "rottenTomatoesPopcorn": {
@@ -174,7 +174,7 @@
         "source": "https://www.metacritic.com/movie/avengers-infinity-war"
       },
       "trakt": {
-        "value": 8.1,
+        "value": 91,
         "source": "https://trakt.tv/movies/avengers-infinity-war-2018"
       }
     }
@@ -194,15 +194,15 @@
         "source": "https://www.rottentomatoes.com/m/avengers_endgame"
       },
       "tmdb": {
-        "value": 8.4,
+        "value": 8.2,
         "source": "https://www.themoviedb.org/movie/299534"
       },
       "letterboxd": {
-        "value": 8.3,
+        "value": 4,
         "source": "https://letterboxd.com/film/avengers-endgame/"
       },
       "rottenTomatoesPopcorn": {
-        "value": 94,
+        "value": 96,
         "source": "https://www.rottentomatoes.com/m/avengers_endgame"
       },
       "metacritic": {
@@ -210,7 +210,7 @@
         "source": "https://www.metacritic.com/movie/avengers-endgame"
       },
       "trakt": {
-        "value": 8.1,
+        "value": 86,
         "source": "https://trakt.tv/movies/avengers-endgame-2019"
       }
     }
@@ -222,31 +222,31 @@
     "duration": "69 min",
     "ratings": {
       "imdb": {
-        "value": 8.6,
+        "value": 8.2,
         "source": "https://www.imdb.com/title/tt9140554/"
       },
       "rottenTomatoes": {
-        "value": 93,
+        "value": 86,
         "source": "https://www.rottentomatoes.com/tv/loki"
       },
       "rottenTomatoesPopcorn": {
-        "value": 91,
+        "value": 87,
         "source": "https://www.rottentomatoes.com/tv/loki"
       },
       "tmdb": {
-        "value": 8.6,
+        "value": 8.2,
         "source": "https://www.themoviedb.org/tv/88396"
       },
       "letterboxd": {
-        "value": 8.6,
+        "value": 4,
         "source": "https://letterboxd.com/film/loki/"
       },
       "metacritic": {
-        "value": 74,
+        "value": 70,
         "source": "https://www.metacritic.com/tv/loki"
       },
       "trakt": {
-        "value": 8.3,
+        "value": 82,
         "source": "https://trakt.tv/shows/loki"
       }
     }
@@ -258,7 +258,7 @@
     "duration": "132 min",
     "ratings": {
       "imdb": {
-        "value": 7.5,
+        "value": 7.3,
         "source": "https://www.imdb.com/title/tt9335428/"
       },
       "rottenTomatoes": {
@@ -270,7 +270,7 @@
         "source": "https://www.themoviedb.org/movie/566525"
       },
       "letterboxd": {
-        "value": 7.5,
+        "value": 3.4,
         "source": "https://letterboxd.com/film/shang-chi-and-the-legend-of-the-ten-rings/"
       },
       "rottenTomatoesPopcorn": {
@@ -282,7 +282,7 @@
         "source": "https://www.metacritic.com/movie/shang-chi-and-the-legend-of-the-ten-rings"
       },
       "trakt": {
-        "value": 7.1,
+        "value": 78,
         "source": "https://trakt.tv/movies/shang-chi-and-the-legend-of-the-ten-rings-2021"
       }
     }
@@ -302,15 +302,15 @@
         "source": "https://www.rottentomatoes.com/m/spider_man_no_way_home"
       },
       "tmdb": {
-        "value": 8.1,
+        "value": 7.9,
         "source": "https://www.themoviedb.org/movie/634649"
       },
       "letterboxd": {
-        "value": 8.1,
+        "value": 3.9,
         "source": "https://letterboxd.com/film/spider-man-no-way-home/"
       },
       "rottenTomatoesPopcorn": {
-        "value": 98,
+        "value": 97,
         "source": "https://www.rottentomatoes.com/m/spider_man_no_way_home"
       },
       "metacritic": {
@@ -318,7 +318,7 @@
         "source": "https://www.metacritic.com/movie/spider-man-no-way-home"
       },
       "trakt": {
-        "value": 7.8,
+        "value": 84,
         "source": "https://trakt.tv/movies/spider-man-no-way-home-2021"
       }
     }
@@ -330,19 +330,19 @@
     "duration": "126 min",
     "ratings": {
       "imdb": {
-        "value": 7.5,
+        "value": 6.8,
         "source": "https://www.imdb.com/title/tt9419884/"
       },
       "rottenTomatoes": {
-        "value": 75,
+        "value": 73,
         "source": "https://www.rottentomatoes.com/m/doctor_strange_in_the_multiverse_of_madness"
       },
       "tmdb": {
-        "value": 7.5,
+        "value": 7.2,
         "source": "https://www.themoviedb.org/movie/453395"
       },
       "letterboxd": {
-        "value": 7.6,
+        "value": 3,
         "source": "https://letterboxd.com/film/doctor-strange-in-the-multiverse-of-madness/"
       },
       "rottenTomatoesPopcorn": {
@@ -354,7 +354,7 @@
         "source": "https://www.metacritic.com/movie/doctor-strange-in-the-multiverse-of-madness"
       },
       "trakt": {
-        "value": 7,
+        "value": 75,
         "source": "https://trakt.tv/movies/doctor-strange-in-the-multiverse-of-madness-2022"
       }
     }
@@ -366,7 +366,7 @@
     "duration": "161 min",
     "ratings": {
       "imdb": {
-        "value": 6.7,
+        "value": 6.6,
         "source": "https://www.imdb.com/title/tt9114286/"
       },
       "rottenTomatoes": {
@@ -374,7 +374,7 @@
         "source": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever"
       },
       "tmdb": {
-        "value": 6.7,
+        "value": 7.1,
         "source": "https://www.themoviedb.org/movie/505642"
       },
       "rottenTomatoesPopcorn": {
@@ -382,7 +382,7 @@
         "source": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever"
       },
       "letterboxd": {
-        "value": 6.7,
+        "value": 3.3,
         "source": "https://letterboxd.com/film/black-panther-wakanda-forever/"
       },
       "metacritic": {
@@ -390,7 +390,7 @@
         "source": "https://www.metacritic.com/movie/black-panther-wakanda-forever"
       },
       "trakt": {
-        "value": 6.3,
+        "value": 73,
         "source": "https://trakt.tv/movies/black-panther-wakanda-forever-2022"
       }
     }
@@ -402,15 +402,15 @@
     "duration": "128 min",
     "ratings": {
       "imdb": {
-        "value": 6.4,
+        "value": 7.5,
         "source": "https://www.imdb.com/title/tt6263850/"
       },
       "tmdb": {
-        "value": 7.8,
+        "value": 7.6,
         "source": "https://www.themoviedb.org/movie/533535"
       },
       "rottenTomatoes": {
-        "value": 79,
+        "value": 77,
         "source": "https://www.rottentomatoes.com/m/deadpool_and_wolverine"
       },
       "rottenTomatoesPopcorn": {
@@ -418,7 +418,7 @@
         "source": "https://www.rottentomatoes.com/m/deadpool_and_wolverine"
       },
       "letterboxd": {
-        "value": 7.8,
+        "value": 3.5,
         "source": "https://letterboxd.com/film/deadpool-wolverine/"
       },
       "metacritic": {
@@ -426,7 +426,7 @@
         "source": "https://www.metacritic.com/movie/deadpool-wolverine"
       },
       "trakt": {
-        "value": 6.8,
+        "value": 80,
         "source": "https://trakt.tv/movies/deadpool-wolverine-2024"
       }
     }
@@ -438,31 +438,31 @@
     "duration": "104 min",
     "ratings": {
       "imdb": {
-        "value": 6.5,
+        "value": 5.6,
         "source": "https://www.imdb.com/title/tt14513804/"
       },
       "rottenTomatoes": {
-        "value": 65,
+        "value": 46,
         "source": "https://www.rottentomatoes.com/m/captain_america_brave_new_world"
       },
       "rottenTomatoesPopcorn": {
-        "value": 78,
+        "value": 75,
         "source": "https://www.rottentomatoes.com/m/captain_america_brave_new_world"
       },
       "tmdb": {
-        "value": 6.5,
+        "value": 6.1,
         "source": "https://www.themoviedb.org/movie/823464"
       },
       "letterboxd": {
-        "value": 6.5,
+        "value": 2.4,
         "source": "https://letterboxd.com/film/captain-america-brave-new-world/"
       },
       "metacritic": {
-        "value": 48,
+        "value": 42,
         "source": "https://www.metacritic.com/movie/captain-america-brave-new-world"
       },
       "trakt": {
-        "value": 6,
+        "value": 61,
         "source": "https://trakt.tv/movies/captain-america-brave-new-world-2025"
       }
     }
@@ -474,31 +474,31 @@
     "duration": "107 min",
     "ratings": {
       "imdb": {
-        "value": 6,
+        "value": 7.1,
         "source": "https://www.imdb.com/title/tt20964812/"
       },
       "rottenTomatoes": {
-        "value": 85,
+        "value": 88,
         "source": "https://www.rottentomatoes.com/m/thunderbolts"
       },
       "rottenTomatoesPopcorn": {
-        "value": 89,
+        "value": 93,
         "source": "https://www.rottentomatoes.com/m/thunderbolts"
       },
       "tmdb": {
-        "value": 6,
+        "value": 7.4,
         "source": "https://www.themoviedb.org/movie/985617"
       },
       "letterboxd": {
-        "value": 6,
+        "value": 3.6,
         "source": "https://letterboxd.com/film/thunderbolts/"
       },
       "metacritic": {
-        "value": 55,
+        "value": 68,
         "source": "https://www.metacritic.com/movie/thunderbolts"
       },
       "trakt": {
-        "value": 6.2,
+        "value": 74,
         "source": "https://trakt.tv/movies/thunderbolts-2025"
       }
     }
@@ -510,31 +510,31 @@
     "duration": "104 min",
     "ratings": {
       "imdb": {
-        "value": 6.2,
+        "value": 6.8,
         "source": "https://www.imdb.com/title/tt10676052/"
       },
       "rottenTomatoes": {
-        "value": 75,
+        "value": 86,
         "source": "https://www.rottentomatoes.com/m/the_fantastic_four_first_steps"
       },
       "rottenTomatoesPopcorn": {
-        "value": 82,
+        "value": 90,
         "source": "https://www.rottentomatoes.com/m/the_fantastic_four_first_steps"
       },
       "tmdb": {
-        "value": 6.2,
+        "value": 7.1,
         "source": "https://www.themoviedb.org/movie/617120"
       },
       "letterboxd": {
-        "value": 6.2,
+        "value": 3.3,
         "source": "https://letterboxd.com/film/the-fantastic-four-first-steps/"
       },
       "metacritic": {
-        "value": 52,
+        "value": 65,
         "source": "https://www.metacritic.com/movie/the-fantastic-four-first-steps"
       },
       "trakt": {
-        "value": 5.8,
+        "value": 72,
         "source": "https://trakt.tv/movies/the-fantastic-four-first-steps-2025"
       }
     }
