@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "271283321511",
+    "firebase_url": "https://doom-9ac4c-default-rtdb.firebaseio.com",
+    "project_id": "doom-9ac4c",
+    "storage_bucket": "doom-9ac4c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:271283321511:android:9d943bcaddc9fed8ceb982",
+        "android_client_info": {
+          "package_name": "DOOM.WORLD"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "271283321511-6pb1u7oifdrbc2heklonanu1agfbd2nm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLXVGJWWVpdRvYrZxq8Bbut0zj0on2-YQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "271283321511-6pb1u7oifdrbc2heklonanu1agfbd2nm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
