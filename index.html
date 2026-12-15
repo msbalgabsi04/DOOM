@@ -2291,11 +2291,12 @@
       inset: 0;
       z-index: 200;
       background: rgba(0,0,0,0.82);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
+    .trailer-modal:not([hidden]) { display: flex; }
     .trailer-modal-shell {
       width: 100%;
       max-width: 920px;
@@ -2343,7 +2344,7 @@
 
 <!-- TOP-LEFT QUICK CONTROLS (subtle) -->
 <div class="top-corner" id="topCorner">
-  <button class="avatar-chip" id="avatarBtn" type="button" aria-label="حسابي">
+  <button class="avatar-chip" id="avatarBtn" type="button" aria-label="حسابي" aria-expanded="false" aria-controls="accountMenu">
     <img class="avatar-img" id="cornerAvatar" alt="" hidden>
     <span class="avatar-fallback" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 12a5 5 0 100-10 5 5 0 000 10Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></svg>
@@ -2354,8 +2355,24 @@
   </button>
 </div>
 
-<!-- QUICK MENU (slide-over) -->
-<aside class="quick-menu" id="quickMenu" hidden aria-label="قائمة الاختصارات">
+<!-- ACCOUNT MENU (slide-over, opened by the avatar) -->
+<aside class="quick-menu" id="accountMenu" hidden aria-label="حسابي">
+  <div class="quick-menu-head">
+    <span class="quick-menu-title">حسابي</span>
+    <button class="quick-menu-close" id="accountMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
+  </div>
+  <div class="quick-menu-body">
+    <section class="quick-group">
+      <p class="quick-group-title">الحساب</p>
+      <button class="quick-link" type="button" id="acSignIn"><span class="ql-ico" aria-hidden="true">🔑</span>تسجيل الدخول</button>
+      <button class="quick-link" type="button" id="acSignOut" hidden><span class="ql-ico" aria-hidden="true">↩️</span>تسجيل الخروج</button>
+      <button class="quick-link" type="button" id="acEdit" hidden><span class="ql-ico" aria-hidden="true">✏️</span>تعديل الاسم والصورة</button>
+    </section>
+  </div>
+</aside>
+
+<!-- SHORTCUTS MENU (slide-over, opened by the three lines) -->
+<aside class="quick-menu" id="quickMenu" hidden aria-label="الاختصارات">
   <div class="quick-menu-head">
     <span class="quick-menu-title">الاختصارات</span>
     <button class="quick-menu-close" id="quickMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
@@ -2370,18 +2387,12 @@
       <button class="quick-link" type="button" data-target="doomsdayWatchlist"><span class="ql-ico" aria-hidden="true">🍿</span>قائمة الأفلام</button>
     </section>
     <section class="quick-group">
-      <p class="quick-group-title">حسابي</p>
-      <button class="quick-link" type="button" id="qmSignIn"><span class="ql-ico" aria-hidden="true">🔑</span>تسجيل الدخول</button>
-      <button class="quick-link" type="button" id="qmSignOut" hidden><span class="ql-ico" aria-hidden="true">↩️</span>تسجيل الخروج</button>
-      <button class="quick-link" type="button" id="qmEdit"><span class="ql-ico" aria-hidden="true">✏️</span>تعديل الاسم والصورة</button>
-    </section>
-    <section class="quick-group">
       <p class="quick-group-title">الأفلام والمسلسل</p>
       <div class="quick-movies" id="quickMovies"></div>
     </section>
   </div>
 </aside>
-<div class="quick-menu-backdrop" id="quickMenuBackdrop" hidden></div>
+<div class="quick-menu-backdrop" id="drawerBackdrop" hidden></div>
 
 <main class="wrap">
 
@@ -3157,39 +3168,50 @@ $("catalogGrid").addEventListener("click",event=>{
   if(button)void setWatched(button.dataset.watchId,button.dataset.season?Number(button.dataset.season):null);
 });
 
-/* ---- TOP-LEFT QUICK CONTROLS ---- */
-function openQuickMenu(){
-  $("quickMenu").hidden=false;
-  requestAnimationFrame(()=>$("quickMenu").classList.add("open"));
-  $("quickMenuBackdrop").hidden=false;
-  $("hamburgerBtn").setAttribute("aria-expanded","true");
-}
-function closeQuickMenu(){
-  $("quickMenu").classList.remove("open");
-  $("quickMenuBackdrop").hidden=true;
+/* ---- TOP-LEFT QUICK CONTROLS (avatar = account, three-lines = shortcuts) ---- */
+const drawerBackdrop=$("drawerBackdrop");
+function closeAllDrawers(){
+  ["quickMenu","accountMenu"].forEach(id=>{
+    const m=$(id);
+    m.classList.remove("open");
+    setTimeout(()=>{m.hidden=true;},280);
+  });
+  drawerBackdrop.hidden=true;
   $("hamburgerBtn").setAttribute("aria-expanded","false");
-  setTimeout(()=>{$("quickMenu").hidden=true;},280);
+  $("avatarBtn").setAttribute("aria-expanded","false");
+}
+function openDrawer(menuId,trigger){
+  closeAllDrawers();
+  const menu=$(menuId);
+  menu.hidden=false;
+  requestAnimationFrame(()=>menu.classList.add("open"));
+  drawerBackdrop.hidden=false;
+  if(trigger)trigger.setAttribute("aria-expanded","true");
 }
 $("hamburgerBtn").addEventListener("click",()=>{
-  $("quickMenu").hidden?openQuickMenu():closeQuickMenu();
+  $("quickMenu").hidden?openDrawer("quickMenu",$("hamburgerBtn")):closeAllDrawers();
 });
-$("quickMenuClose").addEventListener("click",closeQuickMenu);
-$("quickMenuBackdrop").addEventListener("click",closeQuickMenu);
+$("avatarBtn").addEventListener("click",()=>{
+  $("accountMenu").hidden?openDrawer("accountMenu",$("avatarBtn")):closeAllDrawers();
+});
+$("quickMenuClose").addEventListener("click",closeAllDrawers);
+$("accountMenuClose").addEventListener("click",closeAllDrawers);
+drawerBackdrop.addEventListener("click",closeAllDrawers);
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&!$("quickMenu").hidden)closeQuickMenu();
+  if(e.key==="Escape"&&(!$("quickMenu").hidden||!$("accountMenu").hidden))closeAllDrawers();
 });
 
 function scrollToId(id){
   const el=document.getElementById(id);
   if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
-  closeQuickMenu();
+  closeAllDrawers();
 }
 $("topCorner").addEventListener("click",e=>{
   const link=e.target.closest("[data-target]");
   if(link){ scrollToId(link.dataset.target); }
 });
 
-// Populate the movies list inside the quick menu
+// Populate the movies list inside the shortcuts menu
 function buildQuickMovies(){
   const holder=$("quickMovies");
   if(!holder)return;
@@ -3204,14 +3226,14 @@ function buildQuickMovies(){
   });
 }
 
-// Sign in / out / edit via quick menu
-$("qmSignIn").addEventListener("click",async()=>{
-  closeQuickMenu();
+// Account actions (live in the avatar menu)
+$("acSignIn").addEventListener("click",async()=>{
+  closeAllDrawers();
   try{ await handleGoogleSignIn(); }
   catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings."; }
 });
-$("qmSignOut").addEventListener("click",async()=>{
-  closeQuickMenu();
+$("acSignOut").addEventListener("click",async()=>{
+  closeAllDrawers();
   try{
     if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
     await firebaseAuthSdk.signOut(firebaseAuth);
@@ -3219,8 +3241,8 @@ $("qmSignOut").addEventListener("click",async()=>{
     $("accountStatus").textContent="Signed out. You are using a guest session.";
   }catch(error){ $("accountStatus").textContent="Could not sign out. Please try again."; }
 });
-$("qmEdit").addEventListener("click",()=>{
-  closeQuickMenu();
+$("acEdit").addEventListener("click",()=>{
+  closeAllDrawers();
   $("profilePanel").hidden=false;
   $("profilePanel").scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -3229,9 +3251,9 @@ function syncQuickMenuWithUser(user){
   const isAnon=!!user?.isAnonymous;
   const providers=user?.providerData?.map(p=>p.providerId)||[];
   const isSignedIn=!isAnon&&providers.length>0;
-  $("qmSignIn").hidden=isSignedIn;
-  $("qmSignOut").hidden=!isSignedIn;
-  $("qmEdit").hidden=!isSignedIn;
+  $("acSignIn").hidden=isSignedIn;
+  $("acSignOut").hidden=!isSignedIn;
+  $("acEdit").hidden=!isSignedIn;
   const corner=$("cornerAvatar");
   if(isSignedIn&&user.photoURL){
     corner.src=user.photoURL;
@@ -3272,9 +3294,8 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!$("trailerModal").hidden)stopTrailer();
 });
 
-// Init the quick-menu movie list once the DOM + data are ready
+// Init the shortcuts-menu movie list
 buildQuickMovies();
-$("avatarBtn").addEventListener("click",openQuickMenu);
 
 const backgroundAudio = $("backgroundAudio");
 const bookingConfirmationAudio = $("bookingConfirmationAudio");
