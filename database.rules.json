@@ -3,12 +3,18 @@
     ".read": false,
     ".write": false,
     "tickets": {
+      ".read": "auth != null",
+      ".write": "auth != null",
       "$ticketId": {
-        ".read": "auth != null",
         ".write": "auth != null && (!data.exists() || newData.child('ownerId').val() === auth.uid || auth.token.email === 'msbalgabsi@gmail.com')",
-        "$other": {
-          ".validate": "newData.hasChildren(['id','name','seatCount','excite','msg','ticketCode','ownerId','ts'])"
-        }
+        ".validate": "newData.hasChildren(['id','name','seatCount','excite','msg','ticketCode','ownerId','ts'])"
+      }
+    },
+    "config": {
+      ".read": "auth != null",
+      "totalSeats": {
+        ".write": "auth != null && auth.token.email === 'msbalgabsi@gmail.com'",
+        ".validate": "newData.isNumber() && newData.val() > 0"
       }
     },
     "users": {

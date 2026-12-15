@@ -731,6 +731,62 @@
       font-size: 24px;
     }
 
+    .admin-cap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 193, 7, 0.4);
+      border-radius: 12px;
+      background: rgba(255, 193, 7, 0.08);
+      font-size: 14px;
+    }
+    .admin-cap label { color: #ffe082; font-weight: 700; }
+    .admin-cap input {
+      width: 110px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0b120e;
+      color: #f5f8ff;
+      font-size: 15px;
+    }
+    .admin-cap button {
+      padding: 8px 14px;
+      border: 1px solid rgba(15, 191, 106, 0.5);
+      border-radius: 8px;
+      background: rgba(15, 191, 106, 0.16);
+      color: #d9ffe8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-cap #capStatus { color: #ffd1d1; min-width: 0; }
+    .sold-out {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 92, 92, 0.5);
+      border-radius: 12px;
+      background: rgba(255, 92, 92, 0.1);
+      color: #ffd9d9;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .sold-out button {
+      margin-left: auto;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 193, 7, 0.5);
+      border-radius: 8px;
+      background: rgba(255, 193, 7, 0.14);
+      color: #ffe082;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
@@ -2156,8 +2212,18 @@
       <div class="feed-header">
         <span class="live-dot"></span>
         <span class="shared-ticket-label">التذاكر المشتركة:</span> <span class="feed-count" id="count">0</span>
-        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">25</span> / 25</span>
+        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">100</span> / <span id="totalSeatsLabel">100</span></span>
         <span id="live" style="color:#f5f8ff;font-size:13px">وضع محلي</span>
+      </div>
+      <div class="admin-cap" id="adminCap" hidden>
+        <label for="capInput">حد التذاكر المسموح به (للمدير)</label>
+        <input id="capInput" type="number" min="1" step="1" inputmode="numeric">
+        <button id="capApply" type="button">تحديث الحد</button>
+        <span id="capStatus" role="status" aria-live="polite"></span>
+      </div>
+      <div class="sold-out" id="soldOut" hidden>
+        <span>⛔ وصلت التذاكر إلى الحد الأقصى الحالي — الحجز ممتلئ الآن.</span>
+        <button id="capRaiseHint" type="button" hidden>المدير فقط: ارفع الحد لفتح الحجز</button>
       </div>
       <div class="cards-grid" id="cards"></div>
     </div>
@@ -2217,7 +2283,8 @@ const CONFIG = {
 };
 const HAS_FIREBASE = !!(CONFIG.apiKey && CONFIG.authDomain && CONFIG.databaseURL && CONFIG.projectId);
 const KEY = "doomsday_tickets";
-const TOTAL_SEATS = 25;
+const DEFAULT_TICKET_CAP = 100;
+let ticketCap = DEFAULT_TICKET_CAP;
 const GROUP_SEATS = 3;
 const LOCAL_OWNER_ID = "local-device";
 const ADMIN_EMAILS = ["msbalgabsi@gmail.com"];
@@ -2798,6 +2865,10 @@ const cards=$("cards");
 const countEl=$("count");
 const liveEl=$("live");
 const availableSeatsEl=$("availableSeats");
+const adminCapEl=$("adminCap");
+const capInputEl=$("capInput");
+const capApplyEl=$("capApply");
+const capStatusEl=$("capStatus");
 const bookingStatus=$("bookingStatus");
 const seatsSelect=$("seats");
 const submitButton=document.querySelector(".submit-btn");
@@ -2843,14 +2914,67 @@ function makeLocalTicketCode(){
   return `AD-2026-LOCAL-${randomId.toUpperCase().replace(/[^A-Z0-9]/g,"")}`;
 }
 
+function isAdmin(){
+  return Boolean(currentUserEmail&&ADMIN_EMAILS.includes(currentUserEmail));
+}
+
 function updateAvailability(list=currentTickets){
-  const remaining=Math.max(0,TOTAL_SEATS-bookedSeats(list));
+  const remaining=Math.max(0,ticketCap-bookedSeats(list));
   const editingTicket=list.find(ticket=>String(ticket.id)===String(editingTicketId));
   const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
+  const soldOut=remaining<=0;
   availableSeatsEl.textContent=String(remaining);
+  const totalSeatsLabel=$("totalSeatsLabel");
+  if(totalSeatsLabel)totalSeatsLabel.textContent=String(ticketCap);
+  const soldOutEl=$("soldOut");
+  if(soldOutEl)soldOutEl.hidden=!soldOut;
+  const raiseHint=$("capRaiseHint");
+  if(raiseHint)raiseHint.hidden=!(soldOut&&isAdmin());
   submitButton.disabled=bookingInProgress||ticketActionInProgress||availableForSelection<Number(seatsSelect.value);
   return remaining;
 }
+
+function applyAdminCapVisibility(){
+  if(!adminCapEl)return;
+  adminCapEl.hidden=!(HAS_FIREBASE&&isAdmin());
+  if(!adminCapEl.hidden&&capInputEl)capInputEl.value=String(ticketCap);
+}
+
+function setTicketCap(cap){
+  const value=Number(cap);
+  if(Number.isInteger(value)&&value>0){
+    ticketCap=value;
+    if(capInputEl&&!adminCapEl?.hidden)capInputEl.value=String(value);
+  }
+  updateAvailability();
+}
+
+async function saveTicketCap(){
+  if(!capInputEl||!capApplyEl)return;
+  const value=Number(capInputEl.value);
+  capStatusEl.textContent="";
+  if(!Number.isInteger(value)||value<1){
+    capStatusEl.textContent="أدخل رقمًا صحيحًا (1 فأكثر).";
+    return;
+  }
+  try{
+    await firebaseReady;
+    if(!ticketDatabaseSdk||!currentUserId)throw new Error("Ticket service is not ready");
+    await ticketDatabaseSdk.set(ticketDatabaseSdk.ref(firebaseDatabase,"config/totalSeats"),value);
+    setTicketCap(value);
+    capStatusEl.textContent="تم تحديث الحد إلى "+value+" تذكرة.";
+  }catch(error){
+    capStatusEl.textContent=isDatabasePermissionError(error)
+      ?"غير مسموح لك تعديل الحد (للمدير فقط)."
+      :"تعذّر حفظ الحد؛ حاول مرة أخرى.";
+    console.error("Failed to save ticket cap:",error);
+  }
+}
+capApplyEl?.addEventListener("click",saveTicketCap);
+$("capRaiseHint")?.addEventListener("click",()=>{
+  capInputEl?.focus();
+  capInputEl?.scrollIntoView({behavior:"smooth",block:"center"});
+});
 
 function render(list){
   currentTickets=Array.isArray(list)?list:[];
@@ -3041,6 +3165,7 @@ async function connectSharedTickets(){
     currentUser=user;
     currentUserEmail=user?.email||null;
     currentUserId=user?.uid||null;
+    applyAdminCapVisibility();
     watchProgress={};
     if(watchProgressRef)dbSdk.off(watchProgressRef);
     watchProgressRef=user?dbSdk.ref(database,`users/${user.uid}/watchProgress`):null;
@@ -3065,6 +3190,10 @@ async function connectSharedTickets(){
     liveEl.textContent="غير متصل";
     bookingStatus.textContent="";
     console.error("Could not subscribe to shared tickets:",error);
+  });
+  dbSdk.onValue(dbSdk.ref(database,"config/totalSeats"),snapshot=>{
+    const cap=snapshot.val();
+    if(Number.isInteger(cap)&&cap>0)setTicketCap(cap);
   });
 }
 
@@ -3109,7 +3238,7 @@ ticketForm.addEventListener("submit",async event=>{
   }
   const seatCount=Number(seatsSelect.value);
   const otherTickets=currentTickets.filter(item=>String(item.id)!==String(editingTicketId));
-  const availableSeats=Math.max(0,TOTAL_SEATS-bookedSeats(otherTickets));
+  const availableSeats=Math.max(0,ticketCap-bookedSeats(otherTickets));
   if(seatCount>availableSeats){
     bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableSeats}.`;
     return;
@@ -3150,23 +3279,7 @@ ticketForm.addEventListener("submit",async event=>{
         });
         bookingStatus.textContent="تم تحديث الحجز بنجاح.";
       }else{
-        let capacityHit=false;
-        await ticketDatabaseSdk.runTransaction(ticketDatabaseSdk.ref(firebaseDatabase,"tickets"),current=>{
-          const t=current||{};
-          if(Object.hasOwn(t,String(ticket.id)))return null;
-          const total=Object.values(t).reduce((n,x)=>n+(Number(x?.seatCount)||1),0);
-          if(total+ticket.seatCount>TOTAL_SEATS){
-            capacityHit=true;
-            return null;
-          }
-          t[String(ticket.id)]=ticket;
-          return t;
-        });
-        if(capacityHit){
-          const capacityErr=new Error("Not enough seats remain.");
-          capacityErr.code="resource-exhausted";
-          throw capacityErr;
-        }
+        await ticketDatabaseSdk.set(ticketRef,ticket);
         bookingStatus.textContent="تم الحجز بنجاح.";
       }
 
@@ -3196,7 +3309,7 @@ ticketForm.addEventListener("submit",async event=>{
     if(isDatabasePermissionError(error)){
       bookingStatus.textContent="لا تملك صلاحية تعديل هذا الحجز.";
     }else if(isCapacityError(error)){
-      bookingStatus.textContent="اكتمل الحد الأقصى البالغ 25 مقعدًا؛ لم يتم إنشاء الحجز.";
+      bookingStatus.textContent=`اكتمل الحد الأقصى البالغ ${ticketCap} تذكرة؛ لم يتم إنشاء الحجز.`;
     }else{
       bookingStatus.textContent=isEditing
         ?"تعذّر تحديث الحجز؛ حاول مرة أخرى."
