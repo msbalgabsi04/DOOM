@@ -64,20 +64,20 @@
       overflow: hidden;
       background-color: #070b12;
       background-image: url("assets/doomsday-background.jpg");
-      background-position: 65% center;
+      background-position: 68% center;
       background-repeat: no-repeat;
       background-size: cover;
     }
 
     @media (max-width: 900px) {
       .poster-bg {
-        background-position: 62% center;
+        background-position: 74% 30%;
       }
     }
 
     @media (max-width: 600px) {
       .poster-bg {
-        background-position: 58% center;
+        background-position: 80% 32%;
       }
     }
 
@@ -188,7 +188,7 @@
     }
 
     .hero-logo {
-      width: min(92vw, 880px);
+      width: min(92vw, 440px);
       height: auto;
       max-width: 100%;
       display: block;
@@ -2557,13 +2557,27 @@ let confirmationBurstTimer=null;
 let backgroundPlayPending=false;
 const clockTickAudio=new Audio("assets/clock-tick.webm");
 clockTickAudio.preload="auto";
+clockTickAudio.loop=false;
 clockTickAudio.volume=1.0;
+let tickUnlocked=false;
 
 backgroundAudio.volume = 0.6;
 bookingConfirmationAudio.volume = 1.0;
 
+function unlockTick(){
+  if(tickUnlocked)return;
+  tickUnlocked=true;
+  try{clockTickAudio.currentTime=0;}catch(e){return;}
+  const playback=clockTickAudio.play();
+  if(playback){
+    playback.then(()=>{clockTickAudio.pause();clockTickAudio.currentTime=0;}).catch(()=>{});
+  }
+}
+document.addEventListener("pointerdown",unlockTick,{once:false});
+document.addEventListener("keydown",unlockTick,{once:false});
+
 function playTick(){
-  if(backgroundAudio.paused)return;
+  if(!tickUnlocked)unlockTick();
   try{clockTickAudio.currentTime=0;}catch(e){return;}
   const playback=clockTickAudio.play();
   if(playback)playback.catch(()=>{});
