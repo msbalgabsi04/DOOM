@@ -188,11 +188,11 @@
     }
 
     .hero-logo {
-      width: clamp(220px, 35vw, 520px);
+      width: clamp(180px, 30vw, 460px);
       height: auto;
       max-width: 100%;
       display: block;
-      margin: 0 0 24px 0;
+      margin: 24px auto 0 auto;
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
       animation: fade-up 1.2s 0.4s ease both;
     }
@@ -1983,13 +1983,13 @@
   <section class="hero">
     <div class="hero-container">
       <div class="title-wrapper">
-        <img src="assets/avengers-doomsday-logo.png" alt="AVENGERS: DOOMSDAY" class="hero-logo">
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
           <button class="account-button" id="signOut" type="button" hidden>Sign out</button>
           <button class="account-button" id="profileToggle" type="button" hidden>My profile</button>
         </div>
+        <img src="assets/avengers-doomsday-logo.png" alt="AVENGERS: DOOMSDAY" class="hero-logo">
         <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -2560,18 +2560,21 @@ let tickCtx=null;
 backgroundAudio.volume = 0.6;
 bookingConfirmationAudio.volume = 1.0;
 
+let tickCount=0;
 function playTick(){
   if(!tickCtx){
     try{tickCtx=new AudioContext();}catch(e){return;}
   }
   const osc=tickCtx.createOscillator();
   const gain=tickCtx.createGain();
-  osc.type="sine";
-  osc.frequency.setValueAtTime(900,tickCtx.currentTime);
-  gain.gain.setValueAtTime(0.15,tickCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,tickCtx.currentTime+0.06);
+  const high=tickCount%2===0;
+  osc.type="square";
+  osc.frequency.setValueAtTime(high?880:440,tickCtx.currentTime);
+  gain.gain.setValueAtTime(0.12,tickCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,tickCtx.currentTime+0.09);
   osc.connect(gain);gain.connect(tickCtx.destination);
-  osc.start();osc.stop(tickCtx.currentTime+0.06);
+  osc.start();osc.stop(tickCtx.currentTime+0.09);
+  tickCount++;
 }
 
 function playBookingConfirmationAudio(){
