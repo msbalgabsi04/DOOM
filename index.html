@@ -320,71 +320,56 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: clamp(10px, 2vw, 24px);
+      gap: clamp(12px, 3vw, 30px);
     }
 
     .cell {
-      position: relative;
       display: flex;
-      width: clamp(72px, 20vw, 160px);
-      aspect-ratio: 1 / 1.2;
-      overflow: hidden;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(160deg, rgba(15, 191, 106, 0.12), rgba(0, 0, 0, 0.5));
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      animation: cell-pop 0.8s ease both;
+      gap: 8px;
+      width: clamp(60px, 18vw, 130px);
+      padding: 12px 8px;
+      border: 1px solid rgba(15, 191, 106, 0.5);
+      border-radius: 14px;
+      background: rgba(4, 6, 10, 0.7);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    .cell:nth-child(1) { animation-delay: 1s; }
-    .cell:nth-child(2) { animation-delay: 1.15s; }
-    .cell:nth-child(3) { animation-delay: 1.3s; }
-    .cell:nth-child(4) { animation-delay: 1.45s; }
-
-    .cell::before,
-    .cell::after {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      content: "";
-      pointer-events: none;
+    .top {
+      color: #0fbf6a;
+      font-size: clamp(9px, 1.6vw, 12px);
+      letter-spacing: 0.15em;
+      font-family: var(--font-title);
+      font-weight: 700;
+      text-transform: uppercase;
     }
 
-    .cell::before {
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 40%);
-    }
-
-    .cell::after {
-      z-index: 2;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-      animation: sweep 4s linear infinite;
+    .icon {
+      width: clamp(28px, 6vw, 44px);
+      height: clamp(28px, 6vw, 44px);
+      border: 2px solid rgba(15, 191, 106, 0.6);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 191, 106, 0.1);
+      color: #0fbf6a;
+      font-size: clamp(14px, 3vw, 20px);
     }
 
     .num {
       position: relative;
-      z-index: 3;
       color: #fff;
       font-family: var(--font-display);
-      font-size: clamp(36px, 9vw, 90px);
+      font-size: clamp(32px, 8vw, 72px);
       font-weight: 700;
-      text-shadow: 0 0 40px rgba(15, 191, 106, 0.4);
-      transition: transform 0.15s;
+      line-height: 1;
+      text-shadow: 0 0 16px rgba(15, 191, 106, 0.35);
+      letter-spacing: -0.02em;
     }
 
     .num.tick {
-      animation: num-flip 0.5s ease;
-    }
-
-    .lbl {
-      z-index: 3;
-      margin-top: 4px;
-      color: var(--green);
-      font-size: clamp(10px, 1.8vw, 14px);
-      letter-spacing: 0.25em;
+      animation: num-flip 0.35s ease;
     }
 
     .release-note {
@@ -1650,6 +1635,49 @@
       font-size: 12px;
     }
 
+    .profile-edit {
+      margin-top: 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-photo-btn,
+    .profile-name-btn {
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      background: rgba(15, 191, 106, 0.15);
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .profile-photo-btn:hover,
+    .profile-name-btn:hover {
+      background: rgba(15, 191, 106, 0.3);
+    }
+
+    #profileNameInput {
+      font-size: 14px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      color: #fff;
+      width: 180px;
+      max-width: 100%;
+    }
+
+    #profileNameInput::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+    .watchlist-section {
+      color: #c4cbd5;
+      font-size: 12px;
+    }
+
     .watchlist-section {
       margin-top: 60px;
       text-align: center;
@@ -2060,6 +2088,7 @@
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
+          <button class="account-button" id="facebookSignIn" type="button">Sign in with Facebook</button>
           <button class="account-button" id="signOut" type="button" hidden>Sign out</button>
           <button class="account-button" id="profileToggle" type="button" hidden>My profile</button>
         </div>
@@ -2070,11 +2099,11 @@
 
     <div class="cd-wrap">
       <div class="cd-label">COUNTDOWN TO PREMIERE</div>
-      <div class="countdown" id="cd">
-        <div class="cell"><div class="num" id="d">00</div><div class="lbl">أيام</div></div>
-        <div class="cell"><div class="num" id="h">00</div><div class="lbl">ساعة</div></div>
-        <div class="cell"><div class="num" id="m">00</div><div class="lbl">دقيقة</div></div>
-        <div class="cell"><div class="num" id="s">00</div><div class="lbl">ثانية</div></div>
+      <div class="countdown" id="cd" dir="ltr">
+        <div class="cell"><div class="top">DAYS</div><div class="icon">D</div><div class="num" id="d">00</div></div>
+        <div class="cell"><div class="top">HOURS</div><div class="icon">D</div><div class="num" id="h">00</div></div>
+        <div class="cell"><div class="top">MINUTES</div><div class="icon">D</div><div class="num" id="m">00</div></div>
+        <div class="cell"><div class="top">SECONDS</div><div class="icon">D</div><div class="num" id="s">00</div></div>
       </div>
       <div id="doneMsg">⚡ THE AVENGERS HAVE ARRIVED ⚡</div>
       <div class="release-note" id="relNote">الصدور في الصالات العالمية — <b>18 ديسمبر</b></div>
@@ -2179,6 +2208,12 @@
       <div class="stat-card"><strong id="profileProgress">0%</strong><span>Doomsday progress</span></div>
       <div class="stat-card"><strong id="profileTickets">0</strong><span>Your tickets</span></div>
     </div>
+    <div class="profile-edit">
+      <input type="file" id="profilePhotoInput" hidden accept="image/*">
+      <button class="profile-photo-btn" id="profilePhotoBtn" hidden>Change Photo</button>
+      <input type="text" id="profileNameInput" placeholder="Name" maxlength="28" autocomplete="off" hidden>
+      <button class="profile-name-btn" id="profileNameBtn" hidden>Save Name</button>
+    </div>
     <div class="profile-ticket-list" id="profileTicketList" aria-label="Your tickets"></div>
   </section>
 
@@ -2193,7 +2228,7 @@
       <div class="form-row">
         <div class="field">
           <label>الاسم</label>
-          <input id="name" required placeholder="اسمك" maxlength="28" autocomplete="off">
+          <input id="name" required placeholder="Name" maxlength="28" autocomplete="off">
         </div>
         <div class="field">
           <label>عدد المقاعد</label>
@@ -2377,19 +2412,22 @@ function updateProfileStats(){
 }
 
 function updateAccountPanel(user){
-  const isGoogleUser=Boolean(user?.providerData?.some(provider=>provider.providerId==="google.com"));
-  $("googleSignIn").hidden=isGoogleUser;
-  $("signOut").hidden=!isGoogleUser;
-  $("profileToggle").hidden=!isGoogleUser;
-  if(!isGoogleUser){
+  const isAnon=!!user?.isAnonymous;
+  const providerIds=user?.providerData?.map(p=>p.providerId)||[];
+  const hasGoogle=providerIds.includes("google.com");
+  const hasFacebook=providerIds.includes("facebook.com");
+  const isGoogleOrFacebook=hasGoogle||hasFacebook||isAnon;
+  $("googleSignIn").hidden=!isAnon&&!hasFacebook;
+  $("signOut").hidden=isAnon;
+  $("profileToggle").hidden=!isGoogleOrFacebook;
+  if(isAnon){
     $("profilePanel").hidden=true;
-    $("profileName").textContent=user?.isAnonymous?"Guest":"";
+    $("profileName").textContent="Guest";
     $("profileEmail").textContent="";
     $("profileAvatar").hidden=true;
-    $("accountStatus").textContent=user?.isAnonymous
-      ?"Guest session active · sign in with Google to keep your progress across devices."
-      :"Sign in with Google to sync your watchlist and tickets.";
-  }else{
+    $("accountStatus").textContent="Guest session active · sign in with Google or Facebook to keep your progress across devices.";
+  }else if(hasGoogle){
+    $("profilePanel").hidden=false;
     $("profileName").textContent=user.displayName||"Google account";
     $("profileEmail").textContent=user.email||"";
     const avatar=$("profileAvatar");
@@ -2400,10 +2438,135 @@ function updateAccountPanel(user){
     }else{
       avatar.hidden=true;
     }
+    showProfileEditControls(true,user);
     $("accountStatus").textContent="Signed in · your watchlist and tickets sync with this account.";
+  }else if(hasFacebook){
+    $("profilePanel").hidden=false;
+    $("profileName").textContent=user.displayName||"Facebook account";
+    $("profileEmail").textContent=user.email||"";
+    const avatar=$("profileAvatar");
+    if(user.photoURL){
+      avatar.src=user.photoURL;
+      avatar.alt=`${user.displayName||"Facebook"} profile photo`;
+      avatar.hidden=false;
+    }else{
+      avatar.hidden=true;
+    }
+    showProfileEditControls(true,user);
+    $("accountStatus").textContent="Signed in · your watchlist and tickets sync with this account.";
+  }else{
+    showProfileEditControls(false);
   }
   updateProfileStats();
 }
+
+function showProfileEditControls(show,user){
+  const nameInput=$("profileNameInput");
+  const nameBtn=$("profileNameBtn");
+  const photoBtn=$("profilePhotoBtn");
+  if(show){
+    nameInput.value=user.displayName||"";
+    nameInput.hidden=false;
+    nameBtn.hidden=false;
+    photoBtn.hidden=false;
+  }else{
+    nameInput.hidden=true;
+    nameBtn.hidden=true;
+    photoBtn.hidden=true;
+  }
+}
+
+async function handleGoogleSignIn(){
+  if(!firebaseReady)return;
+  if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
+  const provider=new firebaseAuthSdk.GoogleAuthProvider();
+  if(firebaseAuth.currentUser?.isAnonymous){
+    try{ await firebaseAuthSdk.linkWithPopup(firebaseAuth.currentUser,provider); }
+    catch(error){
+      if(error.code!=="auth/credential-already-in-use"&&error.code!=="auth/email-already-in-use")throw error;
+      await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider);
+      $("accountStatus").textContent="Signed in to your existing Google account. Guest tickets and watch progress remain attached to the guest account.";
+    }
+  }else{ await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider); }
+}
+
+async function handleFacebookSignIn(){
+  if(!firebaseReady)return;
+  if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
+  if(!firebaseAuthSdk.FacebookAuthProvider){
+    $("accountStatus").textContent="Facebook sign-in is not configured. Enable Facebook provider in Firebase Console with your Facebook App ID and App Secret.";
+    return;
+  }
+  const provider=new firebaseAuthSdk.FacebookAuthProvider();
+  if(firebaseAuth.currentUser?.isAnonymous){
+    try{ await firebaseAuthSdk.linkWithPopup(firebaseAuth.currentUser,provider); }
+    catch(error){
+      if(error.code!=="auth/credential-already-in-use"&&error.code!=="auth/email-already-in-use")throw error;
+      await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider);
+      $("accountStatus").textContent="Signed in to your existing Facebook account. Guest tickets and watch progress remain attached to the guest account.";
+    }
+  }else{ await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider); }
+}
+
+function saveProfileName(){
+  const nameEl=$("profileNameInput");
+  if(!nameEl||!nameEl.value.trim())return;
+  const name=nameEl.value.trim();
+  if(!firebaseAuth||!firebaseAuthSdk)return;
+  firebaseAuthSdk.updateProfile(firebaseAuth.currentUser,{displayName:name}).then(()=>{
+    updateAccountPanel(firebaseAuth.currentUser);
+    $("accountStatus").textContent="اسمك تم حفظه.";
+  }).catch(error=>{
+    console.error("Failed to save name:",error);
+    $("accountStatus").textContent="فشل حفظ الاسم. حاول مرة أخرى.";
+  });
+}
+
+function saveProfilePhoto(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    let img=e.target.result;
+    // Downscale if too large using canvas
+    const canvas=document.createElement("canvas");
+    const maxDim=256;
+    let width=img.width;
+    let height=img.height;
+    if(width>height&&width>maxDim){height=height*maxDim/width;width=maxDim;}
+    else if(height>maxDim){width=width*maxDim/height;height=maxDim;}
+    canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,width,height);
+    const dataURL=canvas.toDataURL("image/jpeg",0.7);
+    if(!firebaseAuth||!firebaseAuthSdk)return;
+    firebaseAuthSdk.updateProfile(firebaseAuth.currentUser,{photoURL:dataURL}).then(()=>{
+      updateAccountPanel(firebaseAuth.currentUser);
+      $("accountStatus").textContent="الصورة تم حفظها.";
+    }).catch(error=>{
+      console.error("Failed to save photo:",error);
+      $("accountStatus").textContent="فشل حفظ الصورة. حاول مرة أخرى.";
+    });
+  };
+  reader.readAsDataURL(file);
+}
+
+$("googleSignIn").addEventListener("click",async()=>{
+  try{ await handleGoogleSignIn(); }
+  catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings and try again."; console.error("Google sign-in failed:",error); }
+});
+
+$("facebookSignIn").addEventListener("click",async()=>{
+  try{ await handleFacebookSignIn(); }
+  catch(error){ $("accountStatus").textContent="Facebook sign-in failed. Facebook provider must be enabled in Firebase Console with App ID and App Secret. Check Firebase settings."; console.error("Facebook sign-in failed:",error); }
+});
+
+$("profilePhotoBtn").addEventListener("click",()=>$("profilePhotoInput").click());
+
+$("profilePhotoInput").addEventListener("change",()=>saveProfilePhoto($("profilePhotoInput").files[0]));
+
+$("profileNameInput").addEventListener("blur",saveProfileName);
+
+$("profileNameBtn").addEventListener("click",saveProfileName);
 
 function renderWatchProgress(){
   const summary=progressSummary();
