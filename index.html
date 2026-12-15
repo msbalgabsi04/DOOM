@@ -71,13 +71,13 @@
 
     @media (max-width: 900px) {
       .poster-bg {
-        background-position: 70% center;
+        background-position: 62% center;
       }
     }
 
     @media (max-width: 600px) {
       .poster-bg {
-        background-position: 75% center;
+        background-position: 58% center;
       }
     }
 
@@ -188,11 +188,11 @@
     }
 
     .hero-logo {
-      width: clamp(180px, 30vw, 460px);
+      width: min(92vw, 880px);
       height: auto;
       max-width: 100%;
       display: block;
-      margin: 24px auto 0 auto;
+      margin: 40px auto 0 auto;
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
       animation: fade-up 1.2s 0.4s ease both;
     }
@@ -2555,26 +2555,18 @@ const audioStatus = $("audioStatus");
 const audioHint = $("audioHint");
 let confirmationBurstTimer=null;
 let backgroundPlayPending=false;
-let tickCtx=null;
+const clockTickAudio=new Audio("assets/clock-tick.webm");
+clockTickAudio.preload="auto";
+clockTickAudio.volume=1.0;
 
 backgroundAudio.volume = 0.6;
 bookingConfirmationAudio.volume = 1.0;
 
-let tickCount=0;
 function playTick(){
-  if(!tickCtx){
-    try{tickCtx=new AudioContext();}catch(e){return;}
-  }
-  const osc=tickCtx.createOscillator();
-  const gain=tickCtx.createGain();
-  const high=tickCount%2===0;
-  osc.type="square";
-  osc.frequency.setValueAtTime(high?880:440,tickCtx.currentTime);
-  gain.gain.setValueAtTime(0.12,tickCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,tickCtx.currentTime+0.09);
-  osc.connect(gain);gain.connect(tickCtx.destination);
-  osc.start();osc.stop(tickCtx.currentTime+0.09);
-  tickCount++;
+  if(backgroundAudio.paused)return;
+  try{clockTickAudio.currentTime=0;}catch(e){return;}
+  const playback=clockTickAudio.play();
+  if(playback)playback.catch(()=>{});
 }
 
 function playBookingConfirmationAudio(){
