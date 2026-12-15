@@ -71,13 +71,13 @@
 
     @media (max-width: 900px) {
       .poster-bg {
-        background-position: 74% 30%;
+        background-position: 85% 34%;
       }
     }
 
     @media (max-width: 600px) {
       .poster-bg {
-        background-position: 80% 32%;
+        background-position: 90% 36%;
       }
     }
 
@@ -835,7 +835,7 @@
       position: relative;
       max-width: min(230px, calc(100vw - 102px));
       padding: 8px 12px;
-      border: 1px solid rgba(242, 183, 5, 0.42);
+      border: 1px solid rgba(15, 191, 106, 0.42);
       border-radius: 12px;
       background: rgba(4, 6, 10, 0.94);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
@@ -883,7 +883,7 @@
 
     .audio-button:hover {
       border-color: var(--green);
-      background: rgba(242, 183, 5, 0.24);
+      background: rgba(15, 191, 106, 0.24);
     }
 
     .audio-button:focus-visible {
@@ -2575,9 +2575,18 @@ function unlockTick(){
 }
 document.addEventListener("pointerdown",unlockTick,{once:false});
 document.addEventListener("keydown",unlockTick,{once:false});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)unlockTick();
+});
 
 function playTick(){
-  if(!tickUnlocked)unlockTick();
+  if(!tickUnlocked){
+    unlockTick();
+    return;
+  }
+  if(clockTickAudio.ended||clockTickAudio.paused===false){
+    try{clockTickAudio.pause();}catch(e){}
+  }
   try{clockTickAudio.currentTime=0;}catch(e){return;}
   const playback=clockTickAudio.play();
   if(playback)playback.catch(()=>{});
