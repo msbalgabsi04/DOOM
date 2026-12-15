@@ -21,6 +21,16 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['photo'])",
+          "photo": {
+            ".validate": "newData.isString() && newData.val().length <= 200000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
         "watchProgress": {
           "$movieId": {
             ".validate": "newData.hasChildren(['watched', 'updatedAt']) || newData.hasChildren(['seasons'])",

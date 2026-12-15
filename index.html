@@ -2108,6 +2108,8 @@
       object-fit: cover;
       display: block;
     }
+    .avatar-img[hidden] { display: none !important; }
+    .profile-avatar[hidden] { display: none !important; }
     .avatar-fallback {
       color: var(--gold-light);
       display: grid;
@@ -2839,35 +2841,74 @@ function saveProfileName(){
   });
 }
 
+let currentProfilePhoto=null;
+let profilePhotoRef=null;
+
+function displayProfilePhoto(dataURL){
+  currentProfilePhoto=dataURL||null;
+  const drawerAvatar=$("acAvatar");
+  const cornerAvatar=$("cornerAvatar");
+  if(currentProfilePhoto){
+    drawerAvatar.src=currentProfilePhoto;
+    drawerAvatar.hidden=false;
+    cornerAvatar.src=currentProfilePhoto;
+    cornerAvatar.hidden=false;
+    document.querySelector(".avatar-fallback").style.display="none";
+  }else{
+    drawerAvatar.hidden=true;
+    cornerAvatar.hidden=true;
+    document.querySelector(".avatar-fallback").style.display="";
+  }
+}
+function subscribeProfilePhoto(user){
+  if(profilePhotoRef&&ticketDatabaseSdk)ticketDatabaseSdk.off(profilePhotoRef);
+  profilePhotoRef=user&&ticketDatabaseSdk?ticketDatabaseSdk.ref(firebaseDatabase,`users/${user.uid}/profile`):null;
+  displayProfilePhoto(null);
+  if(!profilePhotoRef)return;
+  ticketDatabaseSdk.onValue(profilePhotoRef,snapshot=>{
+    const profile=snapshot.val();
+    const photo=typeof profile==="string"?profile:profile?.photo||null;
+    displayProfilePhoto(photo||user.photoURL||null);
+  },error=>{
+    console.error("Could not load profile photo:",error);
+    displayProfilePhoto(user.photoURL||null);
+  });
+}
+
 function saveProfilePhoto(file){
   if(!file)return;
+  const uid=currentUserId;
+  if(!uid||!firebaseDatabase||!ticketDatabaseSdk){
+    $("accountStatus").textContent="سجّل الدخول أولاً لحفظ الصورة.";
+    return;
+  }
   const reader=new FileReader();
   reader.onload=function(e){
-    const blob=new Blob([e.target.result],{type:file.type});
+    const dataURL=String(e.target.result||"");
     const img=new Image();
     img.onload=function(){
       const canvas=document.createElement("canvas");
       const maxDim=256;
       let width=img.width;
       let height=img.height;
-      if(width>height&&width>maxDim){height=height*maxDim/width;width=maxDim;}
-      else if(height>maxDim){width=width*maxDim/height;height=maxDim;}
+      if(width>height&&width>maxDim){height=Math.round(height*maxDim/width);width=maxDim;}
+      else if(height>maxDim){width=Math.round(width*maxDim/height);height=maxDim;}
       canvas.width=width;canvas.height=height;
-      const ctx=canvas.getContext("2d");
-      ctx.drawImage(img,0,0,width,height);
-      const dataURL=canvas.toDataURL("image/jpeg",0.7);
-      if(!firebaseAuth||!firebaseAuthSdk)return;
-      firebaseAuthSdk.updateProfile(firebaseAuth.currentUser,{photoURL:dataURL}).then(()=>{
-        updateAccountPanel(firebaseAuth.currentUser);
+      canvas.getContext("2d").drawImage(img,0,0,width,height);
+      const resized=canvas.toDataURL("image/jpeg",0.75);
+      displayProfilePhoto(resized);
+      ticketDatabaseSdk.set(ticketDatabaseSdk.ref(firebaseDatabase,`users/${uid}/profile`),{photo:resized}).then(()=>{
         $("accountStatus").textContent="الصورة تم حفظها.";
       }).catch(error=>{
-        console.error("Failed to save photo:",error);
+        console.error("Failed to save profile photo:",error);
         $("accountStatus").textContent="فشل حفظ الصورة. حاول مرة أخرى.";
       });
     };
-    img.src=URL.createObjectURL(blob);
+    img.onerror=function(){ $("accountStatus").textContent="تعذر قراءة هذه الصورة."; };
+    img.src=dataURL;
   };
-  reader.readAsArrayBuffer(file);
+  reader.onerror=function(){ $("accountStatus").textContent="تعذر قراءة الملف المحدد."; };
+  reader.readAsDataURL(file);
 }
 
 $("googleSignIn").addEventListener("click",async()=>{
@@ -3158,9 +3199,19 @@ document.addEventListener("keydown",e=>{
 });
 
 function scrollToId(id){
+  closeAllDrawers();
+  // إغلاق القائمة فوراً حتى لا يلتقط الانتقال لقطة منها
+  ["quickMenu","accountMenu"].forEach(menuId=>{
+    const menu=$(menuId);
+    menu.classList.remove("open");
+    menu.hidden=true;
+  });
+  drawerBackdrop.hidden=true;
+  $("hamburgerBtn").setAttribute("aria-expanded","false");
+  $("avatarBtn").setAttribute("aria-expanded","false");
+  void document.body.offsetWidth;
   const el=document.getElementById(id);
   if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
-  closeAllDrawers();
 }
 $("topCorner").addEventListener("click",e=>{
   const link=e.target.closest("[data-target]");
@@ -3181,6 +3232,10 @@ function buildQuickMovies(){
     holder.appendChild(btn);
   });
 }
+$("quickMenu").addEventListener("click",e=>{
+  const link=e.target.closest("[data-target]");
+  if(link){ scrollToId(link.dataset.target); }
+});
 
 // Account actions (live in the avatar menu)
 $("acSignIn").addEventListener("click",async()=>{
@@ -3212,15 +3267,7 @@ function syncQuickMenuWithUser(user){
   const isSignedIn=!isAnon&&providers.length>0;
   $("acSignIn").hidden=isSignedIn;
   $("acSignOut").hidden=!isSignedIn;
-  const corner=$("cornerAvatar");
-  if(isSignedIn&&user.photoURL){
-    corner.src=user.photoURL;
-    corner.hidden=false;
-    document.querySelector(".avatar-fallback").style.display="none";
-  }else{
-    corner.hidden=true;
-    document.querySelector(".avatar-fallback").style.display="";
-  }
+  if(!currentProfilePhoto&&user.photoURL)displayProfilePhoto(user.photoURL);
 }
 
 /* ---- OFFICIAL TRAILERS (direct YouTube links) ---- */
@@ -3808,6 +3855,7 @@ async function connectSharedTickets(){
         console.error("Could not subscribe to personal watch progress:",error);
       });
     }
+    subscribeProfilePhoto(user);
     updateAccountPanel(user);
     render(currentTickets);
   });
