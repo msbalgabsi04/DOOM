@@ -2860,18 +2860,29 @@ function displayProfilePhoto(dataURL){
     document.querySelector(".avatar-fallback").style.display="";
   }
 }
+const profilePhotoLocalKey=uid=>`doomsday_profile_photo_${uid}`;
+function loadLocalProfilePhoto(uid){
+  try{return localStorage.getItem(profilePhotoLocalKey(uid));}catch(e){return null;}
+}
+function storeLocalProfilePhoto(uid,photo){
+  try{
+    if(photo)localStorage.setItem(profilePhotoLocalKey(uid),photo);
+    else localStorage.removeItem(profilePhotoLocalKey(uid));
+  }catch(e){console.warn("Could not store profile photo locally:",e);}
+}
 function subscribeProfilePhoto(user){
   if(profilePhotoRef&&ticketDatabaseSdk)ticketDatabaseSdk.off(profilePhotoRef);
   profilePhotoRef=user&&ticketDatabaseSdk?ticketDatabaseSdk.ref(firebaseDatabase,`users/${user.uid}/profile`):null;
-  displayProfilePhoto(null);
+  displayProfilePhoto(user?(loadLocalProfilePhoto(user.uid)||user.photoURL||null):null);
   if(!profilePhotoRef)return;
   ticketDatabaseSdk.onValue(profilePhotoRef,snapshot=>{
     const profile=snapshot.val();
     const photo=typeof profile==="string"?profile:profile?.photo||null;
-    displayProfilePhoto(photo||user.photoURL||null);
+    if(photo)storeLocalProfilePhoto(user.uid,photo);
+    displayProfilePhoto(photo||loadLocalProfilePhoto(user.uid)||user.photoURL||null);
   },error=>{
     console.error("Could not load profile photo:",error);
-    displayProfilePhoto(user.photoURL||null);
+    displayProfilePhoto(loadLocalProfilePhoto(user.uid)||user.photoURL||null);
   });
 }
 
@@ -2897,11 +2908,13 @@ function saveProfilePhoto(file){
       canvas.getContext("2d").drawImage(img,0,0,width,height);
       const resized=canvas.toDataURL("image/jpeg",0.75);
       displayProfilePhoto(resized);
+      storeLocalProfilePhoto(uid,resized);
+      $("accountStatus").textContent="الصورة تم حفظها على هذا الجهاز.";
       ticketDatabaseSdk.set(ticketDatabaseSdk.ref(firebaseDatabase,`users/${uid}/profile`),{photo:resized}).then(()=>{
-        $("accountStatus").textContent="الصورة تم حفظها.";
+        $("accountStatus").textContent="الصورة تم حفظها ومزامنتها.";
       }).catch(error=>{
-        console.error("Failed to save profile photo:",error);
-        $("accountStatus").textContent="فشل حفظ الصورة. حاول مرة أخرى.";
+        console.error("Cloud profile photo sync failed:",error);
+        $("accountStatus").textContent="الصورة محفوظة على هذا الجهاز. المزامنة السحابية متوقفة حتى تُنشر قواعد قاعدة البيانات الجديدة.";
       });
     };
     img.onerror=function(){ $("accountStatus").textContent="تعذر قراءة هذه الصورة."; };
