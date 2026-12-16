@@ -1538,6 +1538,11 @@
       font-size: 13px;
     }
 
+    .account-status {
+      white-space: pre-line;
+      line-height: 1.7;
+    }
+
     .account-profile,
     .watchlist-section {
       width: min(1120px, calc(100% - 32px));
@@ -1765,6 +1770,213 @@
       margin-top: 6px;
       color: var(--gold-light);
       font-size: 12px;
+    }
+
+    /* SUPPORT THE LEGACY */
+    .support-section {
+      padding-bottom: 30px;
+    }
+
+    .support-intro {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #b8c0cc;
+      font-size: 15.5px;
+      line-height: 2.1;
+    }
+
+    .support-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      background: rgba(15, 191, 106, 0.05);
+      color: var(--gold-light);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 20px;
+      margin-top: 40px;
+      text-align: start;
+    }
+
+    .support-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(150deg, rgba(13, 18, 25, 0.92), rgba(4, 6, 10, 0.96));
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .support-card.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .support-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      opacity: 0.55;
+    }
+
+    .support-card-eyebrow {
+      color: var(--green);
+      font-family: var(--font-title);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+    }
+
+    .support-card h3 {
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .support-card-desc {
+      color: #a7afbc;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .support-actions,
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(15, 191, 106, 0.08);
+      color: #e7fbf1;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .support-btn:hover {
+      background: rgba(15, 191, 106, 0.18);
+      border-color: rgba(15, 191, 106, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .support-btn.primary {
+      background: linear-gradient(120deg, rgba(15, 191, 106, 0.35), rgba(15, 191, 106, 0.12));
+      border-color: rgba(15, 191, 106, 0.55);
+    }
+
+    .support-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .encourage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .encourage-chip {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: #c6cdd8;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .encourage-chip:hover {
+      border-color: rgba(15, 191, 106, 0.6);
+      color: #fff;
+    }
+
+    .encourage-chip:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .encourage-chip[aria-pressed="true"] {
+      background: rgba(15, 191, 106, 0.22);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .support-payments {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .support-payment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .support-payment-name {
+      color: #fff;
+      font-family: var(--font-title);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .support-payment-hint {
+      color: #8a90a0;
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.6;
+    }
+
+    .support-payment .support-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .support-empty {
+      padding: 10px 2px;
+      color: #a7afbc;
+      font-size: 13.5px;
+      line-height: 1.9;
+    }
+
+    .support-status {
+      min-height: 22px;
+      margin-top: 20px;
+      color: var(--gold-light);
+      font-size: 14px;
     }
 
     .movie-overview {
@@ -2388,6 +2600,7 @@
       <button class="quick-link" type="button" data-target="trailers"><span class="ql-ico" aria-hidden="true">🎬</span>التريلرات الرسمية</button>
       <button class="quick-link" type="button" data-target="form"><span class="ql-ico" aria-hidden="true">📍</span>احجز مقعدك</button>
       <button class="quick-link" type="button" data-target="doomsdayWatchlist"><span class="ql-ico" aria-hidden="true">🍿</span>قائمة الأفلام</button>
+      <button class="quick-link" type="button" data-target="support"><span class="ql-ico" aria-hidden="true">💚</span>دعم المشروع</button>
     </section>
     <section class="quick-group">
       <p class="quick-group-title">الأفلام والمسلسل</p>
@@ -2635,6 +2848,53 @@
     <div class="catalog-grid" id="catalogGrid"></div>
   </section>
 
+  <!-- SUPPORT THE LEGACY -->
+  <section class="section support-section" id="support" aria-labelledby="supportTitle">
+    <div class="sec-head" id="supportHead">
+      <h2 id="supportTitle">SUPPORT THE LEGACY</h2>
+      <p>كل فكرة عظيمة تبدأ بحلم، وكل مشروع يستحق فرصة للاستمرار.</p>
+    </div>
+
+    <p class="support-intro">خلف هذه التجربة ساعات طويلة من العمل والإبداع والتجربة والشغف. إذا أعجبتك هذه التجربة، يمكنك المساهمة في دعم صاحب المشروع ومساعدته على تطوير المزيد من الأفكار والتجارب المستقبلية. مهما كانت مساهمتك بسيطة، فإنها تعني الكثير.</p>
+
+    <div class="support-note">لا تستطيع تقديم دعم مادي؟ لا مشكلة. مشاركة الموقع مع أصدقائك أو ترك رسالة تشجيعية أو حتى إعجابك بالمشروع، كلها أمور تعني الكثير.</div>
+
+    <div class="support-grid">
+      <article class="support-card">
+        <p class="support-card-eyebrow">FINANCIAL SUPPORT</p>
+        <h3>الدعم المالي</h3>
+        <p class="support-card-desc">ساعدني في تطوير المزيد من المشاريع والتجارب المستقلة.</p>
+        <div class="support-payments" id="supportPayments" role="list"></div>
+      </article>
+
+      <article class="support-card">
+        <p class="support-card-eyebrow">MORAL SUPPORT</p>
+        <h3>الدعم المعنوي</h3>
+        <p class="support-card-desc">ليس كل دعم يحتاج إلى المال. تشجيعك ومشاركتك للمشروع يساعدانني على الاستمرار.</p>
+        <div class="support-actions">
+          <button class="support-btn primary" type="button" id="supportShare">مشاركة الموقع</button>
+          <button class="support-btn" type="button" id="supportCopyLink">نسخ الرابط</button>
+        </div>
+        <div class="encourage" id="encourage" aria-label="رسائل تشجيعية للنسخ">
+          <button class="encourage-chip" type="button" aria-pressed="false">استمر، مشروع جميل ويستحق التطوير.</button>
+          <button class="encourage-chip" type="button" aria-pressed="false">نتطلع لرؤية مشاريعك القادمة.</button>
+          <button class="encourage-chip" type="button" aria-pressed="false">تجربة رائعة، بالتوفيق في القادم.</button>
+          <button class="encourage-chip" type="button" aria-pressed="false">واصل الإبداع، عملك يستحق التقدير.</button>
+        </div>
+        <button class="support-btn" type="button" id="encourageSend">إرسال رسالة تشجيعية</button>
+      </article>
+
+      <article class="support-card">
+        <p class="support-card-eyebrow">SPREAD THE LEGACY</p>
+        <h3>انشر التجربة</h3>
+        <p class="support-card-desc">مشاركتك للموقع قد تجعل أشخاصاً آخرين يكتشفون هذا المشروع.</p>
+        <div class="share-row" id="supportShareRow"></div>
+      </article>
+    </div>
+
+    <p class="support-status" id="supportStatus" role="status" aria-live="polite"></p>
+  </section>
+
   <footer>
     تصميم ترفيهي غير رسمي للحماس بموعد عرض <b>18 ديسمبر</b><br>
     لا يربط بحجز تذاكر حقيقي — استمتع بالعد التنازلي ⚡
@@ -2672,6 +2932,7 @@ let ticketCap = DEFAULT_TICKET_CAP;
 const GROUP_SEATS = 3;
 const LOCAL_OWNER_ID = "local-device";
 const ADMIN_EMAILS = ["msbalgabsi@gmail.com"];
+const PER_ACCOUNT_SEAT_LIMIT = 3;
 const EXC = ["","🧊 حماس بارد","🙂 حماس جيد","🔥 حماس عالٍ","⚡ مستعد كليًا"];
 const $ = id=>document.getElementById(id);
 let currentUserId=null;
@@ -2739,7 +3000,7 @@ function updateAccountPanel(user){
     $("acName").textContent="Guest";
     $("acEmail").textContent="";
     $("acAvatar").hidden=true;
-    $("accountStatus").textContent="Guest session active · sign in with Google or Facebook to keep your progress across devices.";
+    $("accountStatus").textContent="Guest session active · sign in with Google to keep your progress across devices.\nجلسة الضيف نشطة · سجّل الدخول لحفظ تقدمك وتذاكرتك على جميع الأجهزة.";
   }else if(hasGoogle){
     $("acName").textContent=user.displayName||"Google account";
     $("acEmail").textContent=user.email||"";
@@ -3586,6 +3847,15 @@ function bookedSeats(list){
   return list.reduce((total,ticket)=>total+ticketSeatCount(ticket),0);
 }
 
+function accountBookedSeats(ownerId,list,excludeId=null){
+  if(!ownerId)return 0;
+  return list.reduce((total,ticket)=>{
+    if(String(ticket.ownerId)!==String(ownerId))return total;
+    if(excludeId!==null&&String(ticket.id)===String(excludeId))return total;
+    return total+ticketSeatCount(ticket);
+  },0);
+}
+
 let currentTickets=localList;
 let bookingInProgress=false;
 let ticketActionInProgress=false;
@@ -3600,10 +3870,21 @@ function isAdmin(){
   return Boolean(currentUserEmail&&ADMIN_EMAILS.includes(currentUserEmail));
 }
 
+function availableForCurrent(list=currentTickets){
+  const remaining=Math.max(0,ticketCap-bookedSeats(list));
+  const editingTicket=list.find(ticket=>String(ticket.id)===String(editingTicketId));
+  let availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
+  if(!isAdmin()){
+    const mySeats=accountBookedSeats(currentUserId,list,editingTicketId);
+    availableForSelection=Math.min(availableForSelection,PER_ACCOUNT_SEAT_LIMIT-mySeats);
+  }
+  return availableForSelection;
+}
+
 function updateAvailability(list=currentTickets){
   const remaining=Math.max(0,ticketCap-bookedSeats(list));
   const editingTicket=list.find(ticket=>String(ticket.id)===String(editingTicketId));
-  const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
+  const availableForSelection=availableForCurrent(list);
   const soldOut=remaining<=0;
   availableSeatsEl.textContent=String(remaining);
   const totalSeatsLabel=$("totalSeatsLabel");
@@ -3809,9 +4090,8 @@ cards.addEventListener("click",async event=>{
 });
 
 seatsSelect.addEventListener("change",()=>{
-  const remaining=updateAvailability();
-  const editingTicket=currentTickets.find(ticket=>String(ticket.id)===String(editingTicketId));
-  const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
+  updateAvailability();
+  const availableForSelection=availableForCurrent();
   if(Number(seatsSelect.value)>availableForSelection){
     bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableForSelection}.`;
   }else{
@@ -3926,6 +4206,13 @@ ticketForm.addEventListener("submit",async event=>{
     bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableSeats}.`;
     return;
   }
+  if(!isAdmin()){
+    const mySeats=accountBookedSeats(currentUserId,currentTickets,editingTicketId);
+    if(seatCount>(PER_ACCOUNT_SEAT_LIMIT-mySeats)){
+      bookingStatus.textContent=`الحد الأقصى ${PER_ACCOUNT_SEAT_LIMIT} مقاعد لكل حساب؛ لديك ${mySeats} حالياً.`;
+      return;
+    }
+  }
   const ticket={
     id:isEditing?editingTicketId:Date.now()+Math.random().toString(36).slice(2),
     name:$("name").value.trim(),
@@ -4009,6 +4296,167 @@ render(localList);
 renderWatchProgress();
 renderCatalog();
 void loadDoomsdayCatalog();
+
+// ─── SUPPORT THE LEGACY ───
+// تهيئة دعم المشروع (SUPPORT CONFIG):
+// أضِف هنا وجهات الدفع الفعلية فقط بعد التأكد من أنها متاحة فعلاً في ليبيا
+// (مثال USDT: اسم الشبكة والهدف في حقل url). لا تُستعرض أي وسيلة دفع قبل تعبئة url حقيقي.
+const SUPPORT_CONFIG={
+  paymentMethods:[
+    // { name:"USDT", hint:"TRC20 · شبكة ترون", url:"https://t.me/username_or_wallet", },
+  ]
+};
+
+const supportStatusEl=$("supportStatus");
+let supportStatusTimer=0;
+function setSupportStatus(msg){
+  supportStatusEl.textContent=msg;
+  clearTimeout(supportStatusTimer);
+  supportStatusTimer=setTimeout(()=>{supportStatusEl.textContent="";},6000);
+}
+
+function copyText(text,successMsg){
+  const fallback=()=>{
+    const ta=document.createElement("textarea");
+    ta.value=text;
+    ta.setAttribute("readonly","");
+    ta.style.position="fixed";
+    ta.style.inset="auto";
+    ta.style.opacity="0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok=false;
+    try{ok=document.execCommand("copy");}catch(e){ok=false;}
+    ta.remove();
+    return ok;
+  };
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(()=>setSupportStatus(successMsg))
+      .catch(()=>{
+        if(fallback())setSupportStatus(successMsg);
+        else setSupportStatus("تعذّر النسخ تلقائياً؛ انسخ الرابط يدوياً من شريط العنوان.");
+      });
+  }else{
+    if(fallback())setSupportStatus(successMsg);
+    else setSupportStatus("تعذّر النسخ تلقائياً؛ انسخ الرابط يدوياً من شريط العنوان.");
+  }
+}
+
+const shareUrl=location.href;
+const shareText=`شاهد تجربة AVENGERS: DOOMSDAY السينمائية — العد التنازلي والحجز: ${shareUrl}`;
+const shareRow=$("supportShareRow");
+const shareLinks=[
+  {id:"whatsapp",label:"WhatsApp",title:"مشاركة عبر واتساب",href:`https://wa.me/?text=${encodeURIComponent(shareText)}`},
+  {id:"telegram",label:"Telegram",title:"مشاركة عبر تيليجرام",href:`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`},
+  {id:"facebook",label:"Facebook",title:"مشاركة عبر فيسبوك",href:`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`},
+  {id:"x",label:"X",title:"مشاركة عبر إكس",href:`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText.split(" ").slice(0,3).join(" "))}`}
+];
+shareLinks.forEach(item=>{
+  const a=document.createElement("a");
+  a.className="support-btn";
+  a.href=item.href;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.title=item.title;
+  a.dir="ltr";
+  a.textContent=item.label;
+  shareRow.appendChild(a);
+});
+const copyLinkBtn=document.createElement("button");
+copyLinkBtn.className="support-btn";
+copyLinkBtn.type="button";
+copyLinkBtn.textContent="نسخ الرابط";
+copyLinkBtn.addEventListener("click",()=>copyText(shareUrl,"تم نسخ رابط الموقع؛ شاركه مع من تحب."));
+shareRow.appendChild(copyLinkBtn);
+
+function nativeShare(){
+  if(navigator.share){
+    navigator.share({title:document.title,text:shareText,url:shareUrl})
+      .then(()=>setSupportStatus("تمت المشاركة بنجاح — شكراً لدعمك."))
+      .catch(err=>{if(err&&err.name!=="AbortError")setSupportStatus("تعذّرت المشاركة؛ جرّب أحد أزرار المشاركة أدناه.");});
+  }else{
+    copyText(shareUrl,"نُسخ الرابط — شاركه عبر أي تطبيق تفضّل.");
+  }
+}
+$("supportShare").addEventListener("click",nativeShare);
+$("supportCopyLink").addEventListener("click",()=>copyText(shareUrl,"تم نسخ رابط الموقع؛ شاركه مع من تحب."));
+
+const encourageEl=$("encourage");
+encourageEl.addEventListener("click",e=>{
+  const chip=e.target.closest(".encourage-chip");
+  if(!chip)return;
+  const isPressed=chip.getAttribute("aria-pressed")==="true";
+  encourageEl.querySelectorAll(".encourage-chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+  chip.setAttribute("aria-pressed",isPressed?"false":"true");
+});
+$("encourageSend").addEventListener("click",async()=>{
+  const selected=encourageEl.querySelector('.encourage-chip[aria-pressed="true"]');
+  const msg=(selected?selected.textContent:"استمر، مشروع جميل يستحق التطوير.")+"\n"+shareUrl;
+  if(navigator.share){
+    try{
+      await navigator.share({title:"رسالة تشجيعية",text:msg});
+      setSupportStatus("شكراً على رسالتك التشجيعية — وصلت بحمد الله.");
+      return;
+    }catch(err){
+      if(err&&err.name==="AbortError")return;
+    }
+  }
+  copyText(msg,"نُسخت الرسالة التشجيعية — أرسلها لمن تريد.");
+});
+
+function renderSupportPayments(){
+  const holder=$("supportPayments");
+  holder.replaceChildren();
+  const methods=(SUPPORT_CONFIG.paymentMethods||[]).filter(m=>m&&m.name&&m.url);
+  if(!methods.length){
+    const p=document.createElement("p");
+    p.className="support-empty";
+    p.textContent="خيارات الدعم المالي قيد التجهيز حالياً، وسيتم توفير وسائل مساهمة آمنة ومتاحة قريباً.";
+    holder.appendChild(p);
+    return;
+  }
+  methods.forEach(m=>{
+    const row=document.createElement("div");
+    row.className="support-payment";
+    row.setAttribute("role","listitem");
+    const info=document.createElement("div");
+    const name=document.createElement("span");
+    name.className="support-payment-name";
+    name.dir="ltr";
+    name.textContent=m.name;
+    info.appendChild(name);
+    if(m.hint){
+      const hint=document.createElement("p");
+      hint.className="support-payment-hint";
+      hint.textContent=m.hint;
+      info.appendChild(hint);
+    }
+    const link=document.createElement("a");
+    link.className="support-btn primary";
+    link.href=m.url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="تقديم الدعم";
+    row.appendChild(info);
+    row.appendChild(link);
+    holder.appendChild(row);
+  });
+}
+renderSupportPayments();
+
+// الكشف التدريجي لبطاقات الدعم عند التمرير
+const supportCards=document.querySelectorAll(".support-card");
+const supportReveal=new IntersectionObserver(entries=>{
+  entries.forEach((entry,i)=>{
+    if(!entry.isIntersecting)return;
+    const el=entry.target;
+    el.style.transitionDelay=(i*0.12)+"s";
+    el.classList.add("show");
+    supportReveal.unobserve(el);
+  });
+},{threshold:.15});
+supportCards.forEach(card=>supportReveal.observe(card));
 </script>
 </body>
 </html>
