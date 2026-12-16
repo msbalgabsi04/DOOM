@@ -7,7 +7,7 @@
     "ratings": {
       "imdb": {
         "value": 7.3,
-        "source": "https://www.imdb.com/title/tt0120906/"
+        "source": "https://www.imdb.com/title/tt0120903/"
       },
       "rottenTomatoes": {
         "value": 82,
@@ -30,7 +30,7 @@
         "source": "https://www.metacritic.com/movie/x-men"
       },
       "trakt": {
-        "value": 7.9,
+        "value": 75,
         "source": "https://trakt.tv/movies/x-men-2000"
       }
     }
@@ -50,7 +50,7 @@
         "source": "https://www.rottentomatoes.com/m/x2_xmen_united"
       },
       "tmdb": {
-        "value": 7.1,
+        "value": 7,
         "source": "https://www.themoviedb.org/movie/36658-x2"
       },
       "letterboxd": {
@@ -66,7 +66,7 @@
         "source": "https://www.metacritic.com/movie/x2-x-men-united"
       },
       "trakt": {
-        "value": 7.9,
+        "value": 74,
         "source": "https://trakt.tv/movies/x2-2003"
       }
     }
@@ -102,7 +102,7 @@
         "source": "https://www.metacritic.com/movie/captain-america-the-first-avenger"
       },
       "trakt": {
-        "value": 7.7,
+        "value": 77,
         "source": "https://trakt.tv/movies/captain-america-the-first-avenger-2011"
       }
     }
@@ -138,7 +138,7 @@
         "source": "https://www.metacritic.com/movie/the-avengers"
       },
       "trakt": {
-        "value": 8.8,
+        "value": 88,
         "source": "https://trakt.tv/movies/the-avengers-2012"
       }
     }
@@ -174,7 +174,7 @@
         "source": "https://www.metacritic.com/movie/avengers-infinity-war"
       },
       "trakt": {
-        "value": 8.6,
+        "value": 86,
         "source": "https://trakt.tv/movies/avengers-infinity-war-2018"
       }
     }
@@ -210,7 +210,7 @@
         "source": "https://www.metacritic.com/movie/avengers-endgame"
       },
       "trakt": {
-        "value": 8.6,
+        "value": 86,
         "source": "https://trakt.tv/movies/avengers-endgame-2019"
       }
     }
@@ -234,7 +234,7 @@
         "source": "https://www.rottentomatoes.com/tv/loki"
       },
       "tmdb": {
-        "value": 8.2,
+        "value": 8.1,
         "source": "https://www.themoviedb.org/tv/88396"
       },
       "letterboxd": {
@@ -246,7 +246,7 @@
         "source": "https://www.metacritic.com/tv/loki"
       },
       "trakt": {
-        "value": 8.2,
+        "value": 82,
         "source": "https://trakt.tv/shows/loki"
       }
     }
@@ -282,7 +282,7 @@
         "source": "https://www.metacritic.com/movie/shang-chi-and-the-legend-of-the-ten-rings"
       },
       "trakt": {
-        "value": 7.8,
+        "value": 78,
         "source": "https://trakt.tv/movies/shang-chi-and-the-legend-of-the-ten-rings-2021"
       }
     }
@@ -318,7 +318,7 @@
         "source": "https://www.metacritic.com/movie/spider-man-no-way-home"
       },
       "trakt": {
-        "value": 8.4,
+        "value": 84,
         "source": "https://trakt.tv/movies/spider-man-no-way-home-2021"
       }
     }
@@ -354,7 +354,7 @@
         "source": "https://www.metacritic.com/movie/doctor-strange-in-the-multiverse-of-madness"
       },
       "trakt": {
-        "value": 7.5,
+        "value": 75,
         "source": "https://trakt.tv/movies/doctor-strange-in-the-multiverse-of-madness-2022"
       }
     }
@@ -390,7 +390,7 @@
         "source": "https://www.metacritic.com/movie/black-panther-wakanda-forever"
       },
       "trakt": {
-        "value": 7.3,
+        "value": 73,
         "source": "https://trakt.tv/movies/black-panther-wakanda-forever-2022"
       }
     }
@@ -426,7 +426,7 @@
         "source": "https://www.metacritic.com/movie/deadpool-wolverine"
       },
       "trakt": {
-        "value": 8,
+        "value": 80,
         "source": "https://trakt.tv/movies/deadpool-wolverine-2024"
       }
     }
@@ -462,7 +462,7 @@
         "source": "https://www.metacritic.com/movie/captain-america-brave-new-world"
       },
       "trakt": {
-        "value": 6.1,
+        "value": 61,
         "source": "https://trakt.tv/movies/captain-america-brave-new-world-2025"
       }
     }
@@ -498,7 +498,7 @@
         "source": "https://www.metacritic.com/movie/thunderbolts"
       },
       "trakt": {
-        "value": 7.4,
+        "value": 74,
         "source": "https://trakt.tv/movies/thunderbolts-2025"
       }
     }
@@ -522,7 +522,7 @@
         "source": "https://www.rottentomatoes.com/m/the_fantastic_four_first_steps"
       },
       "tmdb": {
-        "value": 7.1,
+        "value": 6.9,
         "source": "https://www.themoviedb.org/movie/617120"
       },
       "letterboxd": {
@@ -534,7 +534,7 @@
         "source": "https://www.metacritic.com/movie/the-fantastic-four-first-steps"
       },
       "trakt": {
-        "value": 7.2,
+        "value": 72,
         "source": "https://trakt.tv/movies/the-fantastic-four-first-steps-2025"
       }
     }

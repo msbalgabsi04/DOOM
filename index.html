@@ -3269,8 +3269,9 @@ function renderCatalog(){
       if(rating?.value!=null){
         if(key==="tmdb") value.textContent=Math.round(rating.value*10)+"%";
         else if(key==="letterboxd") value.textContent="⭐ "+rating.value;
-        else if(key==="metacritic") value.textContent=String(rating.value);
-        else if(key==="imdb"||key==="trakt") value.textContent=String(rating.value);
+        else if(key==="metacritic") value.textContent=String(rating.value)+"/100";
+        else if(key==="imdb") value.textContent=String(rating.value);
+        else if(key==="trakt") value.textContent=Math.round(rating.value)+"%";
         else if(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn") value.textContent=rating.value+"%";
         else value.textContent=rating.value;
       }else{ value.textContent="Unavailable"; }
