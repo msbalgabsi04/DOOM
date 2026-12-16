@@ -374,7 +374,7 @@
         "source": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever"
       },
       "tmdb": {
-        "value": 7.1,
+        "value": 7,
         "source": "https://www.themoviedb.org/movie/505642"
       },
       "rottenTomatoesPopcorn": {
@@ -390,7 +390,7 @@
         "source": "https://www.metacritic.com/movie/black-panther-wakanda-forever"
       },
       "trakt": {
-        "value": 70,
+        "value": 73,
         "source": "https://trakt.tv/movies/black-panther-wakanda-forever-2022"
       }
     }
