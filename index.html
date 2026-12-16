@@ -3771,6 +3771,9 @@ muteToggle.addEventListener("click",()=>{
   muteToggle.setAttribute("aria-pressed",String(countdownMuted));
   muteToggle.querySelector(".mute-icon").textContent=countdownMuted?"🔇":"🔊";
   muteToggle.querySelector(".mute-text").textContent=countdownMuted?"الصوت متوقف":"الصوت مفعل";
+  if(countdownMuted){
+    try{ if(clockTickAudio && !clockTickAudio.paused) clockTickAudio.pause(); }catch(e){}
+  }
 });
 
 // ─── PARTICLES ───
