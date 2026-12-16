@@ -1980,9 +1980,14 @@
       }
 
       .cell {
-        width: calc(50% - 8px);
-        max-width: 120px;
-        aspect-ratio: 1 / 0.9;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        padding: 10px 4px;
+      }
+
+      .num {
+        font-size: clamp(22px, 7.5vw, 40px);
       }
 
       .cd-label {
