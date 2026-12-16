@@ -384,6 +384,38 @@
       animation: done-pop 0.8s ease both;
     }
 
+    .mute-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 16px auto 0;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(15, 191, 106, 0.3);
+      border-radius: 20px;
+      color: #0fbf6a;
+      font-family: var(--font-body);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mute-toggle:hover {
+      background: rgba(15, 191, 106, 0.2);
+      border-color: #0fbf6a;
+    }
+    .mute-toggle:focus-visible {
+      outline: 2px solid #0fbf6a;
+      outline-offset: 2px;
+    }
+    .mute-toggle[aria-pressed="true"] {
+      background: rgba(139, 144, 160, 0.3);
+      border-color: rgba(139, 144, 160, 0.5);
+      color: #8a90a0;
+    }
+    .mute-icon {
+      font-size: 16px;
+    }
+
     /* Ticket section and form */
     .section {
       width: min(1100px, calc(100% - 40px));
@@ -2634,6 +2666,9 @@
         <div class="cell"><div class="top">MINUTES</div><div class="num" id="m">00</div></div>
         <div class="cell"><div class="top">SECONDS</div><div class="num" id="s">00</div></div>
       </div>
+      <button id="muteToggle" type="button" class="mute-toggle" aria-label="mute countdown sound" aria-pressed="false" title="mute countdown sound">
+        <span class="mute-icon">🔊</span><span class="mute-text">الصوت</span>
+      </button>
       <div id="doneMsg">⚡ THE AVENGERS HAVE ARRIVED ⚡</div>
       <div class="release-note" id="relNote">الصدور في الصالات العالمية — <b>18 ديسمبر</b></div>
     </div>
@@ -3713,6 +3748,8 @@ audioToggle.addEventListener("click",async()=>{
 const target = new Date("2026-12-18T00:00:00").getTime();
 const cells={d:$("d"),h:$("h"),m:$("m"),s:$("s")};
 const pad=n=>String(n).padStart(2,"0");
+let countdownMuted=false;
+const muteToggle=$("muteToggle");
 function setNum(el,v){if(el.textContent!==v){el.textContent=v;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}}
 function tick(){
   let diff=target-Date.now();
@@ -3725,9 +3762,16 @@ function tick(){
   setNum(cells.h,pad(Math.floor(diff/3600)%24));
   setNum(cells.m,pad(Math.floor(diff/60)%60));
   setNum(cells.s,pad(diff%60));
-  playTick();
+  if(!countdownMuted)playTick();
 }
 tick();setInterval(tick,1000);
+
+muteToggle.addEventListener("click",()=>{
+  countdownMuted=!countdownMuted;
+  muteToggle.setAttribute("aria-pressed",String(countdownMuted));
+  muteToggle.querySelector(".mute-icon").textContent=countdownMuted?"🔇":"🔊";
+  muteToggle.querySelector(".mute-text").textContent=countdownMuted?"الصوت متوقف":"الصوت مفعل";
+});
 
 // ─── PARTICLES ───
 const cv=$("particles"),ctx=cv.getContext("2d");

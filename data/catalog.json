@@ -102,7 +102,7 @@
         "source": "https://www.metacritic.com/movie/captain-america-the-first-avenger"
       },
       "trakt": {
-        "value": 77,
+        "value": 74,
         "source": "https://trakt.tv/movies/captain-america-the-first-avenger-2011"
       }
     }
@@ -138,7 +138,7 @@
         "source": "https://www.metacritic.com/movie/the-avengers"
       },
       "trakt": {
-        "value": 88,
+        "value": 82,
         "source": "https://trakt.tv/movies/the-avengers-2012"
       }
     }
@@ -235,7 +235,7 @@
       },
       "tmdb": {
         "value": 8.1,
-        "source": "https://www.themoviedb.org/tv/88396"
+        "source": "https://www.themoviedb.org/tv/84958-loki"
       },
       "letterboxd": {
         "value": 4,
@@ -318,7 +318,7 @@
         "source": "https://www.metacritic.com/movie/spider-man-no-way-home"
       },
       "trakt": {
-        "value": 84,
+        "value": 85,
         "source": "https://trakt.tv/movies/spider-man-no-way-home-2021"
       }
     }
@@ -390,7 +390,7 @@
         "source": "https://www.metacritic.com/movie/black-panther-wakanda-forever"
       },
       "trakt": {
-        "value": 73,
+        "value": 70,
         "source": "https://trakt.tv/movies/black-panther-wakanda-forever-2022"
       }
     }
@@ -406,7 +406,7 @@
         "source": "https://www.imdb.com/title/tt6263850/"
       },
       "tmdb": {
-        "value": 7.6,
+        "value": 7,
         "source": "https://www.themoviedb.org/movie/533535"
       },
       "rottenTomatoes": {
@@ -450,8 +450,8 @@
         "source": "https://www.rottentomatoes.com/m/captain_america_brave_new_world"
       },
       "tmdb": {
-        "value": 6.1,
-        "source": "https://www.themoviedb.org/movie/823464"
+        "value": 5.9,
+        "source": "https://www.themoviedb.org/movie/822119-captain-america-brave-new-world"
       },
       "letterboxd": {
         "value": 2.4,
@@ -462,7 +462,7 @@
         "source": "https://www.metacritic.com/movie/captain-america-brave-new-world"
       },
       "trakt": {
-        "value": 61,
+        "value": 59,
         "source": "https://trakt.tv/movies/captain-america-brave-new-world-2025"
       }
     }
@@ -475,7 +475,7 @@
     "ratings": {
       "imdb": {
         "value": 7.1,
-        "source": "https://www.imdb.com/title/tt20964812/"
+        "source": "https://www.imdb.com/title/tt20969586/?ref_=nv_sr_srsg_0_tt_6_nm_2_in_0_q_THUN"
       },
       "rottenTomatoes": {
         "value": 88,
@@ -486,8 +486,8 @@
         "source": "https://www.rottentomatoes.com/m/thunderbolts"
       },
       "tmdb": {
-        "value": 7.4,
-        "source": "https://www.themoviedb.org/movie/985617"
+        "value": 7.3,
+        "source": "https://www.themoviedb.org/movie/986056-thunderbolts"
       },
       "letterboxd": {
         "value": 3.6,
@@ -498,7 +498,7 @@
         "source": "https://www.metacritic.com/movie/thunderbolts"
       },
       "trakt": {
-        "value": 74,
+        "value": 75,
         "source": "https://trakt.tv/movies/thunderbolts-2025"
       }
     }
@@ -523,7 +523,7 @@
       },
       "tmdb": {
         "value": 6.9,
-        "source": "https://www.themoviedb.org/movie/617120"
+        "source": "https://www.themoviedb.org/movie/617126-the-fantastic-4-first-steps"
       },
       "letterboxd": {
         "value": 3.3,
@@ -534,8 +534,8 @@
         "source": "https://www.metacritic.com/movie/the-fantastic-four-first-steps"
       },
       "trakt": {
-        "value": 72,
-        "source": "https://trakt.tv/movies/the-fantastic-four-first-steps-2025"
+        "value": 73,
+        "source": "https://app.trakt.tv/movies/the-fantastic-4-first-steps-2025?share=UK6FePW7ClRP&via=url"
       }
     }
   }
