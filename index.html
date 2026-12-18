@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta name="theme-color" content="#04060a">
   <meta name="description" content="صفحة عد تنازلي تفاعلية لفيلم Avengers: Doomsday">
   <title>AVENGERS: DOOMSDAY — 18 ديسمبر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +14,15 @@
   <style>
     :root {
       color-scheme: dark;
-      --gold: #0fbf6a;
-      --gold-light: #7dffab;
-      --green: #0fbf6a;
-      --ink: #04060a;
-      --line: rgba(15, 191, 106, 0.3);
+      --poison-green: #50a958;
+      --ruby-red: #c72c48;
+      --obsidian: #0a101b;
+      --obsidian-dark: #04060a;
+      --antique-gold: #b8860b;
+      --antique-gold-light: #d4af37;
+      --ink: var(--obsidian-dark);
+      --line: rgba(184, 134, 11, 0.25);
+      --accent: var(--poison-green);
       --font-display: "Cinzel", serif;
       --font-body: "Cairo", sans-serif;
       --font-title: "Orbitron", sans-serif;
@@ -63,23 +65,11 @@
       z-index: -4;
       inset: 0;
       overflow: hidden;
-      background-color: #070b12;
-      background-image: url("assets/doomsday-background.jpg");
-      background-position: 68% center;
+      background: linear-gradient(135deg, #04060a 0%, #070b12 40%, #0a101b 100%);
+      background-image: url("assets/poster.jpg");
+      background-position: center center;
       background-repeat: no-repeat;
       background-size: cover;
-    }
-
-    @media (max-width: 900px) {
-      .poster-bg {
-        background-position: 72% 32%;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .poster-bg {
-        background-position: 70% 36%;
-      }
     }
 
     .poster-bg::before {
@@ -117,7 +107,7 @@
       left: 20%;
       width: 500px;
       height: 500px;
-      background: var(--green);
+      background: var(--antique-gold);
       animation: orb-float-one 20s ease-in-out infinite alternate;
     }
 
@@ -126,7 +116,7 @@
       bottom: 0;
       width: 400px;
       height: 400px;
-      background: var(--green);
+      background: var(--poison-green);
       animation: orb-float-two 18s ease-in-out infinite alternate;
     }
 
@@ -188,103 +178,62 @@
       user-select: none;
     }
 
-    .hero-logo {
-      width: min(92vw, 440px);
-      height: auto;
-      max-width: 100%;
-      display: block;
-      margin: 40px auto 0 auto;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
-      animation: fade-up 1.2s 0.4s ease both;
-    }
-
     .marvel-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 30px;
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 8px 22px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(242, 183, 5, 0.08);
+      color: var(--antique-gold);
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.4em;
+      backdrop-filter: blur(4px);
       animation: badge-pulse 3s ease-in-out infinite;
-    }
-
-    .marvel-badge .ms-box {
-      padding: 5px 12px;
-      background: #ed1d24;
-      color: #fff;
-      font-family: var(--font-title);
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      line-height: 1;
-      box-shadow: 0 2px 10px rgba(237, 29, 36, 0.35);
-    }
-
-    .marvel-badge .ms-name {
-      color: #eef2f6;
-      font-family: var(--font-subtitle);
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 0.42em;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     .av-title {
       position: relative;
       font-family: var(--font-title);
-      font-size: clamp(3rem, 11vw, 8.5rem);
+      font-size: clamp(2.5rem, 10vw, 8rem);
       font-weight: 900;
-      letter-spacing: clamp(2px, 0.6vw, 7px);
+      letter-spacing: clamp(1px, 0.5vw, 5px);
       line-height: 0.9;
       text-transform: uppercase;
-      background: linear-gradient(
-        180deg,
-        #ffffff 0%,
-        #e6ecf2 30%,
-        #98a3ae 48%,
-        #5c6670 52%,
-        #cfd8e0 70%,
-        #f2f6fa 100%
-      );
+      background: linear-gradient(180deg, #fff 0%, #c0c5ce 45%, #6e7681 55%, #d0d7de 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 1px 0 #2a3138) drop-shadow(0 3px 0 #161b20)
-        drop-shadow(0 6px 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(15, 191, 106, 0.45));
+      -webkit-text-stroke: 2px #1db954;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgba(29, 185, 84, 0.4));
       animation: title-reveal 2s cubic-bezier(0.1, 0.9, 0.2, 1) both;
     }
 
     .av-title::after {
       position: absolute;
       right: 50%;
-      bottom: -14px;
+      bottom: -12px;
       width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(102, 255, 153, 0.9), transparent);
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
       content: "";
       transform: translateX(50%);
       animation: line-grow 1.5s 0.8s ease both;
     }
 
-    .doomsday-line {
-      width: min(420px, 70%);
-      height: 1px;
-      margin: 14px auto;
-      background: linear-gradient(90deg, transparent, rgba(102, 255, 153, 0.85), transparent);
-      animation: fade-up 1.2s 0.5s ease both;
-    }
-
     .doomsday-sub {
-      margin-top: 6px;
+      margin-top: 20px;
       font-family: var(--font-subtitle);
-      font-size: clamp(1.2rem, 4.2vw, 3.2rem);
+      font-size: clamp(1.1rem, 4vw, 3.5rem);
       font-weight: 700;
-      letter-spacing: clamp(6px, 2vw, 20px);
-      text-indent: clamp(6px, 2vw, 20px);
+      letter-spacing: clamp(3px, 1.5vw, 15px);
       text-transform: uppercase;
-      background: linear-gradient(180deg, #8dffb8 0%, #2ee06e 55%, #00a83a 100%);
+      background: linear-gradient(180deg, #66ff99 0%, #00cc44 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 18px rgba(0, 204, 68, 0.75)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+      filter: drop-shadow(0 0 15px rgba(0, 204, 68, 0.8));
       animation: subtitle-in 1.5s 0.4s ease both;
     }
 
@@ -298,7 +247,7 @@
     }
 
     .tagline b {
-      color: var(--green);
+      color: var(--antique-gold);
     }
 
     /* Countdown */
@@ -310,7 +259,7 @@
 
     .cd-label {
       margin-bottom: 20px;
-      color: var(--green);
+      color: var(--antique-gold);
       font-family: var(--font-display);
       font-size: 14px;
       letter-spacing: 0.3em;
@@ -320,44 +269,71 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: clamp(12px, 3vw, 30px);
+      gap: clamp(10px, 2vw, 24px);
     }
 
     .cell {
+      position: relative;
       display: flex;
+      width: clamp(72px, 20vw, 160px);
+      aspect-ratio: 1 / 1.2;
+      overflow: hidden;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      width: clamp(60px, 18vw, 130px);
-      padding: 12px 8px;
-      border: 1px solid rgba(15, 191, 106, 0.5);
-      border-radius: 14px;
-      background: rgba(4, 6, 10, 0.7);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(242, 183, 5, 0.12), rgba(0, 0, 0, 0.5));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      animation: cell-pop 0.8s ease both;
     }
 
-    .top {
-      color: #0fbf6a;
-      font-size: clamp(9px, 1.6vw, 12px);
-      letter-spacing: 0.15em;
-      font-family: var(--font-title);
-      font-weight: 700;
-      text-transform: uppercase;
+    .cell:nth-child(1) { animation-delay: 1s; }
+    .cell:nth-child(2) { animation-delay: 1.15s; }
+    .cell:nth-child(3) { animation-delay: 1.3s; }
+    .cell:nth-child(4) { animation-delay: 1.45s; }
+
+    .cell::before,
+    .cell::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .cell::before {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 40%);
+    }
+
+    .cell::after {
+      z-index: 2;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      animation: sweep 4s linear infinite;
     }
 
     .num {
       position: relative;
+      z-index: 3;
       color: #fff;
       font-family: var(--font-display);
-      font-size: clamp(32px, 8vw, 72px);
+      font-size: clamp(36px, 9vw, 90px);
       font-weight: 700;
-      line-height: 1;
-      text-shadow: 0 0 16px rgba(15, 191, 106, 0.35);
-      letter-spacing: -0.02em;
+      text-shadow: 0 0 40px rgba(242, 183, 5, 0.4);
+      transition: transform 0.15s;
     }
 
     .num.tick {
-      animation: num-flip 0.35s ease;
+      animation: num-flip 0.5s ease;
+    }
+
+    .lbl {
+      z-index: 3;
+      margin-top: 4px;
+      color: var(--antique-gold);
+      font-size: clamp(10px, 1.8vw, 14px);
+      letter-spacing: 0.25em;
     }
 
     .release-note {
@@ -369,7 +345,7 @@
     }
 
     .release-note b {
-      color: var(--green);
+      color: var(--poison-green);
       font-family: var(--font-display);
       font-size: 18px;
     }
@@ -377,43 +353,11 @@
     #doneMsg {
       display: none;
       margin: 40px 0;
-      color: var(--green);
+      color: var(--antique-gold);
       font-family: var(--font-display);
       font-size: clamp(30px, 8vw, 64px);
       text-align: center;
       animation: done-pop 0.8s ease both;
-    }
-
-    .mute-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin: 16px auto 0;
-      padding: 8px 16px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(15, 191, 106, 0.3);
-      border-radius: 20px;
-      color: #0fbf6a;
-      font-family: var(--font-body);
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .mute-toggle:hover {
-      background: rgba(15, 191, 106, 0.2);
-      border-color: #0fbf6a;
-    }
-    .mute-toggle:focus-visible {
-      outline: 2px solid #0fbf6a;
-      outline-offset: 2px;
-    }
-    .mute-toggle[aria-pressed="true"] {
-      background: rgba(139, 144, 160, 0.3);
-      border-color: rgba(139, 144, 160, 0.5);
-      color: #8a90a0;
-    }
-    .mute-icon {
-      font-size: 16px;
     }
 
     /* Ticket section and form */
@@ -430,7 +374,7 @@
     .sec-head h2 {
       font-family: var(--font-display);
       font-size: clamp(28px, 5vw, 44px);
-      background: linear-gradient(90deg, #fff, var(--green));
+      background: linear-gradient(90deg, #fff, var(--antique-gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -488,7 +432,7 @@
     .field label {
       display: block;
       margin-bottom: 8px;
-      color: var(--green);
+      color: var(--antique-gold);
       font-size: 14px;
       font-weight: 600;
       text-align: right;
@@ -513,9 +457,9 @@
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      border-color: var(--green);
-      background: rgba(15, 191, 106, 0.08);
-      box-shadow: 0 0 0 3px rgba(15, 191, 106, 0.15);
+      border-color: var(--antique-gold);
+      background: rgba(242, 183, 5, 0.08);
+      box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.15);
     }
 
     .field select option {
@@ -548,30 +492,16 @@
     }
 
     .excite-grid button:hover {
-      border-color: var(--green);
-      background: rgba(15, 191, 106, 0.15);
+      border-color: var(--antique-gold);
+      background: rgba(242, 183, 5, 0.15);
     }
 
     .excite-grid button.on {
       transform: scale(1.03);
-      border-color: var(--green);
-      background: var(--green);
+      border-color: var(--poison-green);
+      background: var(--poison-green);
       color: #04220f;
       font-weight: 800;
-    }
-
-    .watch-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .season-btn {
-      min-width: 120px;
-      text-align: center;
-      font-size: 12px;
-      padding: 6px 8px;
     }
 
     .submit-btn {
@@ -582,7 +512,7 @@
       overflow: hidden;
       border: 0;
       border-radius: 14px;
-      background: linear-gradient(90deg, var(--green), #2ed876, var(--green));
+      background: linear-gradient(90deg, var(--antique-gold), var(--antique-gold-light), var(--antique-gold));
       background-size: 200% 100%;
       color: #1a1200;
       font-family: var(--font-display);
@@ -609,7 +539,7 @@
     .submit-btn:hover {
       transform: translateY(-3px);
       background-position: 100% 0;
-      box-shadow: 0 16px 40px rgba(15, 191, 106, 0.5);
+      box-shadow: 0 16px 40px rgba(242, 183, 5, 0.5);
     }
 
     .submit-btn:active {
@@ -650,8 +580,8 @@
 
     .cancel-edit-btn:hover,
     .ticket-action-btn:hover {
-      border-color: var(--green);
-      background: rgba(15, 191, 106, 0.16);
+      border-color: var(--antique-gold);
+      background: rgba(242, 183, 5, 0.16);
     }
 
     .ticket-actions {
@@ -721,7 +651,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--poison-green);
       animation: ping 1.5s infinite;
     }
 
@@ -737,62 +667,6 @@
       font-size: 24px;
     }
 
-    .admin-cap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 14px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255, 193, 7, 0.4);
-      border-radius: 12px;
-      background: rgba(255, 193, 7, 0.08);
-      font-size: 14px;
-    }
-    .admin-cap label { color: #ffe082; font-weight: 700; }
-    .admin-cap input {
-      width: 110px;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #0b120e;
-      color: #f5f8ff;
-      font-size: 15px;
-    }
-    .admin-cap button {
-      padding: 8px 14px;
-      border: 1px solid rgba(15, 191, 106, 0.5);
-      border-radius: 8px;
-      background: rgba(15, 191, 106, 0.16);
-      color: #d9ffe8;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .admin-cap #capStatus { color: #ffd1d1; min-width: 0; }
-    .sold-out {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 14px;
-      padding: 12px 16px;
-      border: 1px solid rgba(255, 92, 92, 0.5);
-      border-radius: 12px;
-      background: rgba(255, 92, 92, 0.1);
-      color: #ffd9d9;
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .sold-out button {
-      margin-left: auto;
-      padding: 8px 14px;
-      border: 1px solid rgba(255, 193, 7, 0.5);
-      border-radius: 8px;
-      background: rgba(255, 193, 7, 0.14);
-      color: #ffe082;
-      font-weight: 700;
-      cursor: pointer;
-    }
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
@@ -809,7 +683,7 @@
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(15, 191, 106, 0.08), rgba(0, 0, 0, 0.5));
+      background: linear-gradient(135deg, rgba(242, 183, 5, 0.08), rgba(0, 0, 0, 0.5));
       text-align: right;
       backdrop-filter: blur(8px);
       animation: card-slide 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
@@ -821,7 +695,7 @@
       right: 0;
       left: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
       content: "";
       animation: card-shimmer 3s linear infinite;
     }
@@ -835,7 +709,7 @@
 
     .tcard .tseat {
       margin-bottom: 10px;
-      color: var(--green);
+      color: var(--poison-green);
       font-size: 13px;
     }
 
@@ -897,7 +771,7 @@
       position: relative;
       max-width: min(230px, calc(100vw - 102px));
       padding: 8px 12px;
-      border: 1px solid rgba(15, 191, 106, 0.42);
+      border: 1px solid rgba(242, 183, 5, 0.42);
       border-radius: 12px;
       background: rgba(4, 6, 10, 0.94);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
@@ -912,7 +786,7 @@
       position: absolute;
       top: 50%;
       inset-inline-end: -22px;
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
       content: "←";
       font-size: 19px;
       font-weight: 800;
@@ -944,8 +818,8 @@
     }
 
     .audio-button:hover {
-      border-color: var(--green);
-      background: rgba(15, 191, 106, 0.24);
+      border-color: var(--antique-gold);
+      background: rgba(242, 183, 5, 0.24);
     }
 
     .audio-button:focus-visible {
@@ -1433,7 +1307,7 @@
     }
 
     @keyframes badge-pulse {
-      50% { box-shadow: 0 0 40px rgba(15, 191, 106, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(242, 183, 5, 0.4); }
     }
 
     @keyframes title-reveal {
@@ -1558,8 +1432,8 @@
 
     .account-button:hover,
     .watched-button:hover {
-      border-color: var(--gold-light);
-      background: rgba(15, 191, 106, 0.15);
+      border-color: var(--antique-gold-light);
+      background: rgba(242, 183, 5, 0.15);
     }
 
     .account-status,
@@ -1568,11 +1442,6 @@
       margin-top: 8px;
       color: #d6dbe4;
       font-size: 13px;
-    }
-
-    .account-status {
-      white-space: pre-line;
-      line-height: 1.7;
     }
 
     .account-profile,
@@ -1602,7 +1471,7 @@
     .profile-avatar {
       width: 64px;
       height: 64px;
-      border: 2px solid var(--green);
+      border: 2px solid var(--antique-gold);
       border-radius: 50%;
       object-fit: cover;
     }
@@ -1614,7 +1483,7 @@
     }
 
     .profile-details strong {
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
     }
 
     .profile-stats,
@@ -1650,55 +1519,12 @@
 
     .stat-card strong {
       display: block;
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
       font-family: var(--font-display);
       font-size: 22px;
     }
 
     .stat-card span {
-      color: #c4cbd5;
-      font-size: 12px;
-    }
-
-    .profile-edit {
-      margin-top: 18px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-photo-btn,
-    .profile-name-btn {
-      font-size: 13px;
-      padding: 6px 12px;
-      border: 1px solid var(--green);
-      border-radius: 8px;
-      background: rgba(15, 191, 106, 0.15);
-      color: var(--green);
-      cursor: pointer;
-    }
-
-    .profile-photo-btn:hover,
-    .profile-name-btn:hover {
-      background: rgba(15, 191, 106, 0.3);
-    }
-
-    #profileNameInput {
-      font-size: 14px;
-      padding: 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.4);
-      color: #fff;
-      width: 180px;
-      max-width: 100%;
-    }
-
-    #profileNameInput::placeholder { color: rgba(255, 255, 255, 0.45); }
-
-    .watchlist-section {
       color: #c4cbd5;
       font-size: 12px;
     }
@@ -1709,7 +1535,7 @@
     }
 
     .watchlist-heading h2 {
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
       font-family: var(--font-display);
       font-size: clamp(24px, 5vw, 42px);
       letter-spacing: 0.04em;
@@ -1723,7 +1549,7 @@
     .watchlist-source {
       display: inline-block;
       margin-top: 10px;
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
       font-size: 13px;
     }
 
@@ -1739,7 +1565,7 @@
       height: 13px;
       margin-top: 14px;
       overflow: hidden;
-      border: 1px solid rgba(15, 191, 106, 0.4);
+      border: 1px solid rgba(242, 183, 5, 0.4);
       border-radius: 999px;
       background: #10141a;
     }
@@ -1749,7 +1575,7 @@
       width: 0;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #0fbf6a, var(--gold-light));
+      background: linear-gradient(90deg, var(--poison-green), var(--antique-gold-light));
       transition: width 0.35s ease;
     }
 
@@ -1800,215 +1626,8 @@
 
     .movie-meta {
       margin-top: 6px;
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
       font-size: 12px;
-    }
-
-    /* SUPPORT THE LEGACY */
-    .support-section {
-      padding-bottom: 30px;
-    }
-
-    .support-intro {
-      max-width: 760px;
-      margin: 0 auto;
-      color: #b8c0cc;
-      font-size: 15.5px;
-      line-height: 2.1;
-    }
-
-    .support-note {
-      margin-top: 18px;
-      padding: 14px 18px;
-      border: 1px dashed var(--line);
-      border-radius: 14px;
-      background: rgba(15, 191, 106, 0.05);
-      color: var(--gold-light);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .support-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: 20px;
-      margin-top: 40px;
-      text-align: start;
-    }
-
-    .support-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 22px 20px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(150deg, rgba(13, 18, 25, 0.92), rgba(4, 6, 10, 0.96));
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .support-card.show {
-      opacity: 1;
-      transform: none;
-    }
-
-    .support-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--green), transparent);
-      opacity: 0.55;
-    }
-
-    .support-card-eyebrow {
-      color: var(--green);
-      font-family: var(--font-title);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-    }
-
-    .support-card h3 {
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 700;
-    }
-
-    .support-card-desc {
-      color: #a7afbc;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .support-actions,
-    .share-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .support-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(15, 191, 106, 0.08);
-      color: #e7fbf1;
-      font-size: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .support-btn:hover {
-      background: rgba(15, 191, 106, 0.18);
-      border-color: rgba(15, 191, 106, 0.65);
-      transform: translateY(-2px);
-    }
-
-    .support-btn.primary {
-      background: linear-gradient(120deg, rgba(15, 191, 106, 0.35), rgba(15, 191, 106, 0.12));
-      border-color: rgba(15, 191, 106, 0.55);
-    }
-
-    .support-btn:focus-visible {
-      outline: 2px solid var(--gold-light);
-      outline-offset: 2px;
-    }
-
-    .encourage {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .encourage-chip {
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      color: #c6cdd8;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .encourage-chip:hover {
-      border-color: rgba(15, 191, 106, 0.6);
-      color: #fff;
-    }
-
-    .encourage-chip:focus-visible {
-      outline: 2px solid var(--gold-light);
-      outline-offset: 2px;
-    }
-
-    .encourage-chip[aria-pressed="true"] {
-      background: rgba(15, 191, 106, 0.22);
-      border-color: var(--green);
-      color: #fff;
-    }
-
-    .support-payments {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .support-payment {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .support-payment-name {
-      color: #fff;
-      font-family: var(--font-title);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-    }
-
-    .support-payment-hint {
-      color: #8a90a0;
-      font-size: 12px;
-      margin-top: 3px;
-      line-height: 1.6;
-    }
-
-    .support-payment .support-btn {
-      padding: 8px 12px;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    .support-empty {
-      padding: 10px 2px;
-      color: #a7afbc;
-      font-size: 13.5px;
-      line-height: 1.9;
-    }
-
-    .support-status {
-      min-height: 22px;
-      margin-top: 20px;
-      color: var(--gold-light);
-      font-size: 14px;
     }
 
     .movie-overview {
@@ -2035,25 +1654,25 @@
       background: rgba(255, 255, 255, 0.055);
       color: #e8ebef;
       font-size: 11px;
-      text-decoration: none;
     }
 
-    .rating-icon, .rating-logo {
+    .rating-icon {
       display: grid;
       width: 25px;
       height: 25px;
       flex: 0 0 25px;
       place-items: center;
-      border-radius: 4px;
-      object-fit: contain;
-      max-width: 100%;
-      max-height: 100%;
+      border: 1px solid rgba(242, 183, 5, 0.45);
+      border-radius: 50%;
+      color: var(--antique-gold-light);
+      font-size: 9px;
+      font-weight: 800;
     }
 
     .rating-item strong {
       display: block;
       margin-top: 3px;
-      color: var(--gold-light);
+      color: var(--antique-gold-light);
       font-size: 13px;
     }
 
@@ -2075,26 +1694,9 @@
       margin-top: 12px;
       border-radius: 9px;
     }
-    .watched-button.season-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .watched-button.season-btn .season-badge {
-      display: inline-block;
-      background: rgba(15, 191, 106, 0.2);
-      color: #0fbf6a;
-      padding: 2px 6px;
-      border-radius: 3px;
-      font-size: 12px;
-    }
 
     .watched-button[aria-pressed="true"] {
-      border-color: #0fbf6a;
+      border-color: var(--poison-green);
       background: rgba(15, 191, 106, 0.16);
       color: #8dffc2;
     }
@@ -2224,14 +1826,9 @@
       }
 
       .cell {
-        flex: 1 1 0;
-        width: auto;
-        min-width: 0;
-        padding: 10px 4px;
-      }
-
-      .num {
-        font-size: clamp(22px, 7.5vw, 40px);
+        width: calc(50% - 8px);
+        max-width: 120px;
+        aspect-ratio: 1 / 0.9;
       }
 
       .cd-label {
@@ -2304,270 +1901,6 @@
         transform: translateX(-50%);
       }
     }
-
-    /* Top-left quick controls (subtle, non-intrusive) */
-    .top-corner {
-      position: fixed;
-      left: 14px;
-      top: 14px;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .avatar-chip,
-    .hamburger-chip {
-      cursor: pointer;
-      border: 1px solid var(--line);
-      background: rgba(4, 6, 10, 0.55);
-      backdrop-filter: blur(8px);
-      transition: background .2s ease, border-color .2s ease, transform .15s ease;
-    }
-
-    .avatar-chip {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      padding: 0;
-    }
-    .avatar-chip:hover,
-    .hamburger-chip:hover {
-      background: rgba(15, 191, 106, 0.16);
-      border-color: var(--gold);
-    }
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .avatar-img[hidden] { display: none !important; }
-    .profile-avatar[hidden] { display: none !important; }
-    .avatar-fallback {
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-    }
-
-    .hamburger-chip {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-      padding: 9px;
-    }
-    .hamburger-chip span {
-      height: 2px;
-      border-radius: 2px;
-      background: var(--gold-light);
-      transition: transform .25s ease, opacity .2s ease;
-    }
-    .hamburger-chip[aria-expanded="true"] span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
-    .hamburger-chip[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
-    .hamburger-chip[aria-expanded="true"] span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
-
-    /* Quick menu slide-over (left side for RTL) */
-    .quick-menu {
-      position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: min(320px, 88vw);
-      z-index: 90;
-      background: rgba(4, 6, 10, 0.92);
-      backdrop-filter: blur(14px);
-      border-right: 1px solid var(--line);
-      transform: translateX(-110%);
-      transition: transform .28s cubic-bezier(.4,0,.2,1);
-      display: flex;
-      flex-direction: column;
-      text-align: start;
-    }
-    .quick-menu.open { transform: translateX(0); }
-
-    .quick-menu-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    .quick-menu-title {
-      font-family: var(--font-title);
-      font-size: 13px;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-    }
-    .quick-menu-close {
-      cursor: pointer;
-      background: transparent;
-      border: 1px solid var(--line);
-      color: #e8ebef;
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      font-size: 14px;
-    }
-    .quick-menu-body {
-      overflow-y: auto;
-      padding: 8px 8px 20px;
-      flex: 1;
-    }
-    .quick-group { margin-top: 12px; }
-    .quick-group-title {
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #8b93a0;
-      padding: 6px 10px;
-    }
-    .quick-link {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      color: #e8ebef;
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      text-align: start;
-      transition: background .15s ease;
-    }
-    .quick-link:hover { background: rgba(15, 191, 106, 0.14); }
-    .quick-link .ql-ico { font-size: 15px; width: 20px; }
-    .quick-movies { display: flex; flex-direction: column; gap: 1px; }
-    .quick-movies .quick-link { font-size: 12.5px; padding: 8px 10px; }
-    .quick-movies .ql-title { color: var(--gold-light); }
-
-    .quick-menu-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      background: rgba(0,0,0,0.45);
-    }
-
-    /* Official trailers */
-    .trailers-section {
-      padding: 40px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .trailers-heading {
-      text-align: center;
-      margin-bottom: 24px;
-      max-width: 560px;
-    }
-    .trailers-heading h2 {
-      font-family: var(--font-display);
-      color: var(--gold-light);
-      margin: 8px 0;
-    }
-    .trailers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      width: 100%;
-      max-width: 760px;
-    }
-    .trailer-card {
-      cursor: pointer;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0;
-      overflow: hidden;
-      text-align: start;
-      color: #e8ebef;
-      transition: border-color .2s ease, transform .2s ease;
-    }
-    .trailer-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-    }
-    .trailer-thumb {
-      position: relative;
-      aspect-ratio: 16/9;
-      background: #000;
-      overflow: hidden;
-    }
-    .trailer-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: .9;
-    }
-    .trailer-play {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      color: #fff;
-      text-shadow: 0 2px 12px rgba(0,0,0,.8);
-      opacity: .85;
-      transition: opacity .2s ease, transform .2s ease;
-    }
-    .trailer-card:hover .trailer-play { opacity: 1; transform: scale(1.1); }
-    .trailer-info { padding: 12px 14px; }
-    .trailer-info h3 { font-size: 15px; margin-bottom: 4px; }
-    .trailer-meta { font-size: 11.5px; color: #8b93a0; letter-spacing: .3px; }
-
-    /* Trailer modal */
-    .trailer-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(0,0,0,0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .trailer-modal:not([hidden]) { display: flex; }
-    .trailer-modal-shell {
-      width: 100%;
-      max-width: 920px;
-      position: relative;
-    }
-    .trailer-modal-player {
-      aspect-ratio: 16/9;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-    }
-    .trailer-modal-player iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .trailer-modal-close {
-      position: absolute;
-      top: -8px;
-      inset-inline-end: -8px;
-      z-index: 2;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: #0a0d12;
-      color: #fff;
-      font-size: 15px;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -2581,94 +1914,34 @@
 <div class="vignette"></div>
 <div class="grain"></div>
 
-<!-- TOP-LEFT QUICK CONTROLS (subtle) -->
-<div class="top-corner" id="topCorner">
-  <button class="avatar-chip" id="avatarBtn" type="button" aria-label="حسابي" aria-expanded="false" aria-controls="accountMenu">
-    <img class="avatar-img" id="cornerAvatar" alt="" hidden>
-    <span class="avatar-fallback" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 12a5 5 0 100-10 5 5 0 000 10Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></svg>
-    </span>
-  </button>
-  <button class="hamburger-chip" id="hamburgerBtn" type="button" aria-label="قائمة الاختصارات" aria-expanded="false" aria-controls="quickMenu">
-    <span></span><span></span><span></span>
-  </button>
-</div>
-
-<!-- ACCOUNT MENU (slide-over, opened by the avatar) -->
-<aside class="quick-menu" id="accountMenu" hidden aria-label="حسابي">
-  <div class="quick-menu-head">
-    <span class="quick-menu-title">حسابي</span>
-    <button class="quick-menu-close" id="accountMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
-  </div>
-  <div class="quick-menu-body">
-    <section class="quick-group">
-      <p class="quick-group-title">الحساب</p>
-      <img class="profile-avatar" id="acAvatar" alt="" hidden>
-      <div class="quick-profile">
-        <strong id="acName">—</strong>
-        <span id="acEmail"></span>
-      </div>
-      <button class="quick-link" type="button" id="acSignIn"><span class="ql-ico" aria-hidden="true">🔑</span>تسجيل الدخول</button>
-      <button class="quick-link" type="button" id="acSignOut" hidden><span class="ql-ico" aria-hidden="true">↩️</span>تسجيل الخروج</button>
-      <input type="file" id="acPhotoInput" hidden accept="image/*">
-      <button class="quick-link" type="button" id="acChangePhoto"><span class="ql-ico" aria-hidden="true">📸</span>تغيير الصورة</button>
-      <input type="text" id="acNameInput" placeholder="اسمك" maxlength="28" autocomplete="off" hidden>
-      <button class="quick-link" type="button" id="acSaveName" hidden><span class="ql-ico" aria-hidden="true">💾</span>حفظ الاسم</button>
-    </section>
-  </div>
-</aside>
-
-<!-- SHORTCUTS MENU (slide-over, opened by the three lines) -->
-<aside class="quick-menu" id="quickMenu" hidden aria-label="الاختصارات">
-  <div class="quick-menu-head">
-    <span class="quick-menu-title">الاختصارات</span>
-    <button class="quick-menu-close" id="quickMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
-  </div>
-  <div class="quick-menu-body">
-    <section class="quick-group">
-      <p class="quick-group-title">تنقّل</p>
-      <button class="quick-link" type="button" data-target="cd"><span class="ql-ico" aria-hidden="true">⏳</span>العد التنازلي</button>
-      <button class="quick-link" type="button" data-target="premiereTicket"><span class="ql-ico" aria-hidden="true">🎟️</span>تذكرتك</button>
-      <button class="quick-link" type="button" data-target="trailers"><span class="ql-ico" aria-hidden="true">🎬</span>التريلرات الرسمية</button>
-      <button class="quick-link" type="button" data-target="form"><span class="ql-ico" aria-hidden="true">📍</span>احجز مقعدك</button>
-      <button class="quick-link" type="button" data-target="doomsdayWatchlist"><span class="ql-ico" aria-hidden="true">🍿</span>قائمة الأفلام</button>
-      <button class="quick-link" type="button" data-target="support"><span class="ql-ico" aria-hidden="true">💚</span>دعم المشروع</button>
-    </section>
-    <section class="quick-group">
-      <p class="quick-group-title">الأفلام والمسلسل</p>
-      <div class="quick-movies" id="quickMovies"></div>
-    </section>
-  </div>
-</aside>
-<div class="quick-menu-backdrop" id="drawerBackdrop" hidden></div>
-
 <main class="wrap">
 
   <!-- HERO -->
   <section class="hero">
     <div class="hero-container">
       <div class="title-wrapper">
+        <div class="marvel-badge">MARVEL STUDIES</div>
+        <h1 class="av-title">AVENGERS</h1>
+        <h2 class="doomsday-sub">DOOMSDAY</h2>
         <p class="tagline">في نهاية كل عصر تبدأ بداية أخرى.<br>الأبطال يجمعون صفوفهم للمرة الأخيرة — <b>والعد التنازلي بدأ.</b></p>
         <div class="account-actions">
           <button class="account-button" id="googleSignIn" type="button">Sign in with Google</button>
+          <button class="account-button" id="facebookSignIn" type="button">Sign in with Facebook</button>
           <button class="account-button" id="signOut" type="button" hidden>Sign out</button>
+          <button class="account-button" id="profileToggle" type="button" hidden>My profile</button>
         </div>
-        <img src="assets/avengers-doomsday-logo.png" alt="AVENGERS: DOOMSDAY" class="hero-logo">
         <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="cd-wrap">
-      <div class="cd-label">COUNTDOWN TO PREMIERE</div>
-      <div class="countdown" id="cd" dir="ltr">
-        <div class="cell"><div class="top">DAYS</div><div class="num" id="d">00</div></div>
-        <div class="cell"><div class="top">HOURS</div><div class="num" id="h">00</div></div>
-        <div class="cell"><div class="top">MINUTES</div><div class="num" id="m">00</div></div>
-        <div class="cell"><div class="top">SECONDS</div><div class="num" id="s">00</div></div>
+      <div class="cd-label">العد التنازلي للورشة</div>
+      <div class="countdown" id="cd">
+        <div class="cell"><div class="num">00</div><div class="lbl">أيام</div></div>
+        <div class="cell"><div class="num">00</div><div class="lbl">ساعة</div></div>
+        <div class="cell"><div class="num">00</div><div class="lbl">دقيقة</div></div>
+        <div class="cell"><div class="num">00</div><div class="lbl">ثانية</div></div>
       </div>
-      <button id="muteToggle" type="button" class="mute-toggle" aria-label="mute countdown sound" aria-pressed="false" title="mute countdown sound">
-        <span class="mute-icon">🔊</span><span class="mute-text">الصوت</span>
-      </button>
       <div id="doneMsg">⚡ THE AVENGERS HAVE ARRIVED ⚡</div>
       <div class="release-note" id="relNote">الصدور في الصالات العالمية — <b>18 ديسمبر</b></div>
     </div>
@@ -2759,59 +2032,42 @@
     </div>
   </section>
 
-
-  <!-- OFFICIAL TRAILERS -->
-  <section class="trailers-section" id="trailers" aria-labelledby="trailersTitle">
-    <header class="trailers-heading">
-      <p class="cinema-eyebrow">MARVEL STUDIOS // OFFICIAL</p>
-      <h2 id="trailersTitle">التريلرات الرسمية</h2>
-      <p>التريلرات الرسمية لـ Avengers: Doomsday من Marvel Studios.</p>
-    </header>
-    <div class="trailers-grid">
-      <button class="trailer-card" type="button" data-trailer="official" id="trailerOfficial">
-        <div class="trailer-thumb">
-          <img id="trailerOfficialThumb" src="assets/avengers-doomsday.webp" alt="بوستر التريلر الرسمي الأول" loading="lazy">
-          <span class="trailer-play" aria-hidden="true">▶</span>
-        </div>
-        <div class="trailer-info">
-          <h3>التريلر الرسمي الأول</h3>
-          <span class="trailer-meta">Official Trailer · 20 يوليو 2026</span>
-        </div>
-      </button>
-      <button class="trailer-card" type="button" data-trailer="final" id="trailerFinal">
-        <div class="trailer-thumb">
-          <img id="trailerFinalThumb" src="https://img.youtube.com/vi/Wb8Tq_HD4E8/hqdefault.jpg" alt="بوستر التريلر النهائي" loading="lazy">
-          <span class="trailer-play" aria-hidden="true">▶</span>
-        </div>
-        <div class="trailer-info">
-          <h3>التريلر النهائي</h3>
-          <span class="trailer-meta">Final Trailer · 23 نوفمبر 2026</span>
-        </div>
-      </button>
+  <section class="account-profile" id="profilePanel" aria-label="Personal profile" hidden>
+    <div class="profile-heading">
+      <img class="profile-avatar" id="profileAvatar" alt="" hidden>
+      <div class="profile-details">
+        <strong id="profileName">Guest</strong>
+        <span id="profileEmail"></span>
+      </div>
     </div>
+    <div class="profile-stats">
+      <div class="stat-card"><strong id="profileWatched">0</strong><span>Movies watched</span></div>
+      <div class="stat-card"><strong id="profileProgress">0%</strong><span>Doomsday progress</span></div>
+      <div class="stat-card"><strong id="profileTickets">0</strong><span>Your tickets</span></div>
+    </div>
+    <div class="profile-ticket-list" id="profileTicketList" aria-label="Your tickets"></div>
   </section>
 
   <!-- TICKET FORM -->
   <section class="section">
     <div class="sec-head" id="secHead">
       <h2>احجز مقعدك في التاريخ</h2>
-      <p>أدخل اسمك وحماسك — ستظهر تذكرتك أمام <span style="color:var(--green)">جميع الزوار</span> لحظيًا</p>
+      <p>أدخل اسمك وحماسك — ستظهر تذكرتك أمام <span style="color:var(--antique-gold)">جميع الزوار</span> لحظيًا</p>
     </div>
 
     <form class="ticket-form" id="form">
       <div class="form-row">
         <div class="field">
           <label>الاسم</label>
-          <input id="name" required placeholder="Name" maxlength="28" autocomplete="off">
+          <input id="name" required placeholder="اسمك" maxlength="28" autocomplete="off">
         </div>
         <div class="field">
           <label>عدد المقاعد</label>
           <select id="seats">
             <option value="1">مقعد واحد</option>
-            <option value="2">2 مقعد</option>
-            <option value="3">3 مقاعد</option>
+            <option value="2">2 مقاعد</option>
+            <option value="3" data-group="true">3 مقاعد العصابة 🦸</option>
             <option value="4">4 مقاعد</option>
-            <option value="3">مقاعد العصابة 🦸 (3)</option>
           </select>
         </div>
       </div>
@@ -2839,18 +2095,8 @@
       <div class="feed-header">
         <span class="live-dot"></span>
         <span class="shared-ticket-label">التذاكر المشتركة:</span> <span class="feed-count" id="count">0</span>
-        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">100</span> / <span id="totalSeatsLabel">100</span></span>
+        <span>المقاعد المتبقية: <span class="seat-remaining" id="availableSeats">25</span> / 25</span>
         <span id="live" style="color:#f5f8ff;font-size:13px">وضع محلي</span>
-      </div>
-      <div class="admin-cap" id="adminCap" hidden>
-        <label for="capInput">حد التذاكر المسموح به (للمدير)</label>
-        <input id="capInput" type="number" min="1" step="1" inputmode="numeric">
-        <button id="capApply" type="button">تحديث الحد</button>
-        <span id="capStatus" role="status" aria-live="polite"></span>
-      </div>
-      <div class="sold-out" id="soldOut" hidden>
-        <span>⛔ وصلت التذاكر إلى الحد الأقصى الحالي — الحجز ممتلئ الآن.</span>
-        <button id="capRaiseHint" type="button" hidden>المدير فقط: ارفع الحد لفتح الحجز</button>
       </div>
       <div class="cards-grid" id="cards"></div>
     </div>
@@ -2865,78 +2111,27 @@
     </header>
     <h3 class="progress-title">YOUR DOOMSDAY PROGRESS</h3>
     <div class="progress-stats">
-      <div class="stat-card"><strong id="watchedCount">0 / 15</strong><span>Watched</span></div>
-      <div class="stat-card"><strong id="remainingCount">15</strong><span>Remaining</span></div>
-      <div class="stat-card"><strong id="progressPercent">0%</strong><span>Progress</span></div>
-      <div class="stat-card"><strong id="moviesCompleted">0 / 14</strong><span>Movies Completed</span></div>
-      <div class="stat-card"><strong id="seriesCompleted">Unwatched</strong><span>Loki · 2 seasons</span></div>
+      <div class="stat-card"><strong id="watchedCount">0 / 15</strong><span>مكتمل</span></div>
+      <div class="stat-card"><strong id="remainingCount">15</strong><span>متبقي</span></div>
+      <div class="stat-card"><strong id="progressPercent">0%</strong><span>التقدم</span></div>
+      <div class="stat-card"><strong id="moviesCompleted">0 / 14</strong><span>أفلام مكتملة</span></div>
+      <div class="stat-card" id="lokiProgressCard"><strong id="seriesCompleted">غير المشاهد</strong><span>لوكي · 2 موسم</span></div>
     </div>
     <div class="progress-bar" role="progressbar" aria-label="Doomsday watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span id="progressBar"></span>
-    </div>
-    <div class="profile-stats">
-        <div class="stat-card"><strong id="profileWatched">0</strong><span>Movies watched</span></div>
-        <div class="stat-card"><strong id="profileProgress">0%</strong><span>Doomsday progress</span></div>
-        <div class="stat-card"><strong id="profileTickets">0</strong><span>Your tickets</span></div>
     </div>
     <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite">جاري تحميل البيانات الرسمية والتقييمات...</p>
     <div class="catalog-grid" id="catalogGrid"></div>
   </section>
 
-  <!-- SUPPORT THE LEGACY -->
-  <section class="section support-section" id="support" aria-labelledby="supportTitle">
-    <div class="sec-head" id="supportHead">
-      <h2 id="supportTitle">SUPPORT THE LEGACY</h2>
-      <p>كل فكرة عظيمة تبدأ بحلم، وكل مشروع يستحق فرصة للاستمرار.</p>
-    </div>
-
-    <p class="support-intro">خلف هذه التجربة ساعات طويلة من العمل والإبداع والتجربة والشغف. إذا أعجبتك هذه التجربة، يمكنك المساهمة في دعم صاحب المشروع ومساعدته على تطوير المزيد من الأفكار والتجارب المستقبلية. مهما كانت مساهمتك بسيطة، فإنها تعني الكثير.</p>
-
-    <div class="support-note">لا تستطيع تقديم دعم مادي؟ لا مشكلة. مشاركة الموقع مع أصدقائك أو ترك رسالة تشجيعية أو حتى إعجابك بالمشروع، كلها أمور تعني الكثير.</div>
-
-    <div class="support-grid">
-      <article class="support-card">
-        <p class="support-card-eyebrow">FINANCIAL SUPPORT</p>
-        <h3>الدعم المالي</h3>
-        <p class="support-card-desc">ساعدني في تطوير المزيد من المشاريع والتجارب المستقلة.</p>
-        <div class="support-payments" id="supportPayments" role="list"></div>
-      </article>
-
-      <article class="support-card">
-        <p class="support-card-eyebrow">MORAL SUPPORT</p>
-        <h3>الدعم المعنوي</h3>
-        <p class="support-card-desc">ليس كل دعم يحتاج إلى المال. تشجيعك ومشاركتك للمشروع يساعدانني على الاستمرار.</p>
-        <div class="support-actions">
-          <button class="support-btn primary" type="button" id="supportShare">مشاركة الموقع</button>
-          <button class="support-btn" type="button" id="supportCopyLink">نسخ الرابط</button>
-        </div>
-        <div class="encourage" id="encourage" aria-label="رسائل تشجيعية للنسخ">
-          <button class="encourage-chip" type="button" aria-pressed="false">استمر، مشروع جميل ويستحق التطوير.</button>
-          <button class="encourage-chip" type="button" aria-pressed="false">نتطلع لرؤية مشاريعك القادمة.</button>
-          <button class="encourage-chip" type="button" aria-pressed="false">تجربة رائعة، بالتوفيق في القادم.</button>
-          <button class="encourage-chip" type="button" aria-pressed="false">واصل الإبداع، عملك يستحق التقدير.</button>
-        </div>
-        <button class="support-btn" type="button" id="encourageSend">إرسال رسالة تشجيعية</button>
-      </article>
-
-      <article class="support-card">
-        <p class="support-card-eyebrow">SPREAD THE LEGACY</p>
-        <h3>انشر التجربة</h3>
-        <p class="support-card-desc">مشاركتك للموقع قد تجعل أشخاصاً آخرين يكتشفون هذا المشروع.</p>
-        <div class="share-row" id="supportShareRow"></div>
-      </article>
-    </div>
-
-    <p class="support-status" id="supportStatus" role="status" aria-live="polite"></p>
-  </section>
-
   <footer>
-    تصميم ترفيهي غير رسمي للحماس بموعد عرض <b>18 ديسمبر</b><br>
-    لا يربط بحجز تذاكر حقيقي — استمتع بالعد التنازلي ⚡
+    <span class="footer-brand">AVENGERS: DOOMSDAY</span>
+    <span class="footer-date">18 ديسمبر 2026 · موعد العرض</span>
+    <span class="footer-note">جميع الحجزات آمنة عبر نظام تذاكر Firebase | موقع رسمي غير رسمي</span>
   </footer>
 
   <div class="audio-controls" aria-label="مشغل الموسيقى">
-    <audio id="backgroundAudio" src="assets/avengers-theme.webm" preload="auto" loop controls></audio>
+    <audio id="backgroundAudio" src="assets/avengers-theme.webm" preload="auto" autoplay loop></audio>
     <audio id="bookingConfirmationAudio" src="assets/doom-confirmation.mp3" preload="auto"></audio>
     <span class="audio-hint" id="audioHint" role="note">للاستمتاع بتجربة الحجز والحماس، انقر زر الموسيقى</span>
     <button class="audio-button" id="toggleAudio" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false" title="تشغيل أو إيقاف الموسيقى">♫</button>
@@ -2962,19 +2157,17 @@ const CONFIG = {
 };
 const HAS_FIREBASE = !!(CONFIG.apiKey && CONFIG.authDomain && CONFIG.databaseURL && CONFIG.projectId);
 const KEY = "doomsday_tickets";
-const DEFAULT_TICKET_CAP = 100;
-let ticketCap = DEFAULT_TICKET_CAP;
+const TOTAL_SEATS = 25;
 const GROUP_SEATS = 3;
 const LOCAL_OWNER_ID = "local-device";
-const ADMIN_EMAILS = ["msbalgabsi@gmail.com"];
-const PER_ACCOUNT_SEAT_LIMIT = 3;
 const EXC = ["","🧊 حماس بارد","🙂 حماس جيد","🔥 حماس عالٍ","⚡ مستعد كليًا"];
 const $ = id=>document.getElementById(id);
 let currentUserId=null;
-let currentUserEmail=null;
 let ticketDatabaseSdk=null;
 let firebaseAuth=null;
 let firebaseAuthSdk=null;
+let callableFunctions=null;
+let firebaseFunctionsSdk=null;
 let firebaseDatabase=null;
 let watchProgressRef=null;
 let watchProgress={};
@@ -3001,45 +2194,77 @@ const DOOMSDAY_CATALOG=[
 ];
 
 function progressSummary(){
-  const isItemWatched=item=>{
-    if(item.seasons&&item.seasons>1){
-      const seasons=watchProgress[item.id]?.seasons||{};
-      const keys=Object.keys(seasons);
-      return keys.length>=item.seasons&&keys.every(k=>seasons[k]?.watched);
-    }
-    return Boolean(watchProgress[item.id]?.watched);
-  };
-  const completed=DOOMSDAY_CATALOG.filter(isItemWatched);
-  const movies=DOOMSDAY_CATALOG.filter(item=>item.type==="movie"&&isItemWatched(item)).length;
+  const completed=DOOMSDAY_CATALOG.filter(item=>watchProgress[item.id]?.watched);
+  const movies=DOOMSDAY_CATALOG.filter(item=>item.type==="movie"&&watchProgress[item.id]?.watched).length;
+  // For series, check if all seasons are completed
+  const seriesCompleted=DOOMSDAY_CATALOG.filter(item=>{
+    if(item.type!=="series")return false;
+    const seriesProgress=watchProgress[item.id];
+    if(!seriesProgress?.seasons)return false;
+    const seasons=Object.keys(seriesProgress.seasons);
+    if(seasons.length!==item.seasons)return false;
+    return seasons.every(s=>seriesProgress.seasons[s]?.watched===true);
+  }).length;
   const total=DOOMSDAY_CATALOG.length;
-  return {completed:completed.length,movies,remaining:total-completed.length,percent:Math.round(completed.length/total*100)};
+  return {completed:completed.length,movies,seriesCompleted,remaining:total-completed.length,percent:Math.round(completed.length/total*100)};
 }
 
 function updateProfileStats(){
   const summary=progressSummary();
   $("profileWatched").textContent=String(summary.movies);
   $("profileProgress").textContent=`${summary.percent}%`;
+  $("watchedCount").textContent=`${summary.completed} / ${DOOMSDAY_CATALOG.length}`;
+  $("remainingCount").textContent=summary.remaining;
+  $("moviesCompleted").textContent=`${summary.movies} / 14`;
+  const lokiProgressCard=$("lokiProgressCard");
+  if(lokiProgressCard){
+    const lokiProgress=watchProgress["loki-2021"];
+    const s1Watched=lokiProgress?.seasons?.S1?.watched;
+    const s2Watched=lokiProgress?.seasons?.S2?.watched;
+    if(s1Watched && s2Watched){
+      $("seriesCompleted").textContent="مكتمل";
+    }else if(!s1Watched && !s2Watched){
+      $("seriesCompleted").textContent="غير المشاهد";
+    }else{
+      $("seriesCompleted").textContent=`جزئي: S${s1Watched?"1":"?"}, S${s2Watched?"2":"?"}`;
+    }
+  }
   const ownedTickets=currentTickets.filter(ticket=>ticket.ownerId===currentUserId);
   $("profileTickets").textContent=String(ownedTickets.length);
+  const ticketList=$("profileTicketList");
+  ticketList.replaceChildren();
+  if(!ownedTickets.length){
+    const empty=document.createElement("p");
+    empty.className="profile-ticket";
+    empty.textContent="لا توجد تذاكر محجوزة على هذا الحساب.";
+    ticketList.appendChild(empty);
+    return;
+  }
+  ownedTickets.forEach(ticket=>{
+    const row=document.createElement("p");
+    row.className="profile-ticket";
+    row.textContent=`${ticket.name||"Ticket"} · ${ticket.seats||"1 seat"} · ${ticket.ticketCode||ticket.id}`;
+    ticketList.appendChild(row);
+  });
 }
 
 function updateAccountPanel(user){
-  const isAnon=!!user?.isAnonymous;
-  const providerIds=user?.providerData?.map(p=>p.providerId)||[];
-  const hasGoogle=providerIds.includes("google.com");
-  const hasFacebook=providerIds.includes("facebook.com");
-  const isGoogleOrFacebook=hasGoogle||hasFacebook||isAnon;
-  $("googleSignIn").hidden=!isAnon&&!hasFacebook;
-  $("signOut").hidden=isAnon;
-  if(isAnon){
-    $("acName").textContent="Guest";
-    $("acEmail").textContent="";
-    $("acAvatar").hidden=true;
-    $("accountStatus").textContent="Guest session active · sign in with Google to keep your progress across devices.\nجلسة الضيف نشطة · سجّل الدخول لحفظ تقدمك وتذاكرتك على جميع الأجهزة.";
-  }else if(hasGoogle){
-    $("acName").textContent=user.displayName||"Google account";
-    $("acEmail").textContent=user.email||"";
-    const avatar=$("acAvatar");
+  const isGoogleUser=Boolean(user?.providerData?.some(provider=>provider.providerId==="google.com"));
+  $("googleSignIn").hidden=isGoogleUser;
+  $("signOut").hidden=!isGoogleUser;
+  $("profileToggle").hidden=!isGoogleUser;
+  if(!isGoogleUser){
+    $("profilePanel").hidden=true;
+    $("profileName").textContent=user?.isAnonymous?"Guest":"";
+    $("profileEmail").textContent="";
+    $("profileAvatar").hidden=true;
+    $("accountStatus").textContent=user?.isAnonymous
+      ?"Guest session active · sign in with Google to keep your progress across devices."
+      :"Sign in with Google to sync your watchlist and tickets.";
+  }else{
+    $("profileName").textContent=user.displayName||"Google account";
+    $("profileEmail").textContent=user.email||"";
+    const avatar=$("profileAvatar");
     if(user.photoURL){
       avatar.src=user.photoURL;
       avatar.alt=`${user.displayName||"Google"} profile photo`;
@@ -3047,180 +2272,10 @@ function updateAccountPanel(user){
     }else{
       avatar.hidden=true;
     }
-    showProfileEditControls(true,user);
     $("accountStatus").textContent="Signed in · your watchlist and tickets sync with this account.";
-  }else if(hasFacebook){
-    $("acName").textContent=user.displayName||"Facebook account";
-    $("acEmail").textContent=user.email||"";
-    const avatar=$("acAvatar");
-    if(user.photoURL){
-      avatar.src=user.photoURL;
-      avatar.alt=`${user.displayName||"Facebook"} profile photo`;
-      avatar.hidden=false;
-    }else{
-      avatar.hidden=true;
-    }
-    showProfileEditControls(true,user);
-    $("accountStatus").textContent="Signed in · your watchlist and tickets sync with this account.";
-  }else{
-    showProfileEditControls(false);
   }
-  syncQuickMenuWithUser(user);
+  updateProfileStats();
 }
-
-function showProfileEditControls(show,user){
-  const nameInput=$("acNameInput");
-  const nameBtn=$("acSaveName");
-  const photoBtn=$("acChangePhoto");
-  if(show){
-    nameInput.value=user.displayName||"";
-    nameInput.hidden=false;
-    nameBtn.hidden=false;
-    photoBtn.hidden=false;
-  }else{
-    nameInput.hidden=true;
-    nameBtn.hidden=true;
-    photoBtn.hidden=true;
-  }
-}
-
-async function handleGoogleSignIn(){
-  if(!firebaseReady)return;
-  if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
-  const provider=new firebaseAuthSdk.GoogleAuthProvider();
-  if(firebaseAuth.currentUser?.isAnonymous){
-    try{ await firebaseAuthSdk.linkWithPopup(firebaseAuth.currentUser,provider); }
-    catch(error){
-      if(error.code!=="auth/credential-already-in-use"&&error.code!=="auth/email-already-in-use")throw error;
-      await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider);
-      $("accountStatus").textContent="Signed in to your existing Google account. Guest tickets and watch progress remain attached to the guest account.";
-    }
-  }else{ await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider); }
-}
-
-async function handleFacebookSignIn(){
-  if(!firebaseReady)return;
-  if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
-  if(!firebaseAuthSdk.FacebookAuthProvider){
-    $("accountStatus").textContent="Facebook sign-in is not configured. Enable Facebook provider in Firebase Console with your Facebook App ID and App Secret.";
-    return;
-  }
-  const provider=new firebaseAuthSdk.FacebookAuthProvider();
-  if(firebaseAuth.currentUser?.isAnonymous){
-    try{ await firebaseAuthSdk.linkWithPopup(firebaseAuth.currentUser,provider); }
-    catch(error){
-      if(error.code!=="auth/credential-already-in-use"&&error.code!=="auth/email-already-in-use")throw error;
-      await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider);
-      $("accountStatus").textContent="Signed in to your existing Facebook account. Guest tickets and watch progress remain attached to the guest account.";
-    }
-  }else{ await firebaseAuthSdk.signInWithPopup(firebaseAuth,provider); }
-}
-
-function saveProfileName(){
-  const nameEl=$("acNameInput");
-  if(!nameEl||!nameEl.value.trim())return;
-  const name=nameEl.value.trim();
-  if(!firebaseAuth||!firebaseAuthSdk)return;
-  firebaseAuthSdk.updateProfile(firebaseAuth.currentUser,{displayName:name}).then(()=>{
-    updateAccountPanel(firebaseAuth.currentUser);
-    $("accountStatus").textContent="اسمك تم حفظه.";
-  }).catch(error=>{
-    console.error("Failed to save name:",error);
-    $("accountStatus").textContent="فشل حفظ الاسم. حاول مرة أخرى.";
-  });
-}
-
-let currentProfilePhoto=null;
-let profilePhotoRef=null;
-
-function displayProfilePhoto(dataURL){
-  currentProfilePhoto=dataURL||null;
-  const drawerAvatar=$("acAvatar");
-  const cornerAvatar=$("cornerAvatar");
-  if(currentProfilePhoto){
-    drawerAvatar.src=currentProfilePhoto;
-    drawerAvatar.hidden=false;
-    cornerAvatar.src=currentProfilePhoto;
-    cornerAvatar.hidden=false;
-    document.querySelector(".avatar-fallback").style.display="none";
-  }else{
-    drawerAvatar.hidden=true;
-    cornerAvatar.hidden=true;
-    document.querySelector(".avatar-fallback").style.display="";
-  }
-}
-const profilePhotoLocalKey=uid=>`doomsday_profile_photo_${uid}`;
-function loadLocalProfilePhoto(uid){
-  try{return localStorage.getItem(profilePhotoLocalKey(uid));}catch(e){return null;}
-}
-function storeLocalProfilePhoto(uid,photo){
-  try{
-    if(photo)localStorage.setItem(profilePhotoLocalKey(uid),photo);
-    else localStorage.removeItem(profilePhotoLocalKey(uid));
-  }catch(e){console.warn("Could not store profile photo locally:",e);}
-}
-function subscribeProfilePhoto(user){
-  if(profilePhotoRef&&ticketDatabaseSdk)ticketDatabaseSdk.off(profilePhotoRef);
-  profilePhotoRef=user&&ticketDatabaseSdk?ticketDatabaseSdk.ref(firebaseDatabase,`users/${user.uid}/profile`):null;
-  displayProfilePhoto(user?(loadLocalProfilePhoto(user.uid)||user.photoURL||null):null);
-  if(!profilePhotoRef)return;
-  ticketDatabaseSdk.onValue(profilePhotoRef,snapshot=>{
-    const profile=snapshot.val();
-    const photo=typeof profile==="string"?profile:profile?.photo||null;
-    if(photo)storeLocalProfilePhoto(user.uid,photo);
-    displayProfilePhoto(photo||loadLocalProfilePhoto(user.uid)||user.photoURL||null);
-  },error=>{
-    console.error("Could not load profile photo:",error);
-    displayProfilePhoto(loadLocalProfilePhoto(user.uid)||user.photoURL||null);
-  });
-}
-
-function saveProfilePhoto(file){
-  if(!file)return;
-  const uid=currentUserId;
-  if(!uid||!firebaseDatabase||!ticketDatabaseSdk){
-    $("accountStatus").textContent="سجّل الدخول أولاً لحفظ الصورة.";
-    return;
-  }
-  const reader=new FileReader();
-  reader.onload=function(e){
-    const dataURL=String(e.target.result||"");
-    const img=new Image();
-    img.onload=function(){
-      const canvas=document.createElement("canvas");
-      const maxDim=256;
-      let width=img.width;
-      let height=img.height;
-      if(width>height&&width>maxDim){height=Math.round(height*maxDim/width);width=maxDim;}
-      else if(height>maxDim){width=Math.round(width*maxDim/height);height=maxDim;}
-      canvas.width=width;canvas.height=height;
-      canvas.getContext("2d").drawImage(img,0,0,width,height);
-      const resized=canvas.toDataURL("image/jpeg",0.75);
-      displayProfilePhoto(resized);
-      storeLocalProfilePhoto(uid,resized);
-      $("accountStatus").textContent="الصورة تم حفظها على هذا الجهاز.";
-      ticketDatabaseSdk.set(ticketDatabaseSdk.ref(firebaseDatabase,`users/${uid}/profile`),{photo:resized}).then(()=>{
-        $("accountStatus").textContent="الصورة تم حفظها ومزامنتها.";
-      }).catch(error=>{
-        console.error("Cloud profile photo sync failed:",error);
-        $("accountStatus").textContent="الصورة محفوظة على هذا الجهاز. المزامنة السحابية متوقفة حتى تُنشر قواعد قاعدة البيانات الجديدة.";
-      });
-    };
-    img.onerror=function(){ $("accountStatus").textContent="تعذر قراءة هذه الصورة."; };
-    img.src=dataURL;
-  };
-  reader.onerror=function(){ $("accountStatus").textContent="تعذر قراءة الملف المحدد."; };
-  reader.readAsDataURL(file);
-}
-
-$("googleSignIn").addEventListener("click",async()=>{
-  try{ await handleGoogleSignIn(); }
-  catch(error){ $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings and try again."; console.error("Google sign-in failed:",error); }
-});
-
-$("acChangePhoto").addEventListener("click",()=>$("acPhotoInput").click());
-
-$("acPhotoInput").addEventListener("change",()=>saveProfilePhoto($("acPhotoInput").files[0]));
 
 function renderWatchProgress(){
   const summary=progressSummary();
@@ -3228,10 +2283,16 @@ function renderWatchProgress(){
   $("remainingCount").textContent=String(summary.remaining);
   $("progressPercent").textContent=`${summary.percent}%`;
   $("moviesCompleted").textContent=`${summary.movies} / 14`;
-  const lokiSeasons=watchProgress["loki-2021"]?.seasons||{};
-  const lokiS1=lokiSeasons["1"]?.watched;
-  const lokiS2=lokiSeasons["2"]?.watched;
-  $("seriesCompleted").textContent=lokiS1&&lokiS2?"Completed":(lokiS1||lokiS2)?"Partial":"Unwatched";
+  const lokiProgress=watchProgress["loki-2021"];
+  const s1Watched=lokiProgress?.seasons?.S1?.watched;
+  const s2Watched=lokiProgress?.seasons?.S2?.watched;
+  if(s1Watched && s2Watched){
+    $("seriesCompleted").textContent="مكتمل";
+  }else if(!s1Watched && !s2Watched){
+    $("seriesCompleted").textContent="غير المشاهد";
+  }else{
+    $("seriesCompleted").textContent=`جزئي: S${s1Watched?"1":"?"}, S${s2Watched?"2":"?"}`;
+  }
   $("progressBar").style.width=`${summary.percent}%`;
   document.querySelector(".progress-bar").setAttribute("aria-valuenow",String(summary.percent));
   updateProfileStats();
@@ -3243,21 +2304,22 @@ function renderCatalog(){
   grid.replaceChildren();
   DOOMSDAY_CATALOG.forEach(entry=>{
     const item=catalogItems.find(candidate=>candidate.id===entry.id)||entry;
-    const watched=Boolean(watchProgress[entry.id]?.watched);
+    const localProgress=watchProgress[entry.id]||{};
+    const watched=Boolean(localProgress?.watched);
     const card=document.createElement("article");
     card.className="movie-card";
-    card.id="movie-"+entry.id;
-    if(item.poster){
+    if(item.posterOk){
       const poster=document.createElement("img");
       poster.className="movie-poster";
       poster.src=item.poster;
       poster.alt=`${entry.title} official poster`;
       poster.loading="lazy";
+      poster.onerror=()=>{ poster.style.display="none"; };
       card.appendChild(poster);
     }else{
       const placeholder=document.createElement("div");
       placeholder.className="movie-poster poster-placeholder";
-      placeholder.textContent="TMDB POSTER UNAVAILABLE";
+      placeholder.textContent="غير متوفر";
       card.appendChild(placeholder);
     }
 
@@ -3268,142 +2330,101 @@ function renderCatalog(){
     const meta=document.createElement("p");
     meta.className="movie-meta";
     const type=entry.type==="series"?"Series":"Movie";
-    const duration=item.duration||(entry.type==="series"?`${entry.seasons} Seasons`:"Runtime unavailable");
+    const seasons=entry.seasons||item.seasons||1;
+    const seriesProgress=[];
+    if(entry.id==="loki-2021"){
+      const lokiProgress=watchProgress["loki-2021"];
+      const s1Watched=lokiProgress?.seasons?.S1?.watched||false;
+      const s2Watched=lokiProgress?.seasons?.S2?.watched||false;
+      seriesProgress.push(`S1: ${s1Watched?"مكتمل":"غير مكتمل"}`);
+      seriesProgress.push(`S2: ${s2Watched?"مكتمل":"غير مكتمل"}`);
+    }
+    const seriesLabel=seasons>1?`موسم${seasons>1?"ات":""}`:`موسم`;
+    const seriesSub=seriesProgress.length?" · "+seriesProgress.join(" | "):"";
+    const duration=entry.type==="series"? `${seasons} ${seriesLabel}${seriesSub}`:"Runtime unavailable";
     meta.textContent=`${entry.year} · ${type} · ${duration}`;
     const overview=document.createElement("p");
     overview.className="movie-overview";
-    overview.textContent=item.overview||"Synopsis unavailable until TMDB API credentials are configured.";
+    overview.textContent=item.overview||"ملخص غير متوفر حتى تكوين حساب TMDB.";
     const ratings=document.createElement("div");
     ratings.className="ratings-grid";
-    const logoKeys=["imdb","rottenTomatoes","rottenTomatoesPopcorn","tmdb","letterboxd","metacritic","trakt"];
-    [
-      ["IMDb","imdb"],
-      ["Rotten Tomatoes","rottenTomatoes"],
-      ["RT Popcorn","rottenTomatoesPopcorn"],
-      ["TMDB","tmdb"],
-      ["Letterboxd","letterboxd"],
-      ["Metacritic","metacritic"],
-      ["Trakt","trakt"]
-    ].forEach(([label,key])=>{
-      const rating=item.ratings?.[key];
-      const ratingCard=document.createElement("a");
+    const ratingKeys = [
+      ["IMDb", "imdb", "IM"],
+      ["Rotten Tomatoes", "tomatoes", "RT"],
+      ["TMDB", "tmdb", "TM"],
+      ["Letterboxd", "letterboxd", "LB"]
+    ];
+    ratingKeys.forEach(([label, catalogKey, icon])=>{
+      const rating=item.ratings?.find(r=>r.source===catalogKey);
+      const ratingCard=document.createElement("div");
       ratingCard.className="rating-item";
-      ratingCard.href=rating?.source||"https://www.example.com";
-      ratingCard.target="_blank";
-      ratingCard.rel="noopener noreferrer";
-      ratingCard.title=rating?.source?`Visit ${label}`:"Rating unavailable";
-      const brandIcon=document.createElement("img");
-      brandIcon.className="rating-logo";
-      const ext=key==="tmdb"||key==="metacritic"?"png":(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn")?"webp":"png";
-      brandIcon.src=`assets/logos/${key}.png`;
-      brandIcon.alt=label;
+      ratingCard.title=rating?.url?`Source: ${label}`:"غير متوفر";
+      const brandIcon=document.createElement("span");
+      brandIcon.className="rating-icon";
+      brandIcon.textContent=icon;
       const name=document.createElement("span");
       name.textContent=label;
       const value=document.createElement("strong");
-      const unit=""; // units are embedded in labels/value already per source
-      if(rating?.value!=null){
-        if(key==="tmdb") value.textContent=Math.round(rating.value*10)+"%";
-        else if(key==="letterboxd") value.textContent="⭐ "+rating.value;
-        else if(key==="metacritic") value.textContent=String(rating.value)+"/100";
-        else if(key==="imdb") value.textContent=String(rating.value);
-        else if(key==="trakt") value.textContent=Math.round(rating.value)+"%";
-        else if(key==="rottenTomatoes"||key==="rottenTomatoesPopcorn") value.textContent=rating.value+"%";
-        else value.textContent=rating.value;
-      }else{ value.textContent="Unavailable"; }
+      value.textContent=(rating?.value || "غير متوفر");
+      const source=document.createElement("small");
+      source.className="rating-source";
+      source.textContent=rating?.url?label:"مصدر غير متوفر";
+      const linkWrap=document.createElement("a");
+      linkWrap.href=rating?.url||"#";
+      linkWrap.target="_blank";
+      linkWrap.rel="noopener noreferrer";
+      linkWrap.textContent=`[${label}]`;
+      linkWrap.style.cssText="color:var(--accent);font-size:0.9em;margin-left:0.3em;";
       const details=document.createElement("span");
-      details.append(name,value);
+      details.append(name,value,linkWrap);
       ratingCard.append(brandIcon,details);
       ratings.appendChild(ratingCard);
     });
     const updated=document.createElement("p");
     updated.className="rating-update";
-    const updatedAt=item.ratings?.tmdb?.source||catalogUpdatedAt;
-    updated.textContent=updatedAt
-      ?`Sources: TMDB · Updated ${new Date().toISOString().split('T')[0]}`
-      :"Sources: Local bundle · Not updated";
-
-    const watchControls=document.createElement("div");
-    watchControls.className="watch-controls";
-
-    const seasons=entry.seasons||1;
-    const seasonWatched=watchProgress[entry.id]?.seasons||{};
-
-    if(seasons>1){
-      const allWatchedFlag=Object.keys(seasonWatched).length>=seasons&&Object.values(seasonWatched).every(s=>Boolean(s?.watched));
-      for(let s=1;s<=seasons;s++){
-        const seasonWatchedFlag=Boolean(seasonWatched[s]?.watched);
-        const btn=document.createElement("button");
-        btn.className="watched-button season-btn"+(seasonWatchedFlag?" watched":"");
-        btn.type="button";
-        btn.dataset.watchId=entry.id;
-        btn.dataset.season=s;
-        btn.setAttribute("aria-pressed",String(seasonWatchedFlag));
-        btn.disabled=!currentUserId||!ticketDatabaseSdk;
-        btn.setAttribute("aria-label",seasonWatchedFlag?`إلغاء مشاهدة الموسم ${s}`:`تعليم الموسم ${s} كمشاهد`);
-        btn.innerHTML=`<span class="season-badge">S${s}</span> الموسم ${s} ${seasonWatchedFlag?"✓":"—"}`;
-        watchControls.appendChild(btn);
-      }
-      const allBtn=document.createElement("button");
-      allBtn.className="watched-button season-btn season-all-btn";
-      allBtn.type="button";
-      allBtn.dataset.watchId=entry.id;
-      allBtn.setAttribute("aria-label",allWatchedFlag?`إلغاء مشاهدة كل مواسم ${entry.title}`:`تعليم كل مواسم ${entry.title} كمشاهد`);
-      allBtn.innerHTML=`<span class="season-badge">S</span> ${allWatchedFlag?"إلغاء الكل":"شاهدت الكل"}`;
-      watchControls.appendChild(allBtn);
-    }else{
-      const btn=document.createElement("button");
-      btn.className="watched-button";
-      btn.type="button";
-      btn.dataset.watchId=entry.id;
-      btn.setAttribute("aria-pressed",String(watched));
-      btn.disabled=!currentUserId||!ticketDatabaseSdk;
-      btn.textContent=watched?"تم المشاهدة ✓":"علامة كماشاهدة";
-      watchControls.appendChild(btn);
-    }
-
-    content.append(title,meta,overview,ratings,updated,watchControls);
+    const tmdbRating = item.tmdbRating || item.ratings?.find(r=>r.source==="tmdb")?.value;
+    updated.textContent=tmdbRating
+      ?`مصادر: TMDB / RottenTomatoes / Letterboxd / IMDb`
+      :"البيانات غير متوفرة حالياً";
+    const button=document.createElement("button");
+    button.className="watched-button";
+    button.type="button";
+    button.dataset.watchId=entry.id;
+    button.setAttribute("aria-pressed",String(watched));
+    button.disabled=!currentUserId||!firebaseDatabase;
+    button.textContent=watched?"مكتمل ✓":"وضع علامة كمكتمل";
+    content.append(title,meta,overview,ratings,updated,button);
     card.appendChild(content);
     grid.appendChild(card);
   });
 }
 
-async function setWatched(id,season=null){
-  if(!id || !currentUserId || !ticketDatabaseSdk || !firebaseDatabase){
-    if(!id) console.error("setWatched called with empty id");
+async function setWatched(id){
+  if(!currentUserId||!ticketDatabaseSdk||!firebaseDatabase){
     $("catalogStatus").textContent="سجّل الدخول إلى Google لحفظ قائمة المشاهدة.";
     return;
   }
-  const entry=DOOMSDAY_CATALOG.find(c=>c.id===id);
-  const seasons=entry?.seasons||1;
-  const seasonWatched=watchProgress[id]?.seasons||{};
-
+  const watched=!Boolean(watchProgress[id]?.watched);
   try{
-    if(season!==null&&seasons>1){
-      const watched=!Boolean(seasonWatched[String(season)]?.watched);
-      const updates={};
-      const seasonPath=`users/${currentUserId}/watchProgress/${id}/seasons/${season}`;
-      updates[seasonPath]={watched,updatedAt:Date.now()};
-      const newSeasons={...seasonWatched,[season]:{watched}};
-      const allWatched=Object.keys(newSeasons).length>=seasons&&Object.values(newSeasons).every(s=>Boolean(s?.watched));
-      updates[`users/${currentUserId}/watchProgress/${id}/watched`]=allWatched;
-      updates[`users/${currentUserId}/watchProgress/${id}/updatedAt`]=Date.now();
-      await ticketDatabaseSdk.update(ticketDatabaseSdk.ref(firebaseDatabase),updates);
-    }else if(seasons>1){
-      const allWatched=Object.keys(seasonWatched).length>=seasons&&Object.values(seasonWatched).every(s=>Boolean(s?.watched));
-      const watched=!allWatched;
-      const updates={};
-      for(let s=1;s<=seasons;s++){
-        updates[`users/${currentUserId}/watchProgress/${id}/seasons/${s}`]={watched,updatedAt:Date.now()};
+    await ticketDatabaseSdk.set(
+      ticketDatabaseSdk.ref(firebaseDatabase,`users/${currentUserId}/watchProgress/${id}`),
+      {watched,updatedAt:Date.now()}
+    );
+    if(id==="loki-2021"){
+      const item=catalogItems.find(c=>c.id==="loki-2021");
+      if(item?.lokiSeasons){
+        const lokiProgress=watchProgress["loki-2021"]||{};
+        const s1Watched=lokiProgress.seasons?.S1?.watched||false;
+        const s2Watched=lokiProgress.seasons?.S2?.watched||false;
+        await ticketDatabaseSdk.set(
+          ticketDatabaseSdk.ref(firebaseDatabase,`users/${currentUserId}/watchProgress/${id}/seasons/S1`),
+          {watched:s1Watched,updatedAt:Date.now()}
+        );
+        await ticketDatabaseSdk.set(
+          ticketDatabaseSdk.ref(firebaseDatabase,`users/${currentUserId}/watchProgress/${id}/seasons/S2`),
+          {watched:s2Watched,updatedAt:Date.now()}
+        );
       }
-      updates[`users/${currentUserId}/watchProgress/${id}/watched`]=watched;
-      updates[`users/${currentUserId}/watchProgress/${id}/updatedAt`]=Date.now();
-      await ticketDatabaseSdk.update(ticketDatabaseSdk.ref(firebaseDatabase),updates);
-    }else{
-      const watched=!Boolean(watchProgress[id]?.watched);
-      await ticketDatabaseSdk.set(
-        ticketDatabaseSdk.ref(firebaseDatabase,`users/${currentUserId}/watchProgress/${id}`),
-        {watched,updatedAt:Date.now()}
-      );
     }
   }catch(error){
     $("catalogStatus").textContent="تعذّر حفظ التغيير؛ تحقق من اتصالك ثم أعد المحاولة.";
@@ -3413,19 +2434,22 @@ async function setWatched(id,season=null){
 
 async function loadDoomsdayCatalog(){
   try{
-    $("catalogStatus").textContent="جارٍ تحميل بيانات السينما...";
-    const response=await fetch("data/catalog.json");
-    if(!response.ok)throw new Error("Failed to load catalog");
+    $("catalogStatus").textContent="جاري تحميل بيانات الكاتالوج الرسمية والتقييمات...";
+    const response=await fetch("assets/catalog.json");
+    if(!response.ok){
+      $("catalogStatus").textContent="تعذّر تحميل الكاتالوج من الخادم. استخدام البيانات المحددة مؤقتًا.";
+      console.error("Failed to load local catalog.json");
+      return;
+    }
     catalogItems=await response.json();
-    catalogUpdatedAt=new Date().toISOString();
-    const failures=catalogItems.filter(item=>!item.overview||!item.poster).length;
-    $("catalogStatus").textContent=failures>0
-      ?`تحذير: ${failures} من الأصول غير متوفرة.`
-      :"البيانات مُحمّلة من ملف الكتلة المحلي.";
+    const postersFailed=catalogItems.filter(item=>!item.posterOk).length;
+    $("catalogStatus").textContent=postersFailed
+      ?`${postersFailed} عناوين بدون بوستر متاح. التقييمات من مصادر موثوقة.`
+      :"بيانات من المصادر الرسمية. بعض التقييمات غير متوفرة حسب طبيعة الفيلم.";
     renderCatalog();
   }catch(error){
-    $("catalogStatus").textContent="تعذّر تحميل بيانات السينما؛ استخدم البيانات الأساسية.";
-    console.error("Could not load bundled catalog:",error);
+    $("catalogStatus").textContent="حدث خطأ أثناء تحميل البيانات. يرجى المحاولة لاحقًا.";
+    console.error("Could not load local Doomsday catalog:",error);
   }
 }
 
@@ -3463,135 +2487,14 @@ $("signOut").addEventListener("click",async()=>{
   }
 });
 
+$("profileToggle").addEventListener("click",()=>{
+  $("profilePanel").hidden=!$("profilePanel").hidden;
+});
+
 $("catalogGrid").addEventListener("click",event=>{
   const button=event.target.closest("[data-watch-id]");
-  if(button)void setWatched(button.dataset.watchId,button.dataset.season?Number(button.dataset.season):null);
+  if(button)void setWatched(button.dataset.watchId);
 });
-
-/* ---- TOP-LEFT QUICK CONTROLS (avatar = account, three-lines = shortcuts) ---- */
-const drawerBackdrop=$("drawerBackdrop");
-function closeAllDrawers(){
-  ["quickMenu","accountMenu"].forEach(id=>{
-    const m=$(id);
-    m.classList.remove("open");
-    setTimeout(()=>{m.hidden=true;},280);
-  });
-  drawerBackdrop.hidden=true;
-  $("hamburgerBtn").setAttribute("aria-expanded","false");
-  $("avatarBtn").setAttribute("aria-expanded","false");
-}
-function openDrawer(menuId,trigger){
-  closeAllDrawers();
-  const menu=$(menuId);
-  menu.hidden=false;
-  requestAnimationFrame(()=>menu.classList.add("open"));
-  drawerBackdrop.hidden=false;
-  if(trigger)trigger.setAttribute("aria-expanded","true");
-}
-$("hamburgerBtn").addEventListener("click",()=>{
-  $("quickMenu").hidden?openDrawer("quickMenu",$("hamburgerBtn")):closeAllDrawers();
-});
-$("avatarBtn").addEventListener("click",()=>{
-  $("accountMenu").hidden?openDrawer("accountMenu",$("avatarBtn")):closeAllDrawers();
-});
-$("quickMenuClose").addEventListener("click",closeAllDrawers);
-$("accountMenuClose").addEventListener("click",closeAllDrawers);
-drawerBackdrop.addEventListener("click",closeAllDrawers);
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&(!$("quickMenu").hidden||!$("accountMenu").hidden))closeAllDrawers();
-});
-
-function scrollToId(id){
-  closeAllDrawers();
-  // إغلاق القائمة فوراً حتى لا يلتقط الانتقال لقطة منها
-  ["quickMenu","accountMenu"].forEach(menuId=>{
-    const menu=$(menuId);
-    menu.classList.remove("open");
-    menu.hidden=true;
-  });
-  drawerBackdrop.hidden=true;
-  $("hamburgerBtn").setAttribute("aria-expanded","false");
-  $("avatarBtn").setAttribute("aria-expanded","false");
-  void document.body.offsetWidth;
-  const el=document.getElementById(id);
-  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("topCorner").addEventListener("click",e=>{
-  const link=e.target.closest("[data-target]");
-  if(link){ scrollToId(link.dataset.target); }
-});
-
-// Populate the movies list inside the shortcuts menu
-function buildQuickMovies(){
-  const holder=$("quickMovies");
-  if(!holder)return;
-  holder.replaceChildren();
-  DOOMSDAY_CATALOG.forEach(entry=>{
-    const btn=document.createElement("button");
-    btn.type="button";
-    btn.className="quick-link";
-    btn.dataset.target="movie-"+entry.id;
-    btn.innerHTML=`<span class="ql-ico" aria-hidden="true">🎞️</span><span class="ql-title">${entry.title} (${entry.year})</span>`;
-    holder.appendChild(btn);
-  });
-}
-$("quickMenu").addEventListener("click",e=>{
-  const link=e.target.closest("[data-target]");
-  if(link){ scrollToId(link.dataset.target); }
-});
-
-// Account actions (live in the avatar menu)
-$("acSignIn").addEventListener("click",async()=>{
-  closeAllDrawers();
-  try{
-    if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
-    await handleGoogleSignIn();
-  }catch(error){
-    $("accountStatus").textContent="Google sign-in failed. Check Firebase Google provider settings.";
-  }
-});
-$("acSignOut").addEventListener("click",async()=>{
-  closeAllDrawers();
-  try{
-    if(!firebaseAuth||!firebaseAuthSdk)throw new Error("Firebase Authentication is not ready.");
-    await firebaseAuthSdk.signOut(firebaseAuth);
-    await firebaseAuthSdk.signInAnonymously(firebaseAuth);
-    $("accountStatus").textContent="Signed out. You are using a guest session.";
-  }catch(error){
-    $("accountStatus").textContent="Could not sign out. Please try again.";
-  }
-});
-$("acSaveName").addEventListener("click",saveProfileName);
-$("acNameInput").addEventListener("blur",saveProfileName);
-
-function syncQuickMenuWithUser(user){
-  const isAnon=!!user?.isAnonymous;
-  const providers=user?.providerData?.map(p=>p.providerId)||[];
-  const isSignedIn=!isAnon&&providers.length>0;
-  $("acSignIn").hidden=isSignedIn;
-  $("acSignOut").hidden=!isSignedIn;
-  if(!currentProfilePhoto&&user.photoURL)displayProfilePhoto(user.photoURL);
-}
-
-/* ---- OFFICIAL TRAILERS (direct YouTube links) ---- */
-function openTrailer(key){
-  const urls={
-    official:"https://www.youtube.com/watch?v=iFl4YeX6jmc",
-    final:"https://www.youtube.com/watch?v=Wb8Tq_HD4E8"
-  };
-  const url=urls[key];
-  if(!url){
-    $("catalogStatus").textContent="رابط التريلر غير مُهيّأ بعد.";
-    return;
-  }
-  window.open(url,"_blank");
-}
-document.querySelectorAll(".trailer-card").forEach(card=>{
-  card.addEventListener("click",()=>openTrailer(card.dataset.trailer));
-});
-
-// Init the shortcuts-menu movie list
-buildQuickMovies();
 
 const backgroundAudio = $("backgroundAudio");
 const bookingConfirmationAudio = $("bookingConfirmationAudio");
@@ -3601,42 +2504,6 @@ const audioStatus = $("audioStatus");
 const audioHint = $("audioHint");
 let confirmationBurstTimer=null;
 let backgroundPlayPending=false;
-const clockTickAudio=new Audio("assets/clock-tick.webm");
-clockTickAudio.preload="auto";
-clockTickAudio.loop=false;
-clockTickAudio.volume=1.0;
-let tickUnlocked=false;
-
-backgroundAudio.volume = 0.6;
-bookingConfirmationAudio.volume = 1.0;
-
-function unlockTick(){
-  if(tickUnlocked)return;
-  tickUnlocked=true;
-  try{clockTickAudio.currentTime=0;}catch(e){return;}
-  const playback=clockTickAudio.play();
-  if(playback){
-    playback.then(()=>{clockTickAudio.pause();clockTickAudio.currentTime=0;}).catch(()=>{});
-  }
-}
-document.addEventListener("pointerdown",unlockTick,{once:false});
-document.addEventListener("keydown",unlockTick,{once:false});
-document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden)unlockTick();
-});
-
-function playTick(){
-  if(!tickUnlocked){
-    unlockTick();
-    return;
-  }
-  if(clockTickAudio.ended||clockTickAudio.paused===false){
-    try{clockTickAudio.pause();}catch(e){}
-  }
-  try{clockTickAudio.currentTime=0;}catch(e){return;}
-  const playback=clockTickAudio.play();
-  if(playback)playback.catch(()=>{});
-}
 
 function playBookingConfirmationAudio(){
   if(!bookingConfirmationAudio.paused&&!bookingConfirmationAudio.ended)return;
@@ -3748,8 +2615,6 @@ audioToggle.addEventListener("click",async()=>{
 const target = new Date("2026-12-18T00:00:00").getTime();
 const cells={d:$("d"),h:$("h"),m:$("m"),s:$("s")};
 const pad=n=>String(n).padStart(2,"0");
-let countdownMuted=false;
-const muteToggle=$("muteToggle");
 function setNum(el,v){if(el.textContent!==v){el.textContent=v;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}}
 function tick(){
   let diff=target-Date.now();
@@ -3762,19 +2627,8 @@ function tick(){
   setNum(cells.h,pad(Math.floor(diff/3600)%24));
   setNum(cells.m,pad(Math.floor(diff/60)%60));
   setNum(cells.s,pad(diff%60));
-  if(!countdownMuted)playTick();
 }
 tick();setInterval(tick,1000);
-
-muteToggle.addEventListener("click",()=>{
-  countdownMuted=!countdownMuted;
-  muteToggle.setAttribute("aria-pressed",String(countdownMuted));
-  muteToggle.querySelector(".mute-icon").textContent=countdownMuted?"🔇":"🔊";
-  muteToggle.querySelector(".mute-text").textContent=countdownMuted?"الصوت متوقف":"الصوت مفعل";
-  if(countdownMuted){
-    try{ if(clockTickAudio && !clockTickAudio.paused) clockTickAudio.pause(); }catch(e){}
-  }
-});
 
 // ─── PARTICLES ───
 const cv=$("particles"),ctx=cv.getContext("2d");
@@ -3785,7 +2639,7 @@ function rs(){
     x:Math.random()*W,y:Math.random()*H,
     z:Math.random(),r:Math.random()*2+.3,
     vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.2,
-    hue:Math.random()>.7?"#0fbf6a":"#dfe6ff",
+    hue:Math.random()>.7?"#b8860b":"#dfe6ff",
     ph:Math.random()*Math.PI*2
   }));
 }
@@ -3804,7 +2658,7 @@ rs();addEventListener("resize",rs);
   ctx.globalAlpha=1;
   for(let i=0;i<stars.length;i+=3)for(let j=i+3;j<stars.length;j+=3){
     const dx=stars[i].x-stars[j].x,dy=stars[i].y-stars[j].y,d=Math.hypot(dx,dy);
-    if(d<80){ctx.globalAlpha=(1-d/80)*.15;ctx.strokeStyle="#0fbf6a";ctx.lineWidth=.5;
+    if(d<80){ctx.globalAlpha=(1-d/80)*.15;ctx.strokeStyle="#b8860b";ctx.lineWidth=.5;
       ctx.beginPath();ctx.moveTo(stars[i].x,stars[i].y);ctx.lineTo(stars[j].x,stars[j].y);ctx.stroke()}
   }
   ctx.globalAlpha=1;requestAnimationFrame(draw);
@@ -3856,10 +2710,6 @@ const cards=$("cards");
 const countEl=$("count");
 const liveEl=$("live");
 const availableSeatsEl=$("availableSeats");
-const adminCapEl=$("adminCap");
-const capInputEl=$("capInput");
-const capApplyEl=$("capApply");
-const capStatusEl=$("capStatus");
 const bookingStatus=$("bookingStatus");
 const seatsSelect=$("seats");
 const submitButton=document.querySelector(".submit-btn");
@@ -3895,15 +2745,6 @@ function bookedSeats(list){
   return list.reduce((total,ticket)=>total+ticketSeatCount(ticket),0);
 }
 
-function accountBookedSeats(ownerId,list,excludeId=null){
-  if(!ownerId)return 0;
-  return list.reduce((total,ticket)=>{
-    if(String(ticket.ownerId)!==String(ownerId))return total;
-    if(excludeId!==null&&String(ticket.id)===String(excludeId))return total;
-    return total+ticketSeatCount(ticket);
-  },0);
-}
-
 let currentTickets=localList;
 let bookingInProgress=false;
 let ticketActionInProgress=false;
@@ -3914,78 +2755,119 @@ function makeLocalTicketCode(){
   return `AD-2026-LOCAL-${randomId.toUpperCase().replace(/[^A-Z0-9]/g,"")}`;
 }
 
-function isAdmin(){
-  return Boolean(currentUserEmail&&ADMIN_EMAILS.includes(currentUserEmail));
+function makeFirebaseTicketCode(ticketId){
+  return `AD-2026-${ticketId.toUpperCase()}`;
 }
 
-function availableForCurrent(list=currentTickets){
-  const remaining=Math.max(0,ticketCap-bookedSeats(list));
-  const editingTicket=list.find(ticket=>String(ticket.id)===String(editingTicketId));
-  let availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
-  if(!isAdmin()){
-    const mySeats=accountBookedSeats(currentUserId,list,editingTicketId);
-    availableForSelection=Math.min(availableForSelection,PER_ACCOUNT_SEAT_LIMIT-mySeats);
+const SEAT_LABELS = {1:"مقعد واحد",2:"2 مقعد",3:"3 مقاعد",4:"4 مقاعد"};
+
+async function createTicketRTDB(ticketData){
+  if(!firebaseDatabase||!currentUserId)throw new Error("Database not ready");
+
+  const ticketsRef = firebaseDatabase.ref("tickets");
+  const ticketId = ticketsRef.push().key;
+  const ticket = {
+    ...ticketData,
+    id: ticketId,
+    ticketCode: makeFirebaseTicketCode(ticketId),
+    ownerId: currentUserId,
+    ts: Date.now()
+  };
+
+  const result = await ticketsRef.transaction(current => {
+    const tickets = typeof current === "object" ? current : {};
+
+    if(Object.hasOwn(tickets, ticketId)){
+      return;
+    }
+
+    const booked = Object.values(tickets).reduce((total, t) => {
+      const count = Number(t?.seatCount);
+      return total + (Number.isInteger(count) && count > 0 ? count : 1);
+    }, 0);
+
+    if(booked + ticket.seatCount > TOTAL_SEATS){
+      return;
+    }
+
+    return {...tickets, [ticketId]: ticket};
+  });
+
+  if(!result.committed){
+    throw new Error("capacity");
   }
-  return availableForSelection;
+
+  return ticket;
+}
+
+async function updateTicketRTDB(ticketId, ticketData){
+  if(!firebaseDatabase||!currentUserId)throw new Error("Database not ready");
+
+  const ticketRef = firebaseDatabase.ref(`tickets/${ticketId}`);
+
+  const result = await ticketRef.transaction(current => {
+    if(!current||current.ownerId !== currentUserId){
+      return;
+    }
+
+    const otherTickets = Object.fromEntries(
+      Object.entries(current) || {}
+    );
+
+    const booked = Object.values(otherTickets).reduce((total, t) => {
+      const count = Number(t?.seatCount);
+      return total + (Number.isInteger(count) && count > 0 ? count : 1);
+    }, 0) - (Number(current?.seatCount) || 1) + ticketData.seatCount;
+
+    if(booked > TOTAL_SEATS){
+      return;
+    }
+
+    return {
+      ...current,
+      ...ticketData,
+      ownerId: current.ownerId,
+      ticketCode: current.ticketCode,
+      ts: current.ts,
+      updatedAt: Date.now()
+    };
+  });
+
+  if(!result.committed){
+    throw new Error("permission");
+  }
+
+  return result.snapshot.val();
+}
+
+async function deleteTicketRTDB(ticketId){
+  if(!firebaseDatabase||!currentUserId)throw new Error("Database not ready");
+
+  const ticketRef = firebaseDatabase.ref(`tickets/${ticketId}`);
+
+  const result = await ticketRef.transaction(current => {
+    if(!current||current.ownerId !== currentUserId){
+      return;
+    }
+    delete current[ticketId];
+    return Object.keys(current).length ? current : null;
+  });
+
+  if(!result.committed){
+    throw new Error("permission");
+  }
+
+  return true;
 }
 
 function updateAvailability(list=currentTickets){
-  const remaining=Math.max(0,ticketCap-bookedSeats(list));
+  const remaining=Math.max(0,TOTAL_SEATS-bookedSeats(list));
   const editingTicket=list.find(ticket=>String(ticket.id)===String(editingTicketId));
-  const availableForSelection=availableForCurrent(list);
-  const soldOut=remaining<=0;
+  const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
   availableSeatsEl.textContent=String(remaining);
-  const totalSeatsLabel=$("totalSeatsLabel");
-  if(totalSeatsLabel)totalSeatsLabel.textContent=String(ticketCap);
-  const soldOutEl=$("soldOut");
-  if(soldOutEl)soldOutEl.hidden=!soldOut;
-  const raiseHint=$("capRaiseHint");
-  if(raiseHint)raiseHint.hidden=!(soldOut&&isAdmin());
   submitButton.disabled=bookingInProgress||ticketActionInProgress||availableForSelection<Number(seatsSelect.value);
   return remaining;
 }
-
-function applyAdminCapVisibility(){
-  if(!adminCapEl)return;
-  adminCapEl.hidden=!(HAS_FIREBASE&&isAdmin());
-  if(!adminCapEl.hidden&&capInputEl)capInputEl.value=String(ticketCap);
-}
-
-function setTicketCap(cap){
-  const value=Number(cap);
-  if(Number.isInteger(value)&&value>0){
-    ticketCap=value;
-    if(capInputEl&&!adminCapEl?.hidden)capInputEl.value=String(value);
-  }
-  updateAvailability();
-}
-
-async function saveTicketCap(){
-  if(!capInputEl||!capApplyEl)return;
-  const value=Number(capInputEl.value);
-  capStatusEl.textContent="";
-  if(!Number.isInteger(value)||value<1){
-    capStatusEl.textContent="أدخل رقمًا صحيحًا (1 فأكثر).";
-    return;
-  }
-  try{
-    await firebaseReady;
-    if(!ticketDatabaseSdk||!currentUserId)throw new Error("Ticket service is not ready");
-    await ticketDatabaseSdk.set(ticketDatabaseSdk.ref(firebaseDatabase,"config/totalSeats"),value);
-    setTicketCap(value);
-    capStatusEl.textContent="تم تحديث الحد إلى "+value+" تذكرة.";
-  }catch(error){
-    capStatusEl.textContent=isDatabasePermissionError(error)
-      ?"غير مسموح لك تعديل الحد (للمدير فقط)."
-      :"تعذّر حفظ الحد؛ حاول مرة أخرى.";
-    console.error("Failed to save ticket cap:",error);
-  }
-}
-capApplyEl?.addEventListener("click",saveTicketCap);
-$("capRaiseHint")?.addEventListener("click",()=>{
-  capInputEl?.focus();
-  capInputEl?.scrollIntoView({behavior:"smooth",block:"center"});
-});
 
 function render(list){
   currentTickets=Array.isArray(list)?list:[];
@@ -4019,8 +2901,7 @@ function render(list){
       const ownsTicket=HAS_FIREBASE
         ?Boolean(currentUserId&&ticket.ownerId===currentUserId)
         :ticket.ownerId===LOCAL_OWNER_ID;
-      const isAdmin=Boolean(currentUserEmail&&ADMIN_EMAILS.includes(currentUserEmail));
-      if(ownsTicket||isAdmin){
+      if(ownsTicket){
         const actions=document.createElement("div");
         actions.className="ticket-actions";
         const editButton=document.createElement("button");
@@ -4112,8 +2993,8 @@ cards.addEventListener("click",async event=>{
   try{
     if(HAS_FIREBASE){
       await firebaseReady;
-      if(!ticketDatabaseSdk||!currentUserId)throw new Error("Ticket service is not ready");
-      await ticketDatabaseSdk.remove(ticketDatabaseSdk.ref(firebaseDatabase,"tickets/"+ticketId));
+      if(!firebaseDatabase||!currentUserId)throw new Error("Database not ready");
+      await deleteTicketRTDB(ticketId);
       bookingStatus.textContent="تم حذف الحجز.";
     }else{
       const nextList=localList.filter(ticket=>String(ticket.id)!==ticketId);
@@ -4138,8 +3019,9 @@ cards.addEventListener("click",async event=>{
 });
 
 seatsSelect.addEventListener("change",()=>{
-  updateAvailability();
-  const availableForSelection=availableForCurrent();
+  const remaining=updateAvailability();
+  const editingTicket=currentTickets.find(ticket=>String(ticket.id)===String(editingTicketId));
+  const availableForSelection=remaining+(editingTicket?ticketSeatCount(editingTicket):0);
   if(Number(seatsSelect.value)>availableForSelection){
     bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableForSelection}.`;
   }else{
@@ -4173,9 +3055,7 @@ async function connectSharedTickets(){
   ticketDatabaseSdk=dbSdk;
   authSdk.onAuthStateChanged(auth,user=>{
     currentUser=user;
-    currentUserEmail=user?.email||null;
     currentUserId=user?.uid||null;
-    applyAdminCapVisibility();
     watchProgress={};
     if(watchProgressRef)dbSdk.off(watchProgressRef);
     watchProgressRef=user?dbSdk.ref(database,`users/${user.uid}/watchProgress`):null;
@@ -4189,7 +3069,6 @@ async function connectSharedTickets(){
         console.error("Could not subscribe to personal watch progress:",error);
       });
     }
-    subscribeProfilePhoto(user);
     updateAccountPanel(user);
     render(currentTickets);
   });
@@ -4201,10 +3080,6 @@ async function connectSharedTickets(){
     liveEl.textContent="غير متصل";
     bookingStatus.textContent="";
     console.error("Could not subscribe to shared tickets:",error);
-  });
-  dbSdk.onValue(dbSdk.ref(database,"config/totalSeats"),snapshot=>{
-    const cap=snapshot.val();
-    if(Number.isInteger(cap)&&cap>0)setTicketCap(cap);
   });
 }
 
@@ -4249,17 +3124,10 @@ ticketForm.addEventListener("submit",async event=>{
   }
   const seatCount=Number(seatsSelect.value);
   const otherTickets=currentTickets.filter(item=>String(item.id)!==String(editingTicketId));
-  const availableSeats=Math.max(0,ticketCap-bookedSeats(otherTickets));
+  const availableSeats=Math.max(0,TOTAL_SEATS-bookedSeats(otherTickets));
   if(seatCount>availableSeats){
     bookingStatus.textContent=`لا توجد مقاعد كافية لهذا الاختيار؛ المتاح ${availableSeats}.`;
     return;
-  }
-  if(!isAdmin()){
-    const mySeats=accountBookedSeats(currentUserId,currentTickets,editingTicketId);
-    if(seatCount>(PER_ACCOUNT_SEAT_LIMIT-mySeats)){
-      bookingStatus.textContent=`الحد الأقصى ${PER_ACCOUNT_SEAT_LIMIT} مقاعد لكل حساب؛ لديك ${mySeats} حالياً.`;
-      return;
-    }
   }
   const ticket={
     id:isEditing?editingTicketId:Date.now()+Math.random().toString(36).slice(2),
@@ -4269,7 +3137,7 @@ ticketForm.addEventListener("submit",async event=>{
     excite:exciteVal,
     msg:$("msg").value.trim(),
     ticketCode:existingTicket?.ticketCode||makeLocalTicketCode(),
-    ownerId:isEditing?(existingTicket?.ownerId||currentUserId):currentUserId,
+    ownerId:existingTicket?.ownerId||LOCAL_OWNER_ID,
     ts:existingTicket?.ts||Date.now()
   };
   bookingInProgress=true;
@@ -4283,21 +3151,21 @@ ticketForm.addEventListener("submit",async event=>{
   try{
     if(HAS_FIREBASE){
       await firebaseReady;
-      if(!ticketDatabaseSdk||!currentUserId)throw new Error("Ticket service is not ready");
+      if(!firebaseDatabase||!currentUserId)throw new Error("Database not ready");
 
-      const ticketRef=ticketDatabaseSdk.ref(firebaseDatabase,"tickets/"+String(ticket.id));
+      const ticketPayload = {
+        name: ticket.name,
+        seats: ticket.seats,
+        seatCount: ticket.seatCount,
+        excite: ticket.excite,
+        msg: ticket.msg
+      };
 
       if(isEditing){
-        await ticketDatabaseSdk.update(ticketRef,{
-          name:ticket.name,
-          seatCount:ticket.seatCount,
-          excite:ticket.excite,
-          msg:ticket.msg,
-          updatedAt:Date.now()
-        });
+        await updateTicketRTDB(String(ticket.id), ticketPayload);
         bookingStatus.textContent="تم تحديث الحجز بنجاح.";
       }else{
-        await ticketDatabaseSdk.set(ticketRef,ticket);
+        await createTicketRTDB(ticketPayload);
         bookingStatus.textContent="تم الحجز بنجاح.";
       }
 
@@ -4327,7 +3195,7 @@ ticketForm.addEventListener("submit",async event=>{
     if(isDatabasePermissionError(error)){
       bookingStatus.textContent="لا تملك صلاحية تعديل هذا الحجز.";
     }else if(isCapacityError(error)){
-      bookingStatus.textContent=`اكتمل الحد الأقصى البالغ ${ticketCap} تذكرة؛ لم يتم إنشاء الحجز.`;
+      bookingStatus.textContent="اكتمل الحد الأقصى البالغ 25 مقعدًا؛ لم يتم إنشاء الحجز.";
     }else{
       bookingStatus.textContent=isEditing
         ?"تعذّر تحديث الحجز؛ حاول مرة أخرى."
@@ -4344,167 +3212,6 @@ render(localList);
 renderWatchProgress();
 renderCatalog();
 void loadDoomsdayCatalog();
-
-// ─── SUPPORT THE LEGACY ───
-// تهيئة دعم المشروع (SUPPORT CONFIG):
-// أضِف هنا وجهات الدفع الفعلية فقط بعد التأكد من أنها متاحة فعلاً في ليبيا
-// (مثال USDT: اسم الشبكة والهدف في حقل url). لا تُستعرض أي وسيلة دفع قبل تعبئة url حقيقي.
-const SUPPORT_CONFIG={
-  paymentMethods:[
-    // { name:"USDT", hint:"TRC20 · شبكة ترون", url:"https://t.me/username_or_wallet", },
-  ]
-};
-
-const supportStatusEl=$("supportStatus");
-let supportStatusTimer=0;
-function setSupportStatus(msg){
-  supportStatusEl.textContent=msg;
-  clearTimeout(supportStatusTimer);
-  supportStatusTimer=setTimeout(()=>{supportStatusEl.textContent="";},6000);
-}
-
-function copyText(text,successMsg){
-  const fallback=()=>{
-    const ta=document.createElement("textarea");
-    ta.value=text;
-    ta.setAttribute("readonly","");
-    ta.style.position="fixed";
-    ta.style.inset="auto";
-    ta.style.opacity="0";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok=false;
-    try{ok=document.execCommand("copy");}catch(e){ok=false;}
-    ta.remove();
-    return ok;
-  };
-  if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(text)
-      .then(()=>setSupportStatus(successMsg))
-      .catch(()=>{
-        if(fallback())setSupportStatus(successMsg);
-        else setSupportStatus("تعذّر النسخ تلقائياً؛ انسخ الرابط يدوياً من شريط العنوان.");
-      });
-  }else{
-    if(fallback())setSupportStatus(successMsg);
-    else setSupportStatus("تعذّر النسخ تلقائياً؛ انسخ الرابط يدوياً من شريط العنوان.");
-  }
-}
-
-const shareUrl=location.href;
-const shareText=`شاهد تجربة AVENGERS: DOOMSDAY السينمائية — العد التنازلي والحجز: ${shareUrl}`;
-const shareRow=$("supportShareRow");
-const shareLinks=[
-  {id:"whatsapp",label:"WhatsApp",title:"مشاركة عبر واتساب",href:`https://wa.me/?text=${encodeURIComponent(shareText)}`},
-  {id:"telegram",label:"Telegram",title:"مشاركة عبر تيليجرام",href:`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`},
-  {id:"facebook",label:"Facebook",title:"مشاركة عبر فيسبوك",href:`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`},
-  {id:"x",label:"X",title:"مشاركة عبر إكس",href:`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText.split(" ").slice(0,3).join(" "))}`}
-];
-shareLinks.forEach(item=>{
-  const a=document.createElement("a");
-  a.className="support-btn";
-  a.href=item.href;
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  a.title=item.title;
-  a.dir="ltr";
-  a.textContent=item.label;
-  shareRow.appendChild(a);
-});
-const copyLinkBtn=document.createElement("button");
-copyLinkBtn.className="support-btn";
-copyLinkBtn.type="button";
-copyLinkBtn.textContent="نسخ الرابط";
-copyLinkBtn.addEventListener("click",()=>copyText(shareUrl,"تم نسخ رابط الموقع؛ شاركه مع من تحب."));
-shareRow.appendChild(copyLinkBtn);
-
-function nativeShare(){
-  if(navigator.share){
-    navigator.share({title:document.title,text:shareText,url:shareUrl})
-      .then(()=>setSupportStatus("تمت المشاركة بنجاح — شكراً لدعمك."))
-      .catch(err=>{if(err&&err.name!=="AbortError")setSupportStatus("تعذّرت المشاركة؛ جرّب أحد أزرار المشاركة أدناه.");});
-  }else{
-    copyText(shareUrl,"نُسخ الرابط — شاركه عبر أي تطبيق تفضّل.");
-  }
-}
-$("supportShare").addEventListener("click",nativeShare);
-$("supportCopyLink").addEventListener("click",()=>copyText(shareUrl,"تم نسخ رابط الموقع؛ شاركه مع من تحب."));
-
-const encourageEl=$("encourage");
-encourageEl.addEventListener("click",e=>{
-  const chip=e.target.closest(".encourage-chip");
-  if(!chip)return;
-  const isPressed=chip.getAttribute("aria-pressed")==="true";
-  encourageEl.querySelectorAll(".encourage-chip").forEach(c=>c.setAttribute("aria-pressed","false"));
-  chip.setAttribute("aria-pressed",isPressed?"false":"true");
-});
-$("encourageSend").addEventListener("click",async()=>{
-  const selected=encourageEl.querySelector('.encourage-chip[aria-pressed="true"]');
-  const msg=(selected?selected.textContent:"استمر، مشروع جميل يستحق التطوير.")+"\n"+shareUrl;
-  if(navigator.share){
-    try{
-      await navigator.share({title:"رسالة تشجيعية",text:msg});
-      setSupportStatus("شكراً على رسالتك التشجيعية — وصلت بحمد الله.");
-      return;
-    }catch(err){
-      if(err&&err.name==="AbortError")return;
-    }
-  }
-  copyText(msg,"نُسخت الرسالة التشجيعية — أرسلها لمن تريد.");
-});
-
-function renderSupportPayments(){
-  const holder=$("supportPayments");
-  holder.replaceChildren();
-  const methods=(SUPPORT_CONFIG.paymentMethods||[]).filter(m=>m&&m.name&&m.url);
-  if(!methods.length){
-    const p=document.createElement("p");
-    p.className="support-empty";
-    p.textContent="خيارات الدعم المالي قيد التجهيز حالياً، وسيتم توفير وسائل مساهمة آمنة ومتاحة قريباً.";
-    holder.appendChild(p);
-    return;
-  }
-  methods.forEach(m=>{
-    const row=document.createElement("div");
-    row.className="support-payment";
-    row.setAttribute("role","listitem");
-    const info=document.createElement("div");
-    const name=document.createElement("span");
-    name.className="support-payment-name";
-    name.dir="ltr";
-    name.textContent=m.name;
-    info.appendChild(name);
-    if(m.hint){
-      const hint=document.createElement("p");
-      hint.className="support-payment-hint";
-      hint.textContent=m.hint;
-      info.appendChild(hint);
-    }
-    const link=document.createElement("a");
-    link.className="support-btn primary";
-    link.href=m.url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="تقديم الدعم";
-    row.appendChild(info);
-    row.appendChild(link);
-    holder.appendChild(row);
-  });
-}
-renderSupportPayments();
-
-// الكشف التدريجي لبطاقات الدعم عند التمرير
-const supportCards=document.querySelectorAll(".support-card");
-const supportReveal=new IntersectionObserver(entries=>{
-  entries.forEach((entry,i)=>{
-    if(!entry.isIntersecting)return;
-    const el=entry.target;
-    el.style.transitionDelay=(i*0.12)+"s";
-    el.classList.add("show");
-    supportReveal.unobserve(el);
-  });
-},{threshold:.15});
-supportCards.forEach(card=>supportReveal.observe(card));
 </script>
 </body>
 </html>
